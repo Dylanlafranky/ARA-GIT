@@ -1,0 +1,293 @@
+{
+  "test": "T472_directional_rab_parent_ridge_health",
+  "status": "directional_warning_not_supported",
+  "claim_boundary": "Future parent coherence only; no torque, whole-engine health, death or failure outcome.",
+  "source": {
+    "trajectories": 33,
+    "development_trajectories": 20,
+    "holdout_trajectories": 13,
+    "eligible_events": 120,
+    "development_events": 50,
+    "holdout_events": 70,
+    "sample_interval_s": 0.1
+  },
+  "coordinates": {
+    "a_connection": "C_slow from exhaust/catalyst retention",
+    "b_movement": "2-C_fast from independently measured CO2/O2 departure",
+    "parent": "sqrt(C_fast*C_slow)",
+    "display_scales": {
+      "gross_95": 1.797409754716516,
+      "directed_95": 1.0900526469265714
+    },
+    "inherited_reference": {
+      "reference_feature_count": 90,
+      "reference_rows": 244501,
+      "residual_medians": {
+        "particle_number": -0.037188521592454005,
+        "co": -0.029283535759383916,
+        "co2": 0.005511172499937794,
+        "hc": -0.017885934060434372,
+        "nox": -0.003822878889208514,
+        "o2": -0.02977507635765758,
+        "temp_exhaust": 0.0099556224340549,
+        "temp_catalyst": 0.0058395497024335
+      },
+      "residual_scales": {
+        "particle_number": 0.3067189404557088,
+        "co": 0.20231892858532924,
+        "co2": 0.06438292824836832,
+        "hc": 0.14949723855966685,
+        "nox": 0.20915939166826358,
+        "o2": 0.17522725953429857,
+        "temp_exhaust": 0.26025312607201234,
+        "temp_catalyst": 0.2634148329057755
+      },
+      "scale_fast": 17.666387566668693,
+      "scale_slow": 6.330125755954346,
+      "fuel_baseline": -0.116439964,
+      "fuel_full_cut": 8.68216565
+    }
+  },
+  "primary_1s": {
+    "rmse_improvement_directed_over_gross": 0.0005709509211074271,
+    "cluster_bootstrap_ci95": [
+      -0.0006327488851608068,
+      0.0020084350629568683
+    ],
+    "circular_shift_p": 0.004975124378109453,
+    "supported": false
+  },
+  "equality_band": {
+    "rows": 586,
+    "trajectories": 10,
+    "spearman_beta_future_change": 0.2181476224396314,
+    "trajectory_bootstrap_ci95": [
+      0.04875156170557196,
+      0.26456752674379547
+    ]
+  },
+  "crossings": {
+    "holdout_crossings": 575,
+    "holdout_events_with_crossing": 70,
+    "by_stage": {
+      "restoration": 377,
+      "cutoff": 184,
+      "pre-cut": 14
+    }
+  },
+  "lead": {
+    "thresholds": {
+      "b_movement_95": 0.5023736248053863,
+      "parent_displacement_95": 0.686277568679666
+    },
+    "evaluable_holdout_events": 70,
+    "median_child_lead_s": 0.09999999999999998,
+    "child_first_fraction": 0.5142857142857142
+  },
+  "reversal": {
+    "max_swap_error": 4.440892098500626e-16,
+    "max_beta_sign_error": 8.326672684688674e-17
+  },
+  "holdout_model_metrics": [
+    {
+      "horizon_s": 0.5,
+      "model": "persistence",
+      "population": "holdout",
+      "rows": 12722,
+      "rmse": 0.4354855758,
+      "mae": 0.2457244082,
+      "r2": -3.5233e-06,
+      "sign_accuracy": 0.0
+    },
+    {
+      "horizon_s": 0.5,
+      "model": "parent_controls",
+      "population": "holdout",
+      "rows": 12722,
+      "rmse": 0.3928234064,
+      "mae": 0.2591471136,
+      "r2": 0.1863292669,
+      "sign_accuracy": 0.6532905297
+    },
+    {
+      "horizon_s": 0.5,
+      "model": "instantaneous_ab",
+      "population": "holdout",
+      "rows": 12722,
+      "rmse": 0.3911436573,
+      "mae": 0.2626095588,
+      "r2": 0.193273051,
+      "sign_accuracy": 0.6451413755
+    },
+    {
+      "horizon_s": 0.5,
+      "model": "gross_exchange",
+      "population": "holdout",
+      "rows": 12722,
+      "rmse": 0.380536331,
+      "mae": 0.2555002942,
+      "r2": 0.2364346125,
+      "sign_accuracy": 0.6511915051
+    },
+    {
+      "horizon_s": 0.5,
+      "model": "directed_rab",
+      "population": "holdout",
+      "rows": 12722,
+      "rmse": 0.3804834352,
+      "mae": 0.2563920081,
+      "r2": 0.2366468739,
+      "sign_accuracy": 0.6520558094
+    },
+    {
+      "horizon_s": 1.0,
+      "model": "persistence",
+      "population": "holdout",
+      "rows": 12372,
+      "rmse": 0.5635177347,
+      "mae": 0.3447733958,
+      "r2": -1.36341e-05,
+      "sign_accuracy": 0.0
+    },
+    {
+      "horizon_s": 1.0,
+      "model": "parent_controls",
+      "population": "holdout",
+      "rows": 12372,
+      "rmse": 0.4714305892,
+      "mae": 0.3405659064,
+      "r2": 0.3001156834,
+      "sign_accuracy": 0.6974762373
+    },
+    {
+      "horizon_s": 1.0,
+      "model": "instantaneous_ab",
+      "population": "holdout",
+      "rows": 12372,
+      "rmse": 0.4670668545,
+      "mae": 0.342422798,
+      "r2": 0.3130124897,
+      "sign_accuracy": 0.6970392221
+    },
+    {
+      "horizon_s": 1.0,
+      "model": "gross_exchange",
+      "population": "holdout",
+      "rows": 12372,
+      "rmse": 0.4542414565,
+      "mae": 0.3311186586,
+      "r2": 0.3502230823,
+      "sign_accuracy": 0.6926690703
+    },
+    {
+      "horizon_s": 1.0,
+      "model": "directed_rab",
+      "population": "holdout",
+      "rows": 12372,
+      "rmse": 0.4536705055,
+      "mae": 0.3318071601,
+      "r2": 0.3518555074,
+      "sign_accuracy": 0.6916857861
+    },
+    {
+      "horizon_s": 2.0,
+      "model": "persistence",
+      "population": "holdout",
+      "rows": 11672,
+      "rmse": 0.7411331864,
+      "mae": 0.5111192485,
+      "r2": -5.3859e-05,
+      "sign_accuracy": 0.0
+    },
+    {
+      "horizon_s": 2.0,
+      "model": "parent_controls",
+      "population": "holdout",
+      "rows": 11672,
+      "rmse": 0.5249529974,
+      "mae": 0.402050215,
+      "r2": 0.4982681064,
+      "sign_accuracy": 0.7678804293
+    },
+    {
+      "horizon_s": 2.0,
+      "model": "instantaneous_ab",
+      "population": "holdout",
+      "rows": 11672,
+      "rmse": 0.5137656712,
+      "mae": 0.3922975448,
+      "r2": 0.5194251561,
+      "sign_accuracy": 0.7613602167
+    },
+    {
+      "horizon_s": 2.0,
+      "model": "gross_exchange",
+      "population": "holdout",
+      "rows": 11672,
+      "rmse": 0.508662569,
+      "mae": 0.3846307131,
+      "r2": 0.5289245955,
+      "sign_accuracy": 0.7590530645
+    },
+    {
+      "horizon_s": 2.0,
+      "model": "directed_rab",
+      "population": "holdout",
+      "rows": 11672,
+      "rmse": 0.5102032143,
+      "mae": 0.3850880469,
+      "r2": 0.5260666726,
+      "sign_accuracy": 0.7574480891
+    },
+    {
+      "horizon_s": 5.0,
+      "model": "persistence",
+      "population": "holdout",
+      "rows": 9572,
+      "rmse": 0.9701727559,
+      "mae": 0.7679114159,
+      "r2": -0.001809134,
+      "sign_accuracy": 0.0
+    },
+    {
+      "horizon_s": 5.0,
+      "model": "parent_controls",
+      "population": "holdout",
+      "rows": 9572,
+      "rmse": 0.5518700087,
+      "mae": 0.4498680453,
+      "r2": 0.6758392536,
+      "sign_accuracy": 0.8455212269
+    },
+    {
+      "horizon_s": 5.0,
+      "model": "instantaneous_ab",
+      "population": "holdout",
+      "rows": 9572,
+      "rmse": 0.5455382506,
+      "mae": 0.437791814,
+      "r2": 0.6832349551,
+      "sign_accuracy": 0.8428539675
+    },
+    {
+      "horizon_s": 5.0,
+      "model": "gross_exchange",
+      "population": "holdout",
+      "rows": 9572,
+      "rmse": 0.5293612393,
+      "mae": 0.4265049502,
+      "r2": 0.7017426778,
+      "sign_accuracy": 0.858190709
+    },
+    {
+      "horizon_s": 5.0,
+      "model": "directed_rab",
+      "population": "holdout",
+      "rows": 9572,
+      "rmse": 0.5286970094,
+      "mae": 0.4222404906,
+      "r2": 0.7024907006,
+      "sign_accuracy": 0.8616359191
+    }
+  ]
+}

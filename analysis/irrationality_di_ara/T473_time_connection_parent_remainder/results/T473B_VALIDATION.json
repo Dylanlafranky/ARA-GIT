@@ -1,0 +1,159 @@
+{
+  "status": "passed",
+  "passed": 19,
+  "total": 19,
+  "checks": [
+    {
+      "group": "source",
+      "check": "raw event eligibility matches saved",
+      "passed": true,
+      "observed": "120",
+      "expected": "120",
+      "note": ""
+    },
+    {
+      "group": "source",
+      "check": "all 33 raw files are present",
+      "passed": true,
+      "observed": "33",
+      "expected": "33",
+      "note": ""
+    },
+    {
+      "group": "source",
+      "check": "event trajectories respect frozen source split",
+      "passed": true,
+      "observed": "{'development': 12, 'holdout': 10}",
+      "expected": "subsets of source-authored development/holdout trajectories",
+      "note": ""
+    },
+    {
+      "group": "selection",
+      "check": "candidate scales use identical development origins",
+      "passed": true,
+      "observed": "[1366, 1366]",
+      "expected": "[1366, 1366]",
+      "note": ""
+    },
+    {
+      "group": "selection",
+      "check": "candidate scales use identical origin keys",
+      "passed": true,
+      "observed": "key sets compared",
+      "expected": "equal",
+      "note": ""
+    },
+    {
+      "group": "selection",
+      "check": "normalized-skill rule selects saved parent scale",
+      "passed": true,
+      "observed": "['4x', 0.12513332016527992]",
+      "expected": "4x",
+      "note": ""
+    },
+    {
+      "group": "selection",
+      "check": "selected horizon is four child wavelengths",
+      "passed": true,
+      "observed": "11.600000000000001",
+      "expected": "11.600000000000001",
+      "note": ""
+    },
+    {
+      "group": "causality",
+      "check": "future index is strictly after source index",
+      "passed": true,
+      "observed": "116",
+      "expected": ">0",
+      "note": ""
+    },
+    {
+      "group": "causality",
+      "check": "selected parent horizon is exactly 116 samples",
+      "passed": true,
+      "observed": "[np.int64(116)]",
+      "expected": "[116]",
+      "note": ""
+    },
+    {
+      "group": "causality",
+      "check": "development and holdout trajectories are disjoint",
+      "passed": true,
+      "observed": "disjoint",
+      "expected": "True",
+      "note": ""
+    },
+    {
+      "group": "features",
+      "check": "selected causal feature rows are finite",
+      "passed": true,
+      "observed": "2894",
+      "expected": "all finite",
+      "note": ""
+    },
+    {
+      "group": "models",
+      "check": "all selected-scale holdout RMSE values recompute",
+      "passed": true,
+      "observed": "{'persistence': 0.6704063696641333, 'clock_parent': 0.5192648797832851, 'connection': 0.5415372731879914, 'time_history': 0.49383108445332874, 'joint_no_remainder': 0.5395997692830689, 'joint_remainder': 0.572103707751958}",
+      "expected": "{'persistence': 0.6704063696641333, 'clock_parent': 0.5192648797832851, 'connection': 0.5415372731879914, 'time_history': 0.4938310844533287, 'joint_no_remainder': 0.5395997692830689, 'joint_remainder': 0.572103707751958}",
+      "note": ""
+    },
+    {
+      "group": "models",
+      "check": "prediction row grid is complete",
+      "passed": true,
+      "observed": "9168",
+      "expected": "9168",
+      "note": ""
+    },
+    {
+      "group": "uncertainty",
+      "check": "identity-bootstrap summaries recompute",
+      "passed": true,
+      "observed": "8004",
+      "expected": "all comparators",
+      "note": ""
+    },
+    {
+      "group": "controls",
+      "check": "history-shift p-value recomputes",
+      "passed": true,
+      "observed": "0.32338308457711445",
+      "expected": "0.32338308457711445",
+      "note": ""
+    },
+    {
+      "group": "controls",
+      "check": "time reversal swaps directional histories",
+      "passed": true,
+      "observed": "[np.float64(4.440892098500626e-16), np.float64(8.326672684688674e-17)]",
+      "expected": "both <1e-12",
+      "note": ""
+    },
+    {
+      "group": "claim",
+      "check": "joint support status follows frozen rule",
+      "passed": true,
+      "observed": "[False, 'joint_prediction_not_supported']",
+      "expected": "frozen rule",
+      "note": ""
+    },
+    {
+      "group": "claim",
+      "check": "remainder support follows frozen rule",
+      "passed": true,
+      "observed": "False",
+      "expected": "False",
+      "note": ""
+    },
+    {
+      "group": "claim",
+      "check": "physical boundary is retained",
+      "passed": true,
+      "observed": "Forecasts the measured combustion\u2013exhaust parent response, not external fuel commands, torque, whole-engine failure, death or universal Time.",
+      "expected": "combustion-exhaust response only",
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+group,check,passed,observed,expected,note
+source,raw event eligibility matches saved,True,120,120,
+source,eligible-event trajectories respect source split,True,"{'development': 12, 'holdout': 10}",subsets of 20 development and 13 holdout source trajectories,Eleven source trajectories contain no eligible cutoff window and remain part of the reference/source audit.
+source,all 33 raw files are present,True,33,33,
+models,complete model/horizon/population grid,True,40,40,
+models,finite nonnegative RMSE and MAE,True,0.2243366646604243,>=0 and finite,
+models,primary improvement recomputes,True,0.0005709509211074271,0.0005709509211074271,
+uncertainty,bootstrap observed and interval recompute,True,"[0.0005709509211074, np.float64(-0.0006327488851607501), np.float64(0.0020084350629568067)]","[np.float64(0.0005709509211074), np.float64(-0.0006327488851608), np.float64(0.0020084350629568)]",
+controls,circular-shift p recomputes,True,0.004975124378109453,0.004975124378109453,
+controls,reversal swaps directions,True,"[np.float64(4.440892098500626e-16), np.float64(8.326672684688674e-17)]",both <1e-12,
+claim,status follows frozen three-part rule,True,"[False, 'directional_warning_not_supported']",directional_warning_not_supported,
+claim,functional-health boundary retained,True,"Future parent coherence only; no torque, whole-engine health, death or failure outcome.",explicit absence of torque/function,
+geometry,crossing stages are valid,True,"['cutoff', 'pre-cut', 'restoration']",three frozen stages,
+geometry,every holdout event has a crossing,True,70,70,descriptive recurrence only
+geometry,equality sample obeys frozen band,True,0.0999987907522585,<=0.10,
+lead,all holdout events are evaluable,True,70,70,
+controls,matched pseudo envelope covers all holdout events,True,70,70,

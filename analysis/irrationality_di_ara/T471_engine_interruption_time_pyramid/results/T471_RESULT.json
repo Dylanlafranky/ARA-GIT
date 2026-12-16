@@ -1,0 +1,93 @@
+{
+  "source": {
+    "bosch_trajectories": 33,
+    "development_trajectories": 20,
+    "holdout_trajectories": 13,
+    "eligible_events": 120,
+    "development_events": 50,
+    "holdout_events": 70
+  },
+  "reference": {
+    "reference_feature_count": 90,
+    "reference_rows": 244501,
+    "residual_medians": {
+      "particle_number": -0.037188521592454005,
+      "co": -0.029283535759383916,
+      "co2": 0.005511172499937794,
+      "hc": -0.017885934060434372,
+      "nox": -0.003822878889208514,
+      "o2": -0.02977507635765758,
+      "temp_exhaust": 0.0099556224340549,
+      "temp_catalyst": 0.0058395497024335
+    },
+    "residual_scales": {
+      "particle_number": 0.3067189404557088,
+      "co": 0.20231892858532924,
+      "co2": 0.06438292824836832,
+      "hc": 0.14949723855966685,
+      "nox": 0.20915939166826358,
+      "o2": 0.17522725953429857,
+      "temp_exhaust": 0.26025312607201234,
+      "temp_catalyst": 0.2634148329057755
+    },
+    "scale_fast": 17.666387566668693,
+    "scale_slow": 6.330125755954346,
+    "fuel_baseline": -0.116439964,
+    "fuel_full_cut": 8.68216565
+  },
+  "geometry": {
+    "median_interruption_loss_dev": 1.4522806159016952,
+    "median_interruption_loss_holdout": 1.5974940742536325,
+    "median_restoration_support_holdout": 0.9139035878300508,
+    "holdout_closure_rate": 0.44285714285714284,
+    "median_final_r_ab_holdout": 26.494328719035515,
+    "reverse_r_ab_max_abs_error": 3.552713678800501e-14,
+    "orientation_reverse_max_abs_error": 1.9984014443252818e-15
+  },
+  "reconstruction": {
+    "controls_only": {
+      "prevalence": 0.02211470520019202,
+      "average_precision": 0.9146514969417011,
+      "roc_auc": 0.9967185000437901,
+      "balanced_accuracy": 0.969418340905914
+    },
+    "children_only": {
+      "prevalence": 0.02211470520019202,
+      "average_precision": 0.6716905396091788,
+      "roc_auc": 0.9844340851832265,
+      "balanced_accuracy": 0.9185131552766738
+    },
+    "combined": {
+      "prevalence": 0.02211470520019202,
+      "average_precision": 0.924341375904052,
+      "roc_auc": 0.9977231902321174,
+      "balanced_accuracy": 0.9720497298799692
+    }
+  },
+  "forecast": {
+    "controls_only": {
+      "prevalence": 0.007362559123998962,
+      "average_precision": 0.08751223777712723,
+      "roc_auc": 0.946434440700285,
+      "balanced_accuracy": 0.8834337522569968
+    },
+    "children_only": {
+      "prevalence": 0.007362559123998962,
+      "average_precision": 0.06636582841045145,
+      "roc_auc": 0.8895839523316855,
+      "balanced_accuracy": 0.8121041062428203
+    },
+    "combined": {
+      "prevalence": 0.007362559123998962,
+      "average_precision": 0.11217761619870029,
+      "roc_auc": 0.9660851714557394,
+      "balanced_accuracy": 0.8900123339941345
+    }
+  },
+  "shift_null": {
+    "observed_ap": 0.924341375904052,
+    "median_shifted_ap": 0.024170991948596735,
+    "empirical_p_upper": 0.004975124378109453
+  },
+  "rab_display_scale": 34.96276731269069
+}

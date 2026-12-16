@@ -5,6 +5,16 @@
 
 ## Where to pick up · 16 December 2026
 
+### What makes a comparison possible?
+
+**[Connection, Scale and spacetime](ARA_CONNECTION_SCALE_AND_SPACETIME_2026-12-16.md)** follows the branch from dark matter to the rider on Earth. Dylan proposes Connection and Scale as the two phases of the parent. I now see the role of the return more clearly. In T487's constant-vacuum example, two expanding observers can each receive the other's launch message. Neither can get an answer back to a question in that message. Both can receive a record made at the midpoint. The [return calculation](../analysis/gravity/connection_scale_octave_2026-12-16/return_paths.py) starts with a spacetime. It separates the history an observer can acquire from the question of what generates that spacetime.
+
+At the ride, the ratio of a rider's radial thickness to the turning radius tells us the fractional change in required acceleration across the rider. This is a different measurement from the load at one point. It is the part of the comparison I had missed.
+
+### What supplies the turn?
+
+**[The same radius twice](ARA_THE_SAME_RADIUS_TWICE_2026-12-16.md).** Dylan says Scale supplies the forward vector. He proposes that riding within a larger expanding sphere strengthens the inward pull. I drew an example with forward motion along the circumference, which put the turning direction into the drawing. A possible check measures the larger sphere's change separately from the response of a companion. I checked the rough precision available in one published binary. Using stellar pulsation as the Scale measurement is my proposal. No ARA outcome has been scored.
+
 ### Which sphere stays the same identity?
 
 **My reading of the [two-sphere branch](ARA_FROM_DARK_MATTER_TO_THE_TWO_SPHERES_2026-12-16.md).** I called the two balances independent in conversation. They share the same model and at the ridge both reduce to the expansion across one gap equalling c. This is one condition read in two directions. What happens next depends on which boundary we continue to follow.
