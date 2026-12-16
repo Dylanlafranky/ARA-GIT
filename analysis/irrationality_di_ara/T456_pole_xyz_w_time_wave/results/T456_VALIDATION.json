@@ -1,0 +1,64 @@
+{
+  "test": "T456",
+  "checks_passed": 11,
+  "checks_total": 11,
+  "all_passed": true,
+  "assessment": "Share with explicit candidate-W and reflected-control caveats",
+  "checks": [
+    {
+      "check": "EOP source checksum",
+      "passed": true,
+      "detail": "4fe5e239a6ecacdbf91ce850c39e9827cdbc88ca4836f43a07253eff2eec3f6d"
+    },
+    {
+      "check": "daily EOP sequence is chronological and gap-free",
+      "passed": true,
+      "detail": "rows=15551; 1984-01-01 to 2026-07-29"
+    },
+    {
+      "check": "spatial Z is exactly the declared dependent sphere completion",
+      "passed": true,
+      "detail": "max z diff=1.11e-16; max deflection diff=8.88e-16 ppt"
+    },
+    {
+      "check": "candidate W uses the declared wrapped phase 0-2 map",
+      "passed": true,
+      "detail": "max diff=4.44e-16; valid fraction=0.9487"
+    },
+    {
+      "check": "forecasts are prospective with target-date splits",
+      "passed": true,
+      "detail": "rows=8214; minimum target lead=7 days"
+    },
+    {
+      "check": "forecast metric table reproduces from the ledger",
+      "passed": true,
+      "detail": "max numeric diff=4.67e-13"
+    },
+    {
+      "check": "normalized component-energy rows sum to one per split",
+      "passed": true,
+      "detail": "development=1.000000000000; holdout=1.000000000000; validation=1.000000000000"
+    },
+    {
+      "check": "all downloaded GFZ EAM files are hash-locked",
+      "passed": true,
+      "detail": "files=129; manifest rows=129"
+    },
+    {
+      "check": "reflected-W control symmetry is detected and disclosed",
+      "passed": true,
+      "detail": "live and reflected MAE are identical because a fitted sin/cos pair is reflection-invariant"
+    },
+    {
+      "check": "frozen gate accounting is preserved",
+      "passed": true,
+      "detail": "2/8 gates passed; G5 retained but non-diagnostic"
+    },
+    {
+      "check": "bounded report artifact structure",
+      "passed": true,
+      "detail": "datasets=12; max rows=684; bytes=567686"
+    }
+  ]
+}

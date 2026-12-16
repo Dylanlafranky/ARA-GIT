@@ -1,0 +1,202 @@
+{
+  "test": "T463_time_te_ara_cycle_path",
+  "seed": 4632026,
+  "null_replicates": 2000,
+  "source": {
+    "doi": "10.5061/dryad.m5576kb",
+    "division_file": "analysis/irrationality_di_ara/T451_birth_to_death_source_inventory/source/dryad_ecoli/div2.1.csv",
+    "length_file": "analysis/irrationality_di_ara/T451_birth_to_death_source_inventory/source/dryad_ecoli/leng3.1.csv",
+    "frame_minutes": 4.0
+  },
+  "scales": {
+    "tau_star_minutes": 24.0,
+    "g_star_log_growth": 0.5962973545700276,
+    "arc_star": 1.5654937929916075,
+    "l1_star": 2.0717470979734456,
+    "net_star": 1.4281456001036068
+  },
+  "smooth_scales": {
+    "tau_star_minutes": 24.0,
+    "g_star_log_growth": 0.4719102075163171,
+    "arc_star": 1.5439942059549607,
+    "l1_star": 2.0274203220026035,
+    "net_star": 1.4347327947370452
+  },
+  "audit": {
+    "source_rows": 1682,
+    "unique_keys": 1682,
+    "history_intervals": 1195,
+    "candidate_event_pairs": 28105,
+    "eligible_before_parent_rule": 24137,
+    "excluded_multi_boundary": 633,
+    "excluded_missing_or_nonpositive_length": 85,
+    "excluded_short_cycle": 3250,
+    "parents_under_five_cycles": 612,
+    "cycles_removed_by_parent_rule": 517,
+    "eligible_cycles": 23620,
+    "eligible_parents": 1070
+  },
+  "cohorts": [
+    {
+      "cohort": "Development Cell 1",
+      "parents": 618,
+      "cycles": 15237,
+      "relation_closure_mae": 0.7510720621531229,
+      "clock_closure_mae": 0.6767736431055982,
+      "length_closure_mae": 0.582257588963258,
+      "relation_gain_vs_clock": -0.10978326328812402,
+      "relation_gain_vs_length": -0.28993091097438256,
+      "relation_ridge_phase": 1.090389193116602,
+      "relation_brier": 0.22184073591795778,
+      "clock_brier": 0.22161954028032682,
+      "length_brier": 0.1651579760544507,
+      "relation_brier_gain_vs_clock": -0.0009980872505698946,
+      "relation_brier_gain_vs_length": -0.34320328462259314,
+      "relation_auroc": 0.7047532159204889,
+      "clock_auroc": 0.6915898646099721,
+      "length_auroc": 0.8260421408953293,
+      "median_signed_area": 0.10219834425425421,
+      "median_tortuosity": 1.0686840544552307,
+      "median_parent_rho_relation_end": -0.015920286609941783
+    },
+    {
+      "cohort": "Holdout Cell 1",
+      "parents": 149,
+      "cycles": 3621,
+      "relation_closure_mae": 0.7503215519557567,
+      "clock_closure_mae": 0.6717297247537513,
+      "length_closure_mae": 0.5889260297240868,
+      "relation_gain_vs_clock": -0.11699918033375152,
+      "relation_gain_vs_length": -0.2740505837503634,
+      "relation_ridge_phase": 1.1076691955576672,
+      "relation_brier": 0.22353581071196482,
+      "clock_brier": 0.2233290127003973,
+      "length_brier": 0.16818847083887298,
+      "relation_brier_gain_vs_clock": -0.0009259791599265189,
+      "relation_brier_gain_vs_length": -0.3290792739659035,
+      "relation_auroc": 0.7042501948136766,
+      "clock_auroc": 0.6903823640019189,
+      "length_auroc": 0.8217380453893783,
+      "median_signed_area": 0.10657485160951977,
+      "median_tortuosity": 1.0690625223119237,
+      "median_parent_rho_relation_end": -0.02358974358974359
+    },
+    {
+      "cohort": "Lineage transfer Cell 2",
+      "parents": 258,
+      "cycles": 4151,
+      "relation_closure_mae": 1.288933666050203,
+      "clock_closure_mae": 1.0695414759495703,
+      "length_closure_mae": 0.7379086538579561,
+      "relation_gain_vs_clock": -0.20512733263181776,
+      "relation_gain_vs_length": -0.7467387857716012,
+      "relation_ridge_phase": 1.0110003775180292,
+      "relation_brier": 0.20360133668438196,
+      "clock_brier": 0.20377896191294825,
+      "length_brier": 0.16788434050494994,
+      "relation_brier_gain_vs_clock": 0.0008716563618680656,
+      "relation_brier_gain_vs_length": -0.2127476337102384,
+      "relation_auroc": 0.6176955103028128,
+      "clock_auroc": 0.6120137186232013,
+      "length_auroc": 0.7967706134378051,
+      "median_signed_area": 0.11043225916207142,
+      "median_tortuosity": 1.0802925223946758,
+      "median_parent_rho_relation_end": -0.022145011850894205
+    },
+    {
+      "cohort": "Lineage transfer Cell 3",
+      "parents": 45,
+      "cycles": 611,
+      "relation_closure_mae": 1.9766387379792059,
+      "clock_closure_mae": 1.8248772504091653,
+      "length_closure_mae": 0.7955789163500636,
+      "relation_gain_vs_clock": -0.083162573009233,
+      "relation_gain_vs_length": -1.4845288095963856,
+      "relation_ridge_phase": 1.028601015293059,
+      "relation_brier": 0.22060299575063902,
+      "clock_brier": 0.23733186774296547,
+      "length_brier": 0.18481648798771538,
+      "relation_brier_gain_vs_clock": 0.07048725546812831,
+      "relation_brier_gain_vs_length": -0.19363265773832009,
+      "relation_auroc": 0.4596289341993642,
+      "clock_auroc": 0.4494678173280435,
+      "length_auroc": 0.759411248261226,
+      "median_signed_area": 0.10655083389901206,
+      "median_tortuosity": 1.0807270596912932,
+      "median_parent_rho_relation_end": 0.0
+    }
+  ],
+  "holdout_order_null": {
+    "observed_median_signed_area": 0.10657485160951977,
+    "null_q025": 0.07694396228005458,
+    "null_median": 0.07892539846891156,
+    "null_q975": 0.08081980823212359,
+    "empirical_two_sided_p": 0.0004997501249375312,
+    "observed_median_ridge_phase": 1.1076691955576672,
+    "ridge_null_median": 1.08273532489056,
+    "ridge_empirical_two_sided_p": 0.0004997501249375312
+  },
+  "parent_order_null": {
+    "observed_median_cell_rho": -0.02358974358974359,
+    "null_q025": -0.04396008403361345,
+    "null_median": 0.0,
+    "null_q975": 0.04539342179559566,
+    "empirical_two_sided_p": 0.29735132433783107
+  },
+  "reversal": {
+    "max_path_amount_error": 7.105427357601002e-14,
+    "max_area_sign_flip_error": 3.019806626980426e-14
+  },
+  "gates": {
+    "G1": false,
+    "G2": false,
+    "G3": false,
+    "G4": true,
+    "G5": true,
+    "G6": false
+  },
+  "gates_passed": 2,
+  "interpretation": "local within-cycle geometry",
+  "event_models": {
+    "clock": {
+      "mean": 1.6651388022855977,
+      "scale": 1.952883144918902,
+      "beta": [
+        -0.6948615083256385,
+        0.12239053106329086
+      ]
+    },
+    "length": {
+      "mean": 0.7752379102805668,
+      "scale": 0.9010588006528869,
+      "beta": [
+        -0.8580630785175429,
+        1.3509638750266386
+      ]
+    },
+    "additive": {
+      "mean": 1.6193724548490862,
+      "scale": 2.2837586815021615,
+      "beta": [
+        -0.6946146496240897,
+        0.11472721914983035
+      ]
+    },
+    "net": {
+      "mean": 1.38008355768105,
+      "scale": 1.4203464582074563,
+      "beta": [
+        -0.6999305780390224,
+        0.29561199495656854
+      ]
+    },
+    "relation": {
+      "mean": 1.6618135393871976,
+      "scale": 2.325832948029031,
+      "beta": [
+        -0.6942660249582775,
+        0.09921606632271117
+      ]
+    }
+  }
+}

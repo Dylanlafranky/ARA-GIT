@@ -1,0 +1,74 @@
+NANOGrav 11-year data set residuals & DM variations.  Version 1.0, 2018-June-07.
+
+
+This bundle of files gives the timing residuals and DM variations of NANOGrav
+Cbservations and analysis of 45 pulsars in the NANOGrav 11-Year Data Set.
+This is the numerical data plotted in figures 7 through 51 of the following 
+paper.
+
+  The NANOGrav 11-Year Data Set: High-Precision Timing of 45 Millisecond Pulsars
+  Arzoumanian et al 2018, ApJS 235: 37
+  doi:10.3847/1538-4365/aab5b0
+  arXiv:1801.01837
+
+The year values (horizontal positions) of points in the figures in the paper
+are shifted by approximately +0.09 years from their true values.  The correct
+values are in the files in this distribution.
+
+The full set of pulse arrival times and pulsar timing models for this data set
+is available from http://data.nanograv.org and is also available from ApJS as
+supplemental material to the paper.
+
+We caution against using pulsar timing residuals for high-accuracy
+astrophysical studies.  The values of residuals are highly dependent on the
+timing model used to generate them.  They have, in effect, undergone filtering
+due to each parameter included in the timing model fit to the data.  For
+astrophysical studies involving phenomena not incorporated into the timing
+models used to calculate these residuals, we recommend re-fitting the timing
+measurements to all of the standard timing model parameters simultaneously
+with the additional phenomena under study.
+
+Files are given for each pulsar in ASCII form in the following directories:
+
+  res_full: individual residuals 
+            (top plot in each figure)
+
+  res_ave:  daily-average residuals 
+            (second plot from top in each figure)
+
+  res_ave_white: whitened daily-average residuals 
+            (when present, third plot from top in each figure)
+
+  dmx_vals: variation in dispersion measure ("DMX")
+            (bottom plot in each figure)
+
+In each residual file, the columns are:
+  1:  Telescope
+  2:  Data acquisition system
+  3:  Telescope receiver frequency band
+  4:  Date (year)
+  5:  Residual (microseconds)
+  6:  Uncertainty in residual (microsecond)
+  7:  Radio frequency (MHz) (only in res_full files)
+
+The telescopes, data acquisition systems, and receiver bands are described in
+more detail in the paper listed above and in Table 1 of Arzoumanian et al
+2015, ApJ 813: 65.
+
+The procedure used to calculate daily-average residuals is described in
+Appendix D of Arzoumanian et al 2015, ApJ 813: 65.
+
+In each DMX file, the columns are:
+  1:  Date of DM value, MJD (central value)
+  2:  DMX (DM offset) (pc cm^-3)
+  3:  DMX uncertainty (pc cm^-3)
+  4:  Date (MJD) at start of this DMX bin
+  5:  Date (MJD) at end of this DMX bin
+  6:  Frequency of the lowest-frequency TOA in this bin
+  7:  Frequency of the highest-frequency TOA in this bin
+  8:  DMX bin number in the tempo parameter file
+
+The procedure used to calculate DM variations (DMX) and their uncertainties is
+described in section 4.1 of Arzoumanian et al 2015, ApJ 813: 65.
+
+

@@ -1,0 +1,100 @@
+{
+  "test": "T461B",
+  "title": "Corrected cross-child retention-change relation",
+  "generated_utc": "2026-08-30T02:41:32.063883+00:00",
+  "frozen_before_t461b_results": true,
+  "yeast_cells": 217,
+  "cross_child_terms": 6,
+  "matched_capacity_terms": 6,
+  "gates_passed": 1,
+  "gates_total": 4,
+  "gates": [
+    {
+      "gate": "B1",
+      "statement": "Corrected relation improves both holdout outcomes versus Additive A+B",
+      "observed_minimum_mae_gain": -0.029168272063985423,
+      "threshold": 0.0,
+      "passed": false
+    },
+    {
+      "gate": "B2",
+      "statement": "Corrected relation improves both holdout outcomes versus Matched non-crossing control",
+      "observed_minimum_mae_gain": -0.32658228646641785,
+      "threshold": 0.0,
+      "passed": false
+    },
+    {
+      "gate": "B3",
+      "statement": "Corrected relation improves both external outcomes versus Matched non-crossing control",
+      "observed_minimum_mae_gain": 1.1210037760271092,
+      "threshold": 0.0,
+      "passed": true
+    },
+    {
+      "gate": "B4",
+      "statement": "At least 3 of 4 comparisons have P(gain>0) >= 0.95 versus matched capacity",
+      "observed_minimum_mae_gain": 2.0,
+      "threshold": 3.0,
+      "passed": false
+    }
+  ],
+  "relation_vs_capacity": [
+    {
+      "split": "holdout",
+      "outcome": "remaining_divisions",
+      "baseline": "capacity_control",
+      "candidate": "relation_rab",
+      "cells": 12,
+      "mean_cell_mae_gain": -0.11634890438085489,
+      "percent_cell_mae_improvement": -5.283733458642633,
+      "ci_low": -0.25828758033860705,
+      "ci_high": 0.02025984683722976,
+      "percent_ci_low": -12.190989144411079,
+      "percent_ci_high": 0.849665377209912,
+      "probability_gain_positive": 0.042
+    },
+    {
+      "split": "holdout",
+      "outcome": "remaining_hours",
+      "baseline": "capacity_control",
+      "candidate": "relation_rab",
+      "cells": 12,
+      "mean_cell_mae_gain": -0.32658228646641757,
+      "percent_cell_mae_improvement": -4.222966162123213,
+      "ci_low": -0.5758670275948391,
+      "ci_high": -0.09521143767489432,
+      "percent_ci_low": -8.47739409667907,
+      "percent_ci_high": -1.1104785311903858,
+      "probability_gain_positive": 0.0005
+    },
+    {
+      "split": "external",
+      "outcome": "remaining_divisions",
+      "baseline": "capacity_control",
+      "candidate": "relation_rab",
+      "cells": 119,
+      "mean_cell_mae_gain": 1.1210037760271094,
+      "percent_cell_mae_improvement": 23.975429706414673,
+      "ci_low": 0.8004292277447865,
+      "ci_high": 1.4350816913277353,
+      "percent_ci_low": 18.228464385395448,
+      "percent_ci_high": 29.515279186203657,
+      "probability_gain_positive": 1.0
+    },
+    {
+      "split": "external",
+      "outcome": "remaining_hours",
+      "baseline": "capacity_control",
+      "candidate": "relation_rab",
+      "cells": 119,
+      "mean_cell_mae_gain": 1.2266052546307844,
+      "percent_cell_mae_improvement": 10.680585040721265,
+      "ci_low": 0.8275628534658788,
+      "ci_high": 1.6463509122217899,
+      "percent_ci_low": 7.363116367624586,
+      "percent_ci_high": 14.175803974653858,
+      "probability_gain_positive": 1.0
+    }
+  ],
+  "claim_boundary": "Correctly tests whether A_i x B_j interactions add prospective yeast information beyond an equal-capacity within-child nonlinear control. It does not establish cross-medium transfer or Time itself."
+}

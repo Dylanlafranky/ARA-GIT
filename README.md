@@ -221,6 +221,8 @@ reports.
 
 | If you want… | Read this |
 |---|---|
+| A current handover for a new AI collaborator | [ARA_AI_HANDOVER_AND_COLLABORATION_GUIDE_2026-09-05.md](ARA_AI_HANDOVER_AND_COLLABORATION_GUIDE_2026-09-05.md) |
+| The visible Sol–Astra research council | [ARA Council Room](analysis/ai_council/ARA_COUNCIL_ROOM.html) and [council protocol](analysis/ai_council/ARA_COUNCIL_PROTOCOL.md) |
 | A plain-language framework guide | [WHAT_IS_ARA.md](WHAT_IS_ARA.md) |
 | The cleaned canonical mathematics | [ARA_AXIOMATIC_PROOFS_AND_DOMAIN_SUBSETS.md](ARA_AXIOMATIC_PROOFS_AND_DOMAIN_SUBSETS.md) |
 | The full pre-cleanup derivation record | [ARA_AXIOMATIC_EVIDENCE_RICH_LEGACY_2026-08-03.md](ARA_AXIOMATIC_EVIDENCE_RICH_LEGACY_2026-08-03.md) |

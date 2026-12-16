@@ -1,0 +1,197 @@
+NANOGrav 11-year data set
+Public release "11yv1" 2018/02/26
+
+OVERVIEW
+--------
+
+  This file contains TOAs and timing solutions for the NANOGrav 11-year
+data set, covering data taken from 2005 to 2016.0 using Arecibo and the
+GBT, with ASP/GASP and GUPPI/PUPPI backend instrumentation.  A detailed
+description of the data set and timing methodology is published as "The
+NANOGrav 11-Year Data Set: High-precision timing of 45 Millisecond
+Pulsars" by Arzoumanian et al. (2018; arXiv:1801.01837); this paper
+should be cited in any use of this data set.  Further questions about
+the contents of this data set can be sent to David Nice
+(niced@lafayette.edu) or Paul Demorest (pdemores@nrao.edu).
+
+  The current version is the initial public release, with updates to
+support files made time of resubmission of the accompanying paper.
+While we do not anticipate any major changes, minor changes in the
+contents are possible, and will be made available with an updated
+version number
+
+  This release is designed to be archived with the paper described above
+and to be available from NANOGrav at http://data.nanograv.org.
+
+  All files are ASCII and are formatted for use with standard pulsar
+timing packages such as tempo and tempo2 except for profile template
+files which are FITS format.
+
+DIRECTORY AND FILE STRUCTURE (FURTHER DETAILS BELOW)
+---------------------------------------------------
+
+    NANOGrav_11y/par/*.par 
+        Timing model parameters for each pulsar
+    NANOGrav_11y/tim/*.tim 
+        Times-of-arrival (TOAs) for each pulsar
+    NANOGrav_11y/extratim/*.dmxcut 
+        TOAs cut due to lack of wide frequency coverage at a given epoch
+    NANOGrav_11y/extratim/*.cut 
+        TOAs cut for any reason other than the DM cut described above
+    NANOGrav_11y/alternate/NoRedNoisePars/par/*.par 
+        Phase predictive models (see description below)
+    NANOGrav_11y/clock
+        Files for tracing observatory-measured TOAs to clock standards.
+    NANOGrav_11y/template/*.sum.sm
+        FITS format standard profile templates used for each pulsar/receiver.
+        
+
+PRIMARY PARAMETER AND TOA FILES AND THEIR USE
+---------------------------------------------
+
+  The primary files in this data set are the parameters and TOAs in the
+NANOGrav_11y/par and NANOGrav_11y/tim directories.  With the exception
+of J1713+0747, all par and tim files should work identically in both
+tempo and tempo2.  For J1713+0747, tempo2 requires an alternate par file
+(J1713+0747_NANOGrav_11yv0.t2.par).
+
+  Timing parameters listed in the .par file are documented at the following
+tempo and tempo2 websites:
+  http://tempo.sourceforge.net/reference_manual.html
+  http://tempo.sourceforge.net/ref_man_sections/parameter.txt
+  http://tempo.sourceforge.net/ref_man_sections/binary.txt
+  http://www.atnf.csiro.au/research/pulsar/tempo2/index.php?n=Main.Documentation
+  http://www.atnf.csiro.au/research/pulsar/tempo2/index.php?n=Documentation.Parameters
+
+  TOAs listed in the .tim file are in "tempo2" format, documented at the
+following tempo and tempo2 websites:
+  http://www.atnf.csiro.au/research/pulsar/tempo2/index.php?n=Documentation.ObservationFiles
+  http://tempo.sourceforge.net/ref_man_sections/toa.txt
+
+  In TOA files, lines starting with "C " are comments.
+
+  Other TOA lines begin with a raw data file name (as a historical
+reference to the origin of the data), the topocentric observing
+frequency in MHz, the TOA itself as an MJD, the uncertainty in the TOA
+in microseconds, and the observatory code ("ao" or "gbt" for Arecibo or
+the GBT.)  These are followed by the following flags:
+
+  -fe:     Front End (telescope receiver)
+  -be:     Back End (telescope data acquisition system)
+  -bw:     Bandwidth (bandwidth of spectral channels used for this TOA, in MHz)
+  -tobs:   Observing time (seconds)
+  -tmplt:  Filename of standard profile template used to calculate the TOA 
+  -nbin:   The number of bins in the original data profile (always 2048 in 
+             this data set)
+  -nch:    The number of raw spectral channels summed to produce the subband 
+             for this TOA
+  -nchan:  Spectral channel number after summing raw channels (number between 
+             1 and the number of channels)
+  -subint: Subintegration number in cases where a continuous observation was 
+             broken into small time segments (number between 0 and the number 
+             of subintegrations minus one)
+  -snr:    Signal-to-noise ratio reported by the psrchive program pat
+  -wt:     Channel weight: product of bandwidth and observation time (units of 
+             10^6 but otherwise dimensionless)
+  -proc:   Processing pipeline used to calculate the TOA ("9y" for TOAs 
+             calculated for the NANOGrav nine-year data set and imported 
+             directly into the 11-year data set; "11y" for TOAs newly calculated 
+             for the 11-year data set)
+  -pta:    Pulsar Timing Array (always "NANOGrav" in this data set)
+
+  This data set requires up-to-date installs of tempo or tempo2 in order
+to work correctly.  If your install of either is older than January 2018
+(tempo version 2018-01-05 db7fcf3; tempo2 version 2018.02.1), it should
+be updated from the source repositories at:
+
+   http://tempo.sourceforge.net
+   https://bitbucket.org/psrsoft/tempo2
+
+  All models included here are based on a generalized least squares
+(GLS) fit that includes a noise model with covariance between TOAs
+(ECORR/jitter parameters; RNAMP/RNIDX red noise parameters), as well as
+"traditional" EQUAD and EFAC parameters.  All noise model parameters are
+included in the par files.  In order to run tempo with GLS fitting, you
+must include the "-G" flag on the tempo command line.  Tempo2 will
+notice the presence of the relevant parameters and enable GLS fitting
+automatically.  If this seems not to be working, please check that your
+version of tempo/tempo2 is up to date as described above.  In tempo2, if
+GLS fitting is working, you should see output lines similar to:
+
+    [t2fit.C:99] NEW fit routine. GlobalFit=false
+    [t2fit.C:850] Generated 240 TNepochs from 4 TNECORRs
+    (...etc...)
+
+  The release contains a file named 'stats_11y_YYYYMMDD.dat' that lists
+the fit degrees of freedom (number of data points minus number of
+parameters), and the non-reduced chi2 achieved with tempo and tempo2 for
+each pulsar.  When starting to use this data set, or with a version
+update, it is highly recommended that you compare your local results
+with this table as a test that your tempo install, clock files, etc are
+set up correctly.
+
+PHASE-PREDICTIVE TIMING MODELS
+------------------------------
+
+  The primary timing models for some pulsars include stochastic red
+noise components, quantified via RNAMP and RNIDX parameters in their "par"
+files.  These are inherently unable to provide absolute pulse phase prediction
+across the observing time span for any given pulsar.  To allow for phase
+prediction, a second set of parameter files is provided in the
+NANOGrav_11y/alternate/NoRedNoisePars directory.  These files use a Taylor
+expansion of the pulse rotation frequency (parameters F2, F3, etc., beyond the
+usual rotation frequency F0 and spin-down rate F1) to model the red timing
+noise.  These parameters should interpolate well within the observing time
+span of each pulsar, but may not extrapolate well outside of the observing
+time spans.
+
+EXTRATIM: EXCISED TOAs
+----------------------
+
+  The NANOGrav_11y/extratim directory contains sets of supplementary TOAs that
+were not used in the timing model fits presented here.  The *.dmxcut files
+contain TOAs from observing epochs where small fractional bandwidth prevents a
+useful DM measurement.  The *.cut files contain a number of TOAs that were
+identified as outliers due to automated outlier detection (see paper for
+details) or manual editing.
+
+STANDARD PROFILE TEMPLATES
+--------------------------
+
+  The NANOGrav_11y/template directory contains all pulse profile templates
+used for generation of the TOAs in this data set.  The templates are given in
+PSRFITS format, and the template used for any given TOA can be identified via
+the -tmpl flag on the TOA line.  See the NANOGrav Nine-year data set paper
+(Arzoumanian et al 2015, ApJ 813, 65; arXiv:1505.07540)  and the NANOGrav
+Five-year data set paper (Demorest et al 2013, ApJ 562, 94; arXiv:1201.6641)
+for a description of the algorithms used in template profile generation.
+These templates can be read by the programs in the psrchive package at
+    http://psrchive.sourceforge.net/
+
+CLOCK FILES
+-----------
+
+  The clock files used for our analysis are provided in the clock/
+subdirectory.  While the standard files distributed with tempo/tempo2
+should be consistent with these, this may be a source of inconsistent
+results in the future.  Please see the README.clock file in that
+directory for installation instructions.  
+
+CHANGE LOG
+----------
+
+2017/10/23 (PBD)
+
+    Initial public release (11yv0) available on data.nanograv.org.
+
+2018/02/26 (DJN/PBD) 
+
+    Cleanup at time of resubmission of paper to AAS journals.
+    Added clock files. 
+    Added templates.
+    Added this README file.
+    Removed DE435 files.
+    Regenerate and rename predictive par files.
+    Increased version IF to 11yv1.
+
+

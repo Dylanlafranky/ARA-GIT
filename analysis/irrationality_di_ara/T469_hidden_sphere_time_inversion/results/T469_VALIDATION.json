@@ -1,0 +1,363 @@
+{
+  "test": "T469",
+  "status": "PASS",
+  "checks_passed": 31,
+  "checks_total": 31,
+  "assessment": "Share with caveats",
+  "checks": [
+    {
+      "check": "15 unique experiments in chronological order",
+      "passed": true,
+      "severity": "critical",
+      "evidence": {
+        "rows": 15,
+        "unique": 15
+      }
+    },
+    {
+      "check": "development and holdout split is 10/5",
+      "passed": true,
+      "severity": "critical",
+      "evidence": {
+        "development": 10,
+        "holdout": 5
+      }
+    },
+    {
+      "check": "same-scale local geometry is positive and complete",
+      "passed": true,
+      "severity": "critical",
+      "evidence": {
+        "h_m": {
+          "min": 0.0359999984502792,
+          "max": 0.1926785744726658
+        },
+        "r_m": {
+          "min": 0.0801435295525006,
+          "max": 0.6060390230077313
+        }
+      }
+    },
+    {
+      "check": "parent radius retained as a separate field",
+      "passed": true,
+      "severity": "critical",
+      "evidence": {
+        "local_median": 0.3337648590270259,
+        "parent_median": 0.7804817338413734
+      }
+    },
+    {
+      "check": "parent and local scale labels remain explicit",
+      "passed": true,
+      "severity": "high",
+      "evidence": {
+        "local_scale": "local child: apex rim + local depth",
+        "parent_scale": "wrong-scale control: parent reach + local depth"
+      }
+    },
+    {
+      "check": "diagnostic effective S recomputes",
+      "passed": true,
+      "severity": "critical",
+      "evidence": {
+        "max_abs_error": 8.326672684688674e-17
+      }
+    },
+    {
+      "check": "effective-S instability recomputes",
+      "passed": true,
+      "severity": "critical",
+      "evidence": {
+        "development_cv": 0.76836989522019
+      }
+    },
+    {
+      "check": "fixed-sphere holdout RMSE recomputes",
+      "passed": true,
+      "severity": "critical",
+      "evidence": {
+        "recomputed_m": 0.1027393776933954,
+        "stored_m": 0.1027393776933954
+      }
+    },
+    {
+      "check": "fixed-sphere baseline improvement recomputes",
+      "passed": true,
+      "severity": "critical",
+      "evidence": {
+        "improvement": 0.42582199824851563,
+        "baseline_rmse_m": 0.1789329744086278
+      }
+    },
+    {
+      "check": "every named model scores five holdouts",
+      "passed": true,
+      "severity": "high",
+      "evidence": [
+        {
+          "model": "fixed hidden sphere",
+          "holdout_valid": 5,
+          "holdout_rmse_m": 0.1027393776933954
+        },
+        {
+          "model": "paraboloid",
+          "holdout_valid": 5,
+          "holdout_rmse_m": 0.1035119569890718
+        },
+        {
+          "model": "parent-coupled sphere",
+          "holdout_valid": 5,
+          "holdout_rmse_m": 0.1383403524717306
+        },
+        {
+          "model": "no-growth baseline",
+          "holdout_valid": 5,
+          "holdout_rmse_m": 0.1789329744086278
+        },
+        {
+          "model": "log-time linear",
+          "holdout_valid": 5,
+          "holdout_rmse_m": 0.2244505860123374
+        },
+        {
+          "model": "cone",
+          "holdout_valid": 5,
+          "holdout_rmse_m": 0.2415139660118887
+        },
+        {
+          "model": "free power",
+          "holdout_valid": 5,
+          "holdout_rmse_m": 0.413201704795101
+        },
+        {
+          "model": "chronology-drift sphere",
+          "holdout_valid": 5,
+          "holdout_rmse_m": 0.5806358671933516
+        },
+        {
+          "model": "physical-time linear",
+          "holdout_valid": 5,
+          "holdout_rmse_m": 1.0967681106197429
+        }
+      ]
+    },
+    {
+      "check": "best model identity recomputes",
+      "passed": true,
+      "severity": "high",
+      "evidence": {
+        "model": "fixed hidden sphere",
+        "holdout_rmse_m": 0.1027393776933954
+      }
+    },
+    {
+      "check": "sphere-paraboloid near-tie remains visible",
+      "passed": true,
+      "severity": "critical",
+      "evidence": {
+        "rmse_difference_m": -0.0007725792956763955
+      }
+    },
+    {
+      "check": "exact holdout pairing control has all 120 permutations",
+      "passed": true,
+      "severity": "critical",
+      "evidence": {
+        "rows": 120,
+        "observed_rows": 1
+      }
+    },
+    {
+      "check": "holdout pairing probability recomputes",
+      "passed": true,
+      "severity": "critical",
+      "evidence": {
+        "recomputed": 0.016666666666666666,
+        "stored": 0.016666666666666666
+      }
+    },
+    {
+      "check": "frozen-scale closure residual recomputes",
+      "passed": true,
+      "severity": "critical",
+      "evidence": {
+        "max_abs_error": 2.914335439641036e-16
+      }
+    },
+    {
+      "check": "all observed points remain below the ridge",
+      "passed": true,
+      "severity": "critical",
+      "evidence": {
+        "maximum_T": 0.2848559138463715
+      }
+    },
+    {
+      "check": "maximum observed T matches result",
+      "passed": true,
+      "severity": "high",
+      "evidence": {
+        "maximum_T": 0.2848559138463715
+      }
+    },
+    {
+      "check": "fixed-sphere inverse is real for all stages",
+      "passed": true,
+      "severity": "high",
+      "evidence": {
+        "real": 15,
+        "total": 15
+      }
+    },
+    {
+      "check": "wrong Phase-B inverse is substantially worse",
+      "passed": true,
+      "severity": "critical",
+      "evidence": {
+        "phase_A_rmse_m": 0.1013586886505785,
+        "phase_B_rmse_m": 1.0131334607658706
+      }
+    },
+    {
+      "check": "inverse ledger retains both sphere branches",
+      "passed": true,
+      "severity": "high",
+      "evidence": [
+        "Phase A / opening",
+        "Phase B / returning"
+      ]
+    },
+    {
+      "check": "directional diagnostic has no missing effective scale",
+      "passed": true,
+      "severity": "high",
+      "evidence": {
+        "rows": 451,
+        "stages": 15
+      }
+    },
+    {
+      "check": "bootstrap uses 5,000 whole-stage draws",
+      "passed": true,
+      "severity": "high",
+      "evidence": {
+        "draws": 5000,
+        "q025": 0.44413170390873963,
+        "q975": 0.9472732600850322
+      }
+    },
+    {
+      "check": "bootstrap interval recomputes",
+      "passed": true,
+      "severity": "critical",
+      "evidence": {
+        "recomputed": [
+          0.44413170390873963,
+          0.9472732600850322
+        ],
+        "stored": [
+          0.44413170390873963,
+          0.9472732600850322
+        ]
+      }
+    },
+    {
+      "check": "threshold reconstruction is complete",
+      "passed": true,
+      "severity": "critical",
+      "evidence": {
+        "1.0": 15,
+        "2.0": 15,
+        "5.0": 15
+      }
+    },
+    {
+      "check": "threshold model ledger is complete",
+      "passed": true,
+      "severity": "high",
+      "evidence": {
+        "1.0": 3,
+        "2.0": 3,
+        "5.0": 3
+      }
+    },
+    {
+      "check": "2 mm raw rerun matches primary fit",
+      "passed": true,
+      "severity": "critical",
+      "evidence": {
+        "threshold_mm": 2.0,
+        "model": "fixed hidden sphere",
+        "holdout_rmse_m": 0.1027393776933954,
+        "improvement_vs_no_growth": 0.4258219982485156,
+        "holdout_pairing_p": 0.0166666666666666,
+        "S_m": 0.676407141670161,
+        "power_p": NaN,
+        "development_S_cv": 0.76836989522019
+      }
+    },
+    {
+      "check": "threshold-dependent sphere scale remains visible",
+      "passed": true,
+      "severity": "critical",
+      "evidence": [
+        {
+          "threshold_mm": 1.0,
+          "S_m": 1.0198033078638722
+        },
+        {
+          "threshold_mm": 2.0,
+          "S_m": 0.676407141670161
+        },
+        {
+          "threshold_mm": 5.0,
+          "S_m": 0.2741992147920941
+        }
+      ]
+    },
+    {
+      "check": "prediction ledger has every model-stage pair",
+      "passed": true,
+      "severity": "critical",
+      "evidence": {
+        "rows": 135,
+        "models": 9,
+        "stages": 15
+      }
+    },
+    {
+      "check": "exact fixed-sphere gate remains false",
+      "passed": true,
+      "severity": "critical",
+      "evidence": {
+        "exact_fixed_sphere_gate": false,
+        "evolving_curvature_scale": false,
+        "all_observed_points_on_opening_side": true,
+        "phase_B_or_reclosure_observed": false,
+        "fixed_sphere_and_local_paraboloid_distinguishable": false,
+        "stagewise_effective_S_is_diagnostic_not_independent": true,
+        "physical_time_identity_established": false
+      }
+    },
+    {
+      "check": "stagewise closure is labelled diagnostic",
+      "passed": true,
+      "severity": "critical",
+      "evidence": true
+    },
+    {
+      "check": "longitudinal and physical-Time claims remain prohibited",
+      "passed": true,
+      "severity": "critical",
+      "evidence": "Matched independent scour experiments test a transferable cap coordinate, not a directly observed hidden sphere or longitudinal Time wave."
+    }
+  ],
+  "required_caveats": [
+    "The 15 stop times are independent matched experiments, not repeated scans of one bed.",
+    "The fixed sphere and local paraboloid are observationally indistinguishable over the shallow observed range, which reaches only T=0.285.",
+    "The implied sphere radius is unstable by stage and changes more than threefold across erosion thresholds.",
+    "The data contain no ridge crossing or Phase-B reclosure.",
+    "A recovered cap coordinate does not establish physical Time as the latent parent identity."
+  ]
+}

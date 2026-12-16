@@ -2,6 +2,8 @@
 
 This folder is for geometry-first diagnostic workbenches and map-building assets.
 
+**10 September 2026:** [Prime identity star chart](identity_star_charts/prime_star_chart.html) — a new source-linked reading map of selected prime identities, cuts and relationships through PN42, with session corrections and evidence boundaries. See the [atlas notes](identity_star_charts/README.md) for scope and reuse. This is a draft mapping aid; it does not revise the older atlas or scientific claims.
+
 The files here are not the forward formula itself. They are for locating systems, rungs, ARA positions, orientations, boundaries, and relation candidates before deciding whether a prediction test makes sense.
 
 > **Ladder correction (30 May 2026):** the atlas X axis is labelled `period phi-rung` — a log-base-phi *display coordinate* for laying nodes out, not a claim that physical rung spacing is phi. On re-checking against the data (54-heart two-band ECG, solar flywheel), the physical rung **spacing is octave (x2)** — system geometry sits at ARA = 2.0, the harmonic ceiling. Phi is kept where it belongs: in the **coupling/handover relations** (e.g. the `1/phi` structure-time and `P_cross/P_orb` ratios below are couplings, correctly phi). The display axis was left as-is to avoid regenerating the atlas data; read it as a coordinate ruler, not a spacing law.

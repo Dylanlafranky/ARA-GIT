@@ -1,0 +1,284 @@
+{
+  "test": "T467",
+  "checks_passed": 20,
+  "checks_total": 20,
+  "checks": [
+    {
+      "check": "All 15 advertised DEM stages are present",
+      "passed": true,
+      "evidence": {
+        "rows": 15,
+        "stages": 15
+      },
+      "severity": "high"
+    },
+    {
+      "check": "Complete experiments form the frozen 10/5 temporal split",
+      "passed": true,
+      "evidence": {
+        "development": 10,
+        "holdout": 5
+      },
+      "severity": "high"
+    },
+    {
+      "check": "Every DEM has millions of finite XYZ observations",
+      "passed": true,
+      "evidence": {
+        "min_rows": 3293729,
+        "max_rows": 7491709
+      },
+      "severity": "high"
+    },
+    {
+      "check": "Every primary component exceeds the 50-cell QA floor",
+      "passed": true,
+      "evidence": {
+        "min_component_cells": 847
+      },
+      "severity": "high"
+    },
+    {
+      "check": "Every experiment has an auditable selected component",
+      "passed": true,
+      "evidence": {
+        "10 min": 1,
+        "11 d": 1,
+        "12 h": 1,
+        "120 min": 1,
+        "24 h": 1,
+        "30 min": 1,
+        "36 h": 1,
+        "4 h": 1,
+        "48 h": 1,
+        "5 d": 1,
+        "5 min": 1,
+        "60 min": 1,
+        "72 h": 1,
+        "8 d": 1,
+        "8 h": 1
+      },
+      "severity": "high"
+    },
+    {
+      "check": "All holdouts retain over 90% of resolved eroded volume in the primary component",
+      "passed": true,
+      "evidence": [
+        {
+          "stage": "48 h",
+          "component_volume_fraction": 0.982026128796582
+        },
+        {
+          "stage": "72 h",
+          "component_volume_fraction": 0.9203809206890804
+        },
+        {
+          "stage": "5 d",
+          "component_volume_fraction": 0.9777623921906684
+        },
+        {
+          "stage": "8 d",
+          "component_volume_fraction": 0.9915409627191356
+        },
+        {
+          "stage": "11 d",
+          "component_volume_fraction": 0.9926329717659134
+        }
+      ],
+      "severity": "high"
+    },
+    {
+      "check": "All holdouts have all 36 directional rim estimates",
+      "passed": true,
+      "evidence": [
+        {
+          "stage": "48 h",
+          "valid_directions": 36
+        },
+        {
+          "stage": "72 h",
+          "valid_directions": 36
+        },
+        {
+          "stage": "5 d",
+          "valid_directions": 36
+        },
+        {
+          "stage": "8 d",
+          "valid_directions": 36
+        },
+        {
+          "stage": "11 d",
+          "valid_directions": 36
+        }
+      ],
+      "severity": "high"
+    },
+    {
+      "check": "Downloaded archive hashes match the saved manifest",
+      "passed": true,
+      "evidence": {
+        "archives": 4,
+        "mismatches": 0
+      },
+      "severity": "high"
+    },
+    {
+      "check": "Physically interpreted depth column cross-validates against DEM maturity",
+      "passed": true,
+      "evidence": {
+        "interpreted_r": 0.9956240606925207,
+        "other_raw_header_r": 0.9055076906328017
+      },
+      "severity": "high"
+    },
+    {
+      "check": "Final registered depth matches the published 19.8 cm scale",
+      "passed": true,
+      "evidence": {
+        "registered_final_m": 0.1926785744726658,
+        "published_m": 0.198
+      },
+      "severity": "high"
+    },
+    {
+      "check": "Independent development-only exponent fit matches",
+      "passed": true,
+      "evidence": {
+        "saved": 0.345,
+        "recomputed": 0.345
+      },
+      "severity": "high"
+    },
+    {
+      "check": "Exponent uncertainty excludes the literal cone value p=1",
+      "passed": true,
+      "evidence": {
+        "ci95": [
+          0.22999999999999998,
+          0.5275000000000001
+        ]
+      },
+      "severity": "critical"
+    },
+    {
+      "check": "Every stage has all five frozen candidate geometries",
+      "passed": true,
+      "evidence": {
+        "10 min": 5,
+        "11 d": 5,
+        "12 h": 5,
+        "120 min": 5,
+        "24 h": 5,
+        "30 min": 5,
+        "36 h": 5,
+        "4 h": 5,
+        "48 h": 5,
+        "5 d": 5,
+        "5 min": 5,
+        "60 min": 5,
+        "72 h": 5,
+        "8 d": 5,
+        "8 h": 5
+      },
+      "severity": "high"
+    },
+    {
+      "check": "Independent median metric aggregation matches",
+      "passed": true,
+      "evidence": {
+        "max_absolute_error": 8.326672684688674e-17
+      },
+      "severity": "high"
+    },
+    {
+      "check": "Linear cone is the best median-stage holdout model",
+      "passed": true,
+      "evidence": {
+        "best": "linear cone",
+        "rmse": {
+          "Gaussian bowl": 0.264524925374845,
+          "development smoother": 0.2037562589750519,
+          "linear cone": 0.1973218566861523,
+          "paraboloid": 0.2452877430911962,
+          "power bowl": 0.2328471350251941
+        }
+      },
+      "severity": "medium"
+    },
+    {
+      "check": "Cone does not reach the frozen 0.70 occupation-overlap criterion",
+      "passed": true,
+      "evidence": {
+        "median_holdout_volume_iou": 0.4716055030023648
+      },
+      "severity": "critical"
+    },
+    {
+      "check": "Registered cone beats wrong-centre, reverse, and depth-shuffled controls",
+      "passed": true,
+      "evidence": {
+        "actual isotropic apex": 0.1990703517195632,
+        "obstruction centre (0,0)": 0.3868180864390892,
+        "reverse orientation": 0.4218276755774314,
+        "depth shuffled median": 0.3369768471717919,
+        "direction-normalized actual": 0.2021962223695562,
+        "direction labels shuffled median": 0.2736853363745881
+      },
+      "severity": "high"
+    },
+    {
+      "check": "Directional registration does not artificially rescue the cone",
+      "passed": true,
+      "evidence": {
+        "isotropic": 0.1990703517195632,
+        "directional": 0.2021962223695562
+      },
+      "severity": "high"
+    },
+    {
+      "check": "Sub-linear exponent survives 1/2/5 mm thresholds",
+      "passed": true,
+      "evidence": [
+        {
+          "threshold_mm": 1.0,
+          "p": 0.48,
+          "iou": 0.4705505107693956
+        },
+        {
+          "threshold_mm": 2.0,
+          "p": 0.55,
+          "iou": 0.4716055030023648
+        },
+        {
+          "threshold_mm": 5.0,
+          "p": 0.5750000000000001,
+          "iou": 0.4604792929955554
+        }
+      ],
+      "severity": "high"
+    },
+    {
+      "check": "Partial cone overlap is stable across thresholds",
+      "passed": true,
+      "evidence": [
+        {
+          "threshold_mm": 1.0,
+          "p": 0.48,
+          "iou": 0.4705505107693956
+        },
+        {
+          "threshold_mm": 2.0,
+          "p": 0.55,
+          "iou": 0.4716055030023648
+        },
+        {
+          "threshold_mm": 5.0,
+          "p": 0.5750000000000001,
+          "iou": 0.4604792929955554
+        }
+      ],
+      "severity": "high"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "test": "T461",
+  "passed": true,
+  "checks": [
+    {
+      "check": "Frozen and audit documents exist",
+      "passed": true,
+      "detail": "FROZEN_PROTOCOL.md, T461A_METHOD_AUDIT.md, T461B_FROZEN_CORRECTION.md, DESIGN.md, CHART_CONTRACT.md"
+    },
+    {
+      "check": "Model metric grid complete",
+      "passed": true,
+      "detail": "rows=20, models=5"
+    },
+    {
+      "check": "Prediction grid complete",
+      "passed": true,
+      "detail": "rows=14860"
+    },
+    {
+      "check": "No required model outputs missing",
+      "passed": true,
+      "detail": "actual/prediction/error are complete"
+    },
+    {
+      "check": "Metrics reproduce from prediction rows",
+      "passed": true,
+      "detail": "max_abs_difference=1.78e-15"
+    },
+    {
+      "check": "Corrected model contains six A_i x B_j terms per outcome",
+      "passed": true,
+      "detail": "rows=12, unique=6"
+    },
+    {
+      "check": "Matched control contains six within-child terms per outcome",
+      "passed": true,
+      "detail": "rows=12, unique=6"
+    },
+    {
+      "check": "Corrected relation loses to additive in all four evaluations",
+      "passed": true,
+      "detail": "[{\"split\":\"holdout\",\"outcome\":\"remaining_divisions\",\"percent_cell_mae_improvement\":-1.274168055},{\"split\":\"holdout\",\"outcome\":\"remaining_hours\",\"percent_cell_mae_improvement\":-0.3016155018},{\"split\":\"external\",\"outcome\":\"remaining_divisions\",\"percent_cell_mae_improvement\":-6.1862733145},{\"split\":\"external\",\"outcome\":\"remaining_hours\",\"percent_cell_mae_improvement\":-4.4686168114}]"
+    },
+    {
+      "check": "Whole-cell bootstrap grid complete",
+      "passed": true,
+      "detail": "rows=8, cells=12..119"
+    },
+    {
+      "check": "Local-change child is best remaining-hours model in both splits",
+      "passed": true,
+      "detail": "[{\"split\":\"external\",\"model\":\"change_b\"},{\"split\":\"holdout\",\"model\":\"change_b\"}]"
+    },
+    {
+      "check": "Quasar child independence failure preserved",
+      "passed": true,
+      "detail": "independent_below_0.95=2/8"
+    },
+    {
+      "check": "Quasar support truncation preserved",
+      "passed": true,
+      "detail": "published_regions_excluded=3/8"
+    },
+    {
+      "check": "Source roles are explicit",
+      "passed": true,
+      "detail": "included_calibration, included_primary, included_exploratory, excluded"
+    },
+    {
+      "check": "Reviewed preview contains ten rows",
+      "passed": true,
+      "detail": "rows=10"
+    },
+    {
+      "check": "Artifact title block matches manifest",
+      "passed": true,
+      "detail": "T461 \u2014 Testing Time as a Retention\u2013Change Relation"
+    },
+    {
+      "check": "Artifact contains native charts and tables",
+      "passed": true,
+      "detail": "charts=11, tables=5"
+    },
+    {
+      "check": "Bounded report datasets",
+      "passed": true,
+      "detail": "max_rows=1288"
+    },
+    {
+      "check": "Every report asset has source and dataset",
+      "passed": true,
+      "detail": "assets=23"
+    },
+    {
+      "check": "T461B frozen gates preserved",
+      "passed": true,
+      "detail": "passed=1/4"
+    }
+  ]
+}

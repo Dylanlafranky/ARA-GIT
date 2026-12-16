@@ -1,5 +1,7 @@
 # ARA Framework — Index
 
+**Looking for the project-wide topic directory?** Start with the [ARA topic and file directory](ARA_TOPIC_DIRECTORY.md), or browse the [full document inventory](ARA_DOCUMENT_INVENTORY.md). This index retains its historical overview below.
+
 **Last updated: July 2026**
 
 ---

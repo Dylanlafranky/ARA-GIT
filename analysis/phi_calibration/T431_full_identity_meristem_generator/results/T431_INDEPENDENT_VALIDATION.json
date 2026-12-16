@@ -1,0 +1,60 @@
+{
+  "test": "T431 independent validation",
+  "numerical_audit_pass": true,
+  "instrument_quality_pass": false,
+  "interpretation": "NO PHI-SPECIFIC SUPPORT; INSTRUMENT-LIMITED FOR ALTERNATIVE GENERATOR CLAIMS",
+  "checks": {
+    "candidate_order_reproduced": true,
+    "null_p_values_reproduced": true,
+    "exact_phi_sensitivity_wins_reproduced": true,
+    "source_hashes_match": true,
+    "protocol_hash_matches": true,
+    "amendment_hash_matches": true
+  },
+  "recomputed": {
+    "winner": "development_fitted",
+    "exact_phi_rank": 4,
+    "exact_phi_mean_error": 0.5650113817705705,
+    "exact_phi_null_p": {
+      "broken_phase": 0.1965,
+      "random_angle": 0.322,
+      "shuffled_lineage": 0.1285
+    },
+    "exact_phi_sensitivity_wins": 0
+  },
+  "instrument_diagnostics": {
+    "parent_radius_max_to_min_ratio": 2.440510821973623,
+    "minimum_child_angular_coverage_fraction": 0.3531243823554078,
+    "frame_geometry": [
+      {
+        "hour": 0,
+        "child_count": 9,
+        "parent_radius_px": 49.20755332466852,
+        "angular_coverage_fraction": 0.7629276735442589,
+        "radial_min": 0.1909429361800991,
+        "radial_max": 0.8838525877171383,
+        "radial_span": 0.6929096515370392
+      },
+      {
+        "hour": 5,
+        "child_count": 9,
+        "parent_radius_px": 86.6908092752588,
+        "angular_coverage_fraction": 0.5601307742344763,
+        "radial_min": 0.2429515654880684,
+        "radial_max": 0.899429970719168,
+        "radial_span": 0.6564784052310996
+      },
+      {
+        "hour": 10,
+        "child_count": 9,
+        "parent_radius_px": 120.09156641169766,
+        "angular_coverage_fraction": 0.3531243823554078,
+        "radial_min": 0.3244232995141544,
+        "radial_max": 0.916267495067432,
+        "radial_span": 0.5918441955532776
+      }
+    ],
+    "frozen_quality_rule": "usable only if radius ratio <=1.5 and every frame covers >=0.5 of the circle",
+    "note": "Quality gates audit the physical interpretability of the frozen detector; they do not alter candidate scores."
+  }
+}

@@ -1,0 +1,314 @@
+{
+  "test": "T474_octave_legacy_availability",
+  "status": "not_supported_in_this_construction",
+  "claim_boundary": "Forecasts measured combustion-exhaust parent coherence under observed or explicitly scheduled bench inputs; not unknown fuel commands, torque, whole-engine failure, death or universal Time.",
+  "source": {
+    "trajectories": 33,
+    "development_trajectories": 20,
+    "holdout_trajectories": 13,
+    "eligible_events": 120,
+    "development_events": 50,
+    "holdout_events": 70,
+    "sample_interval_s": 0.1
+  },
+  "wavelength": {
+    "child_wavelength_samples": 29,
+    "child_wavelength_s": 2.9000000000000004,
+    "smoothing_samples": 5,
+    "smoothing_s": 0.5,
+    "candidate_windows": {
+      "2x": {
+        "multiplier": 2,
+        "samples": 58,
+        "seconds": 5.800000000000001
+      },
+      "4x": {
+        "multiplier": 4,
+        "samples": 116,
+        "seconds": 11.600000000000001
+      }
+    }
+  },
+  "primary_scale": "4x",
+  "primary_horizon_s": 11.600000000000001,
+  "selected_rho_cycle": 0.25,
+  "selected_gain": 1.0,
+  "collapse_threshold_displacement": 0.686277568679666,
+  "ridge_reference": {
+    "training_rows": 244501,
+    "median_expected_ridge": 1.8262046275892232
+  },
+  "inherited_reference": {
+    "reference_feature_count": 90,
+    "reference_rows": 244501,
+    "residual_medians": {
+      "particle_number": -0.037188521592454005,
+      "co": -0.029283535759383916,
+      "co2": 0.005511172499937794,
+      "hc": -0.017885934060434372,
+      "nox": -0.003822878889208514,
+      "o2": -0.02977507635765758,
+      "temp_exhaust": 0.0099556224340549,
+      "temp_catalyst": 0.0058395497024335
+    },
+    "residual_scales": {
+      "particle_number": 0.3067189404557088,
+      "co": 0.20231892858532924,
+      "co2": 0.06438292824836832,
+      "hc": 0.14949723855966685,
+      "nox": 0.20915939166826358,
+      "o2": 0.17522725953429857,
+      "temp_exhaust": 0.26025312607201234,
+      "temp_catalyst": 0.2634148329057755
+    },
+    "scale_fast": 17.666387566668693,
+    "scale_slow": 6.330125755954346,
+    "fuel_baseline": -0.116439964,
+    "fuel_full_cut": 8.68216565
+  },
+  "reversal": {
+    "max_direction_swap_error": 0.0
+  },
+  "chronology_shift": {
+    "observed_gain_over_additive": 0.00036726219139282534,
+    "p": 0.01990049751243781,
+    "replicates": 200
+  },
+  "legacy_interaction": {
+    "legacy_cut": 0.16045389044772923,
+    "weighted_difference": -0.02910133253085156,
+    "cells": 11
+  },
+  "statuses": {
+    "exact_2_to_1_ratio_supported": false,
+    "inherited_phase_availability_supported": false,
+    "shape_amplitude_supported": false
+  },
+  "selected_holdout_metrics": [
+    {
+      "model": "schedule_parent",
+      "population": "holdout",
+      "subset": "all-origins",
+      "rows": 1528,
+      "trajectories": 7,
+      "median_trajectory_rmse": 0.2753644068195122,
+      "rmse": 0.35395529695848005,
+      "mae": 0.26956711516987636,
+      "r2": 0.43834567118994494,
+      "mean_error": 0.08715562344749242
+    },
+    {
+      "model": "schedule_additive",
+      "population": "holdout",
+      "subset": "all-origins",
+      "rows": 1528,
+      "trajectories": 7,
+      "median_trajectory_rmse": 0.3046742293979609,
+      "rmse": 0.36183359972023904,
+      "mae": 0.27132634187338267,
+      "r2": 0.4130649241832397,
+      "mean_error": 0.04942050717845862
+    },
+    {
+      "model": "schedule_gated",
+      "population": "holdout",
+      "subset": "all-origins",
+      "rows": 1528,
+      "trajectories": 7,
+      "median_trajectory_rmse": 0.30975338915201656,
+      "rmse": 0.36635568740901686,
+      "mae": 0.27662712191189753,
+      "r2": 0.39830257262632895,
+      "mean_error": 0.058692413709838735
+    },
+    {
+      "model": "time_history",
+      "population": "holdout",
+      "subset": "all-origins",
+      "rows": 1528,
+      "trajectories": 7,
+      "median_trajectory_rmse": 0.6243436790512271,
+      "rmse": 0.4931343588004923,
+      "mae": 0.37731594614148833,
+      "r2": -0.0901915312785766,
+      "mean_error": 0.11509788202240281
+    },
+    {
+      "model": "child_only",
+      "population": "holdout",
+      "subset": "all-origins",
+      "rows": 1528,
+      "trajectories": 7,
+      "median_trajectory_rmse": 0.5009536574694159,
+      "rmse": 0.5039816193073101,
+      "mae": 0.379705581511633,
+      "r2": -0.13867995033770408,
+      "mean_error": 0.1275695539236094
+    },
+    {
+      "model": "legacy_only",
+      "population": "holdout",
+      "subset": "all-origins",
+      "rows": 1528,
+      "trajectories": 7,
+      "median_trajectory_rmse": 0.5265569173546895,
+      "rmse": 0.5106804820530176,
+      "mae": 0.3802307320016664,
+      "r2": -0.16915151797226402,
+      "mean_error": 0.10212249271911499
+    },
+    {
+      "model": "availability_gated",
+      "population": "holdout",
+      "subset": "all-origins",
+      "rows": 1528,
+      "trajectories": 7,
+      "median_trajectory_rmse": 0.5246743154822434,
+      "rmse": 0.5156508820548096,
+      "mae": 0.38750505982807537,
+      "r2": -0.19202073101199235,
+      "mean_error": 0.10859125626198944
+    },
+    {
+      "model": "additive",
+      "population": "holdout",
+      "subset": "all-origins",
+      "rows": 1528,
+      "trajectories": 7,
+      "median_trajectory_rmse": 0.5340748289623884,
+      "rmse": 0.5160181442462024,
+      "mae": 0.3888515804049259,
+      "r2": -0.19371932229795163,
+      "mean_error": 0.10249067412414796
+    },
+    {
+      "model": "clock_parent",
+      "population": "holdout",
+      "subset": "all-origins",
+      "rows": 1528,
+      "trajectories": 7,
+      "median_trajectory_rmse": 0.5951820908483526,
+      "rmse": 0.5175796555352242,
+      "mae": 0.3895908693152645,
+      "r2": -0.2009548295483261,
+      "mean_error": 0.130612625899658
+    },
+    {
+      "model": "direct_remainder",
+      "population": "holdout",
+      "subset": "all-origins",
+      "rows": 1528,
+      "trajectories": 7,
+      "median_trajectory_rmse": 0.5359947301069007,
+      "rmse": 0.5699581511000099,
+      "mae": 0.4386544129342748,
+      "r2": -0.45632470362481636,
+      "mean_error": 0.0990844630962526
+    },
+    {
+      "model": "persistence",
+      "population": "holdout",
+      "subset": "all-origins",
+      "rows": 1528,
+      "trajectories": 7,
+      "median_trajectory_rmse": 0.6784336635777226,
+      "rmse": 0.6704063696641333,
+      "mae": 0.5355311477088569,
+      "r2": -1.0148770142919425,
+      "mean_error": -0.1131629443084165
+    }
+  ],
+  "shape_summary": [
+    {
+      "model": "clock_parent",
+      "events": 46,
+      "aggregate_shape_correlation": 0.29979292508469746,
+      "aggregate_observed_range": 1.4772983249855363,
+      "aggregate_predicted_range": 0.675262916141715,
+      "aggregate_amplitude_ratio": 0.45709313056205236,
+      "median_event_correlation": -0.07368597278792959,
+      "median_event_amplitude_ratio": 2.2920174149913173,
+      "mean_turning_agreement": 0.45636209593782356,
+      "actual_landmark_events": 16,
+      "predicted_landmark_events": 21,
+      "matched_landmark_events": 11,
+      "landmark_mae_s": 1.6454545454545448
+    },
+    {
+      "model": "time_history",
+      "events": 46,
+      "aggregate_shape_correlation": 0.4117936684810215,
+      "aggregate_observed_range": 1.4772983249855363,
+      "aggregate_predicted_range": 0.6367366433609902,
+      "aggregate_amplitude_ratio": 0.43101425933534737,
+      "median_event_correlation": -0.11350174436855562,
+      "median_event_amplitude_ratio": 1.8536013173216845,
+      "mean_turning_agreement": 0.4667879878050462,
+      "actual_landmark_events": 16,
+      "predicted_landmark_events": 18,
+      "matched_landmark_events": 11,
+      "landmark_mae_s": 1.79090909090909
+    },
+    {
+      "model": "availability_gated",
+      "events": 46,
+      "aggregate_shape_correlation": 0.23893426068311985,
+      "aggregate_observed_range": 1.4772983249855363,
+      "aggregate_predicted_range": 0.9239254475447095,
+      "aggregate_amplitude_ratio": 0.6254156197961948,
+      "median_event_correlation": -0.14476939911771317,
+      "median_event_amplitude_ratio": 2.4833029493228547,
+      "mean_turning_agreement": 0.4860740361783011,
+      "actual_landmark_events": 16,
+      "predicted_landmark_events": 21,
+      "matched_landmark_events": 11,
+      "landmark_mae_s": 1.2909090909090906
+    },
+    {
+      "model": "schedule_parent",
+      "events": 46,
+      "aggregate_shape_correlation": 0.6637276676267161,
+      "aggregate_observed_range": 1.4772983249855363,
+      "aggregate_predicted_range": 1.1266528458543275,
+      "aggregate_amplitude_ratio": 0.7626440961850803,
+      "median_event_correlation": 0.49373288037918445,
+      "median_event_amplitude_ratio": 1.2601934693234926,
+      "mean_turning_agreement": 0.5092454459700314,
+      "actual_landmark_events": 16,
+      "predicted_landmark_events": 9,
+      "matched_landmark_events": 9,
+      "landmark_mae_s": 0.04444444444444429
+    },
+    {
+      "model": "schedule_additive",
+      "events": 46,
+      "aggregate_shape_correlation": 0.6432825333299941,
+      "aggregate_observed_range": 1.4772983249855363,
+      "aggregate_predicted_range": 1.1369006619017876,
+      "aggregate_amplitude_ratio": 0.7695809591559096,
+      "median_event_correlation": 0.4432889652173493,
+      "median_event_amplitude_ratio": 1.3948815776459638,
+      "mean_turning_agreement": 0.49817391874617045,
+      "actual_landmark_events": 16,
+      "predicted_landmark_events": 12,
+      "matched_landmark_events": 9,
+      "landmark_mae_s": 0.04444444444444429
+    },
+    {
+      "model": "schedule_gated",
+      "events": 46,
+      "aggregate_shape_correlation": 0.6523194509535117,
+      "aggregate_observed_range": 1.4772983249855363,
+      "aggregate_predicted_range": 1.1363995151720017,
+      "aggregate_amplitude_ratio": 0.7692417272476957,
+      "median_event_correlation": 0.44957268506911297,
+      "median_event_amplitude_ratio": 1.9048783471095065,
+      "mean_turning_agreement": 0.4776131257733779,
+      "actual_landmark_events": 16,
+      "predicted_landmark_events": 14,
+      "matched_landmark_events": 10,
+      "landmark_mae_s": 0.15999999999999978
+    }
+  ],
+  "example_event": "E082"
+}

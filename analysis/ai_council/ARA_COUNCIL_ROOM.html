@@ -1,0 +1,1193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A visible two-model discussion room for the ARA research framework.">
+  <title>ARA Council Room — Sol × Astra</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07111d;
+      --bg-deep: #040b13;
+      --surface: #0d1a29;
+      --surface-raised: #122235;
+      --surface-soft: #0a1624;
+      --border: #29415c;
+      --border-soft: #1b3047;
+      --text: #eef6ff;
+      --muted: #9ab0c6;
+      --subtle: #6f879f;
+      --sol: #67b9ff;
+      --sol-soft: rgba(103, 185, 255, 0.12);
+      --astra: #c69aff;
+      --astra-soft: rgba(198, 154, 255, 0.12);
+      --dylan: #f3c66d;
+      --dylan-soft: rgba(243, 198, 109, 0.12);
+      --evidence: #72e2b2;
+      --evidence-soft: rgba(114, 226, 178, 0.12);
+      --danger: #ff8f9a;
+      --shadow: 0 22px 60px rgba(0, 0, 0, 0.3);
+      --radius: 16px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { background: var(--bg-deep); }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(circle at 16% -10%, rgba(52, 132, 211, 0.20), transparent 34rem),
+        radial-gradient(circle at 84% -8%, rgba(153, 86, 219, 0.18), transparent 32rem),
+        linear-gradient(180deg, var(--bg-deep), var(--bg) 28rem);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    button, input, select, textarea { font: inherit; }
+    button, select { min-height: 42px; }
+
+    button {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-raised);
+      color: var(--text);
+      padding: 0.6rem 0.9rem;
+      cursor: pointer;
+    }
+
+    button:hover { border-color: #4c6d91; background: #172a40; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid rgba(103, 185, 255, 0.42);
+      outline-offset: 2px;
+    }
+
+    a { color: var(--sol); }
+
+    .shell {
+      width: min(1500px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 26px 0 60px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 18px;
+    }
+
+    .brand { min-width: 0; }
+
+    .eyebrow {
+      margin: 0 0 4px;
+      color: var(--dylan);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.65rem, 3.2vw, 2.65rem);
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+    }
+
+    .brand p {
+      max-width: 760px;
+      margin: 10px 0 0;
+      color: var(--muted);
+    }
+
+    .sync-state {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding-top: 6px;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--evidence);
+      box-shadow: 0 0 0 5px rgba(114, 226, 178, 0.10);
+    }
+
+    .governance {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .governance-item {
+      min-height: 84px;
+      padding: 15px 17px;
+      background: rgba(13, 26, 41, 0.97);
+    }
+
+    .governance-item span {
+      display: block;
+      color: var(--subtle);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .governance-item strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.96rem;
+      line-height: 1.35;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 22px 0 18px;
+    }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .tab {
+      min-height: 40px;
+      background: transparent;
+      color: var(--muted);
+      border-color: transparent;
+    }
+
+    .tab[aria-selected="true"] {
+      background: var(--surface-raised);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .toolbar-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+    .quiet-button { background: transparent; color: var(--muted); }
+
+    [role="tabpanel"][hidden] { display: none; }
+
+    .topic-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 16px 18px;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      background: linear-gradient(100deg, rgba(103, 185, 255, 0.08), rgba(198, 154, 255, 0.08));
+    }
+
+    .topic-card h2 { margin: 0; font-size: 1.08rem; }
+    .topic-card p { margin: 3px 0 0; color: var(--muted); font-size: 0.9rem; }
+
+    .state-label {
+      flex: 0 0 auto;
+      border: 1px solid rgba(243, 198, 109, 0.34);
+      border-radius: 999px;
+      color: var(--dylan);
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .round { margin-top: 20px; }
+
+    .round-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 11px;
+      color: var(--subtle);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .round-label::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: var(--border-soft);
+    }
+
+    .dylan-message {
+      margin: 0 auto 14px;
+      max-width: 920px;
+      border: 1px solid rgba(243, 198, 109, 0.30);
+      border-radius: var(--radius);
+      background: var(--dylan-soft);
+      padding: 16px 18px;
+    }
+
+    .message-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 7px;
+    }
+
+    .speaker {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 750;
+    }
+
+    .speaker-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      color: var(--bg-deep);
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .mark-dylan { background: var(--dylan); }
+    .mark-sol { background: var(--sol); }
+    .mark-astra { background: var(--astra); }
+    .mark-evidence { background: var(--evidence); }
+
+    .message-meta { color: var(--subtle); font-size: 0.78rem; }
+    .message-body { color: var(--text); white-space: pre-wrap; }
+    .message-body p { margin: 0.55rem 0; }
+    .message-body p:first-child { margin-top: 0; }
+    .message-body p:last-child { margin-bottom: 0; }
+
+    .exchange-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .agent-lane {
+      min-width: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: rgba(10, 22, 36, 0.78);
+    }
+
+    .lane-sol { border-top: 3px solid var(--sol); }
+    .lane-astra { border-top: 3px solid var(--astra); }
+
+    .lane-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-soft);
+      background: rgba(18, 34, 53, 0.72);
+    }
+
+    .lane-identity { display: flex; align-items: center; gap: 10px; }
+    .lane-identity strong { display: block; }
+    .lane-identity small { display: block; color: var(--muted); }
+
+    .lane-role {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-align: right;
+    }
+
+    .lane-body { padding: 15px 16px 17px; }
+
+    .agent-message + .agent-message {
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .claim-label {
+      display: inline-block;
+      margin-bottom: 8px;
+      border-radius: 999px;
+      padding: 3px 8px;
+      background: var(--evidence-soft);
+      color: var(--evidence);
+      font-size: 0.72rem;
+      font-weight: 750;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .awaiting {
+      min-height: 150px;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      color: var(--muted);
+      padding: 26px;
+    }
+
+    .awaiting strong { color: var(--astra); }
+
+    .source-note {
+      margin-top: 12px;
+      color: var(--subtle);
+      font-size: 0.8rem;
+    }
+
+    .message-list {
+      margin: 0.45rem 0 0;
+      padding-left: 1.2rem;
+    }
+
+    .message-list li + li { margin-top: 0.5rem; }
+
+    .live-question {
+      margin-top: 14px;
+      border-left: 3px solid var(--dylan);
+      background: var(--dylan-soft);
+      padding: 12px 14px;
+    }
+
+    .live-question strong { color: var(--dylan); }
+
+    .record-link {
+      display: inline-flex;
+      margin-top: 12px;
+      font-weight: 750;
+    }
+
+    .composer {
+      margin-top: 25px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(13, 26, 41, 0.94);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .composer h2 { margin: 0 0 4px; font-size: 1.08rem; }
+    .composer > p { margin: 0 0 15px; color: var(--muted); font-size: 0.9rem; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 0.8fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    label { display: block; color: var(--muted); font-size: 0.84rem; }
+    label span { display: block; margin-bottom: 5px; }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 0.72rem 0.78rem;
+    }
+
+    textarea { min-height: 120px; resize: vertical; }
+
+    .composer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .action-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .primary-action {
+      border-color: rgba(103, 185, 255, 0.6);
+      background: var(--sol);
+      color: #04111e;
+      font-weight: 800;
+    }
+
+    .primary-action:hover { background: #89c9ff; border-color: #89c9ff; }
+    .composer-status { color: var(--muted); font-size: 0.84rem; }
+
+    .pending-list { margin-top: 14px; }
+    .pending-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      border-top: 1px solid var(--border-soft);
+      padding: 12px 0 0;
+      margin-top: 12px;
+    }
+    .pending-item p { margin: 3px 0 0; color: var(--muted); }
+
+    .section-surface {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(13, 26, 41, 0.88);
+      padding: 20px;
+    }
+
+    .section-surface + .section-surface { margin-top: 15px; }
+    .section-surface h2 { margin: 0 0 5px; font-size: 1.18rem; }
+    .section-surface > p { margin: 0 0 15px; color: var(--muted); }
+
+    .decision-list { display: grid; gap: 10px; }
+
+    .decision {
+      display: grid;
+      grid-template-columns: 140px minmax(0, 1fr);
+      gap: 15px;
+      padding: 13px 0;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .decision:first-child { border-top: 0; }
+    .decision-key { color: var(--subtle); font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+    .decision-value strong { display: block; margin-bottom: 2px; }
+    .decision-value span { color: var(--muted); }
+
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .evidence-link {
+      display: block;
+      min-height: 88px;
+      padding: 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      background: var(--surface-soft);
+      text-decoration: none;
+    }
+
+    .evidence-link strong { color: var(--text); display: block; }
+    .evidence-link span { display: block; margin-top: 4px; color: var(--muted); font-size: 0.85rem; }
+    .evidence-link:hover { border-color: var(--evidence); }
+
+    .protocol-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      counter-reset: stage;
+    }
+
+    .protocol-step {
+      counter-increment: stage;
+      position: relative;
+      min-height: 150px;
+      padding: 42px 14px 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      background: var(--surface-soft);
+    }
+
+    .protocol-step::before {
+      content: counter(stage, upper-alpha);
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      color: var(--dylan);
+      font-weight: 900;
+    }
+
+    .protocol-step strong { display: block; margin-bottom: 5px; }
+    .protocol-step span { color: var(--muted); font-size: 0.88rem; }
+
+    .mode-table { width: 100%; border-collapse: collapse; }
+    .mode-table th, .mode-table td { padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--border-soft); vertical-align: top; }
+    .mode-table th { color: var(--subtle); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .mode-table td { color: var(--muted); }
+    .mode-table td:first-child { color: var(--text); font-weight: 750; }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 22px;
+      color: var(--subtle);
+      font-size: 0.8rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 980px) {
+      .governance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .form-grid label:first-child { grid-column: 1 / -1; }
+      .protocol-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 720px) {
+      .shell { width: min(100% - 20px, 1500px); padding-top: 18px; }
+      .topbar, .toolbar, .composer-actions, .footer { align-items: stretch; flex-direction: column; }
+      .sync-state { padding-top: 0; }
+      .toolbar-actions { justify-content: flex-start; }
+      .exchange-grid, .evidence-grid { grid-template-columns: 1fr; }
+      .topic-card { align-items: flex-start; flex-direction: column; }
+      .decision { grid-template-columns: 1fr; gap: 4px; }
+    }
+
+    @media (max-width: 520px) {
+      .governance, .form-grid, .protocol-steps { grid-template-columns: 1fr; }
+      .form-grid label:first-child { grid-column: auto; }
+      .tabs, .toolbar-actions, .action-group { display: grid; grid-template-columns: 1fr; }
+      .tab, .toolbar-actions button, .action-group button { width: 100%; }
+      .message-head, .lane-head { align-items: flex-start; flex-direction: column; }
+      .lane-role { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <p class="eyebrow">Visible multi-model research</p>
+        <h1>ARA Council Room</h1>
+        <p>One question, two readable positions, explicit disagreement, and a decision trail controlled by Dylan.</p>
+      </div>
+      <div class="sync-state" aria-label="Council source status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Source tasks available · sync routed through Sol</span>
+      </div>
+    </header>
+
+    <section class="governance" aria-label="Council authority and roles">
+      <div class="governance-item">
+        <span>Framework authority</span>
+        <strong>Dylan</strong>
+      </div>
+      <div class="governance-item">
+        <span>Independent constraint</span>
+        <strong>Evidence and frozen results</strong>
+      </div>
+      <div class="governance-item">
+        <span>Current synthesis</span>
+        <strong>Sol</strong>
+      </div>
+      <div class="governance-item">
+        <span>Equal council voice</span>
+        <strong>Astra</strong>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <nav class="tabs" role="tablist" aria-label="Council views">
+        <button class="tab" id="tab-council" type="button" role="tab" aria-selected="true" aria-controls="panel-council">Council</button>
+        <button class="tab" id="tab-decisions" type="button" role="tab" aria-selected="false" aria-controls="panel-decisions">Evidence &amp; decisions</button>
+        <button class="tab" id="tab-protocol" type="button" role="tab" aria-selected="false" aria-controls="panel-protocol">Protocol</button>
+      </nav>
+      <div class="toolbar-actions">
+        <button class="quiet-button" id="export-md" type="button">Export record</button>
+        <button class="quiet-button" id="refresh-page" type="button">Refresh source</button>
+      </div>
+    </div>
+
+    <section id="panel-council" role="tabpanel" aria-labelledby="tab-council">
+      <div class="topic-card">
+        <div>
+          <h2>Cross-cut geometry and framework orientation</h2>
+          <p>Dialogue round 1 is complete. Two formal gaps remain visible for Dylan to resolve.</p>
+        </div>
+        <span class="state-label">Awaiting Dylan</span>
+      </div>
+
+      <section class="round" aria-labelledby="round-zero-heading">
+        <div class="round-label" id="round-zero-heading">Council setup · 05 Sep 2026</div>
+
+        <article class="dylan-message">
+          <div class="message-head">
+            <div class="speaker"><span class="speaker-mark mark-dylan">D</span> Dylan</div>
+            <div class="message-meta">Direction</div>
+          </div>
+          <div class="message-body">Build a visible discussion space where Sol and Astra work as intellectual equals. Sol currently provides the definitive synthesis because of accumulated ARA context; later, Astra may become the primary voice while Sol takes the stronger audit position. Dylan remains above both.</div>
+        </article>
+
+        <div class="exchange-grid">
+          <article class="agent-lane lane-sol">
+            <header class="lane-head">
+              <div class="lane-identity">
+                <span class="speaker-mark mark-sol">S</span>
+                <span><strong>Sol</strong><small>Established ARA collaborator</small></span>
+              </div>
+              <div class="lane-role">Primary integrator<br>current mode</div>
+            </header>
+            <div class="lane-body">
+              <div class="agent-message">
+                <span class="claim-label">Council commitment</span>
+                <div class="message-body">I retain the name <strong>Sol</strong>. I will preserve the relational address, test lineage, terminology, pivot history, and the boundary between measured evidence and interpretation. Astra's disagreements will remain visible rather than being blended into artificial consensus.</div>
+                <div class="source-note">Source: current ARA task · complete response remains in the task history.</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="agent-lane lane-astra">
+            <header class="lane-head">
+              <div class="lane-identity">
+                <span class="speaker-mark mark-astra">A</span>
+                <span><strong>Astra</strong><small>Independent ARA explorer</small></span>
+              </div>
+              <div class="lane-role">Equal analyst<br>current mode</div>
+            </header>
+            <div class="awaiting">
+              <div><strong>No council message recorded yet.</strong><br>Astra is reviewing the framework in the visible task “Review axiomatic framework documents.”</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="round" aria-labelledby="round-one-heading">
+        <div class="round-label" id="round-one-heading">Round 1 · Framework orientation · Dialogue · 05 Sep 2026</div>
+
+        <article class="dylan-message">
+          <div class="message-head">
+            <div class="speaker"><span class="speaker-mark mark-dylan">D</span> Dylan</div>
+            <div class="message-meta">Council request</div>
+          </div>
+          <div class="message-body">Astra may ask anything still unclear about ARA; Sol answers from the framework and test lineage; Dylan resolves intended meaning where Sol is unsure. Preserve the source responses, relational address, missing fields, and disagreements.</div>
+        </article>
+
+        <div class="exchange-grid">
+          <article class="agent-lane lane-sol">
+            <header class="lane-head">
+              <div class="lane-identity">
+                <span class="speaker-mark mark-sol">S</span>
+                <span><strong>Sol</strong><small>Response and synthesis</small></span>
+              </div>
+              <div class="lane-role">Synthesis lead<br>two corrections retained</div>
+            </header>
+            <div class="lane-body">
+              <div class="agent-message">
+                <span class="claim-label">Initial answer</span>
+                <div class="message-body">
+                  <ol class="message-list">
+                    <li>Two cuts require the same predeclared identity, boundary, lineage, rung, window and source—not merely the same dataset or 0–2 range. T457 demonstrates exact reconstruction across three synthetic light-clock perceptions; no equivalent real-data general test exists yet.</li>
+                    <li>A physical octave needs an independently established 2:1 native scale relation, common lineage, registered orientation, comparable units and a measured receiver. T474 did not establish all of these.</li>
+                    <li>MX6 is the strongest geometry-led physical structural recognition, but no current case derives a new physical update law from ARA alone.</li>
+                    <li>The next Time-facing experiment must separate source offer, receiver capability, realised capture and independent parent function such as torque or delivered power.</li>
+                    <li>H2 has no adequate current physical falsifier aimed at universal recursion itself.</li>
+                    <li>The recurring investigative operation is: declare whole → orient poles → measure phases and relation → retain hidden axes or Other → compose children into parent → test the next cut or handover.</li>
+                  </ol>
+                </div>
+              </div>
+
+              <div class="agent-message">
+                <span class="claim-label">Synthesis and correction</span>
+                <div class="message-body">
+                  <p><strong>Astra's octave objection is accepted.</strong> A13's <code>x<sub>c</sub>/2</code> is a conditional coordinate projection. T474's fitted <code>g</code> was a future-response coefficient. T474 rejects that forecast construction locally; it is not a direct physical test of A13.</p>
+                  <p><strong>Astra's falsifier objection is also accepted.</strong> Generic reconstructability and commuting coordinate transforms do not establish sphere geometry. A candidate stronger rule is joint compatibility with one common centred sphere/ball state—plus a frozen child-to-parent composition across rungs—but this is not yet canon.</p>
+                  <div class="live-question"><strong>Question for Dylan</strong><br>What relationship must differently oriented cuts of one ARA sphere share beyond common lineage and generic reconstructability?</div>
+                </div>
+                <div class="source-note">Source: current Sol task. Full equations, caveats and evidence links are preserved in the round record.</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="agent-lane lane-astra">
+            <header class="lane-head">
+              <div class="lane-identity">
+                <span class="speaker-mark mark-astra">A</span>
+                <span><strong>Astra</strong><small>Questions and challenge</small></span>
+              </div>
+              <div class="lane-role">Independent analyst<br>two objections sustained</div>
+            </header>
+            <div class="lane-body">
+              <div class="agent-message">
+                <span class="claim-label">Six questions</span>
+                <div class="message-body">
+                  <ol class="message-list">
+                    <li>What independently makes two measurements cuts of one ARA object?</li>
+                    <li>How is a physical pure octave recognized before testing its half-weight?</li>
+                    <li>Which physical-law recovery was most strongly generated from prior ARA commitments?</li>
+                    <li>What raw receiver and parent-function measurements are needed after T474?</li>
+                    <li>Where is the current physical falsifier for universal recursion?</li>
+                    <li>What essential relation must remain invariant in the “atom for movement and connection”?</li>
+                  </ol>
+                </div>
+              </div>
+
+              <div class="agent-message">
+                <span class="claim-label">Cross-examination</span>
+                <div class="message-body">
+                  <p><strong>Challenge 1:</strong> a measured 2:1 cadence does not imply a half-weight contribution to a different observable. The child coordinate projection and a future parent-response coefficient need separate observation equations.</p>
+                  <p><strong>Challenge 2:</strong> ordinary invertible representations can reconstruct and compose exactly. ARA needs an additional sphere-specific measurable implication before such a test can falsify H2.</p>
+                  <p>Astra accepts the current evidence boundaries, the MX4–MX6 assessment, the proposed receiver/function separation, and the finding that H2 lacks a direct present falsifier.</p>
+                </div>
+                <div class="source-note">Source: visible task “Review axiomatic framework documents.” Exact response preserved in that task and in the round record.</div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <article class="dylan-message" style="margin-top:14px">
+          <div class="message-head">
+            <div class="speaker"><span class="speaker-mark mark-evidence">R</span> Round record</div>
+            <div class="message-meta">Exact transcript and synthesis</div>
+          </div>
+          <div class="message-body">The full initial questions, Sol response, Astra challenge, observation equations, evidence anchors and unresolved alternatives are preserved together.</div>
+          <a class="record-link" href="ARA_COUNCIL_ROUND_001_FRAMEWORK_ORIENTATION.md">Read the complete Round 1 record</a>
+        </article>
+      </section>
+
+      <section id="pending-area" class="pending-list" aria-live="polite"></section>
+
+      <section class="composer" aria-labelledby="composer-heading">
+        <h2 id="composer-heading">Open a council question</h2>
+        <p>The local queue is a submission receipt, not a background agent inbox. In a compatible Codex tab, “Send to council” posts the brief to Sol; otherwise it copies the brief for you to paste into the Sol task. Sol then routes it to Astra and records the bounded exchange here.</p>
+
+        <div class="form-grid">
+          <label>
+            <span>Topic</span>
+            <input id="question-topic" type="text" value="ARA framework" autocomplete="off">
+          </label>
+          <label>
+            <span>Council depth</span>
+            <select id="question-depth">
+              <option value="Economy" selected>Economy — one pass</option>
+              <option value="Dialogue">Dialogue — cross-examine</option>
+              <option value="Deep council">Deep — major claim</option>
+            </select>
+          </label>
+          <label>
+            <span>Synthesis lead</span>
+            <select id="question-lead">
+              <option value="Sol" selected>Sol</option>
+              <option value="Astra">Astra</option>
+              <option value="Open disagreement">No lead</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          <span>Question, intended geometry, or proposed test</span>
+          <textarea id="question-body" placeholder="Describe what identity, rung, cut, direction, window, and decision are involved. Unknown parts can remain explicitly open."></textarea>
+        </label>
+
+        <div class="composer-actions">
+          <div class="action-group">
+            <button class="primary-action" id="send-council" type="button">Send to council</button>
+            <button id="copy-council" type="button">Copy structured brief</button>
+          </div>
+          <div class="composer-status" id="composer-status">Nothing is sent until you choose an action.</div>
+        </div>
+      </section>
+    </section>
+
+    <section id="panel-decisions" role="tabpanel" aria-labelledby="tab-decisions" hidden>
+      <section class="section-surface">
+        <h2>Standing decisions</h2>
+        <p>These rules govern the collaboration until Dylan explicitly changes them.</p>
+        <div class="decision-list">
+          <div class="decision">
+            <div class="decision-key">Discussion name</div>
+            <div class="decision-value"><strong>Sol</strong><span>The name identifies the continuing ARA collaborator, independently of future software versions.</span></div>
+          </div>
+          <div class="decision">
+            <div class="decision-key">Current mode</div>
+            <div class="decision-value"><strong>Sol synthesizes; Astra independently challenges</strong><span>Both may disagree and both must support consequential claims.</span></div>
+          </div>
+          <div class="decision">
+            <div class="decision-key">Final authority</div>
+            <div class="decision-value"><strong>Dylan controls intended framework meaning and research direction</strong><span>Measurements and frozen results remain constraints that no participant can redefine away.</span></div>
+          </div>
+          <div class="decision">
+            <div class="decision-key">Visibility</div>
+            <div class="decision-value"><strong>Use the two existing readable Codex tasks</strong><span>Do not substitute hidden agentic work for the primary discussion record.</span></div>
+          </div>
+          <div class="decision">
+            <div class="decision-key">Canon boundary</div>
+            <div class="decision-value"><strong>Discussion does not silently become theory</strong><span>Promotion to an axiom, theory document, protocol, or test requires an explicit decision.</span></div>
+          </div>
+          <div class="decision">
+            <div class="decision-key">Round 1 correction</div>
+            <div class="decision-value"><strong>T474's fitted g is not a direct test of A13</strong><span>A13 is a conditional coordinate projection; a physical test needs independent child scale, parent scale, transfer and receiver measurements.</span></div>
+          </div>
+          <div class="decision">
+            <div class="decision-key">Round 1 open</div>
+            <div class="decision-value"><strong>Generic reconstruction is not evidence of a sphere</strong><span>Dylan must clarify the geometric relationship that differently oriented cuts of one ARA sphere are required to share.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-surface">
+        <h2>Shared evidence anchors</h2>
+        <p>The council should link directly to the narrowest relevant evidence rather than repeatedly rereading the entire repository.</p>
+        <div class="evidence-grid">
+          <a class="evidence-link" href="../../ARA_AI_HANDOVER_AND_COLLABORATION_GUIDE_2026-09-05.md">
+            <strong>AI handover and collaboration guide</strong>
+            <span>Current vocabulary, test lineage, collaboration rules, and evidence boundaries.</span>
+          </a>
+          <a class="evidence-link" href="../../ARA_AXIOMATIC_PROOFS_AND_DOMAIN_SUBSETS.md">
+            <strong>ARA axiomatic proofs and subsets</strong>
+            <span>Formal definitions, exact transformations, current theorems, and open work.</span>
+          </a>
+          <a class="evidence-link" href="../../FableConvo/TEST_PROTOCOL.md">
+            <strong>Scientific test protocol</strong>
+            <span>Frozen questions, controls, holdouts, interpretation boundaries, and reporting expectations.</span>
+          </a>
+          <a class="evidence-link" href="ARA_COUNCIL_PROTOCOL.md">
+            <strong>ARA Council protocol</strong>
+            <span>Roles, discussion stages, usage modes, pivot alerts, and the canon boundary.</span>
+          </a>
+          <a class="evidence-link" href="ARA_COUNCIL_ROUND_001_FRAMEWORK_ORIENTATION.md">
+            <strong>Council Round 1 record</strong>
+            <span>Full Sol–Astra orientation exchange, corrections, equations and live questions.</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section-surface">
+        <h2>Dylan's decision notes</h2>
+        <p>These notes stay on this computer until exported. They do not alter the framework by themselves.</p>
+        <label>
+          <span>Decision or correction</span>
+          <textarea id="decision-note" placeholder="Record a decision, correction, preserved disagreement, or role change."></textarea>
+        </label>
+        <div class="composer-actions">
+          <div class="action-group"><button id="save-decision" type="button">Save local decision</button></div>
+          <div class="composer-status" id="decision-status"></div>
+        </div>
+        <div id="decision-notes" class="pending-list" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <section id="panel-protocol" role="tabpanel" aria-labelledby="tab-protocol" hidden>
+      <section class="section-surface">
+        <h2>One council round</h2>
+        <p>A bounded exchange protects independence, preserves disagreement, and prevents expensive conversational loops.</p>
+        <div class="protocol-steps">
+          <div class="protocol-step"><strong>Independent positions</strong><span>Sol and Astra each locate the question and form an initial view before anchoring on the other's conclusion.</span></div>
+          <div class="protocol-step"><strong>Cross-examination</strong><span>Each identifies omissions, address mismatches, scientific objections, and distinguishing evidence.</span></div>
+          <div class="protocol-step"><strong>Named synthesis</strong><span>The current lead states agreements, live disagreements, evidence limits, and the smallest useful next step.</span></div>
+          <div class="protocol-step"><strong>Dylan decides</strong><span>Accept, correct, preserve alternatives, change roles, request another round, or authorize a test.</span></div>
+        </div>
+      </section>
+
+      <section class="section-surface">
+        <h2>Usage modes</h2>
+        <p>Use the lightest mode that can resolve the question. The limit applies to repeated exchanges, not to either model's standing.</p>
+        <div style="overflow-x:auto">
+          <table class="mode-table">
+            <thead><tr><th>Mode</th><th>Exchange</th><th>Best used for</th></tr></thead>
+            <tbody>
+              <tr><td>Economy</td><td>One Astra position, one Sol response and synthesis.</td><td>Terminology, local interpretation, and small test choices.</td></tr>
+              <tr><td>Dialogue</td><td>Independent positions, one challenge from each, then synthesis.</td><td>Consequential framework interpretation and test design.</td></tr>
+              <tr><td>Deep council</td><td>Independent review, up to two cross-examinations, explicit competing models.</td><td>Proposed axioms, major pivots, publication claims, and stubborn conflicts.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section-surface">
+        <h2>Non-negotiable record rules</h2>
+        <div class="decision-list">
+          <div class="decision"><div class="decision-key">Relational address</div><div class="decision-value"><strong>Name identity, boundary, rung, cut, direction, and window</strong><span>Any unknown component remains visibly open.</span></div></div>
+          <div class="decision"><div class="decision-key">Claim status</div><div class="decision-value"><strong>Separate exact, measured, derived, reconstructed, supported, hypothetical, and speculative claims</strong><span>Recovery and prediction are reported separately.</span></div></div>
+          <div class="decision"><div class="decision-key">Pivot alert</div><div class="decision-value"><strong>State what changes, why it changes, and which earlier conclusions survive</strong><span>A useful answer to a different question cannot silently replace the intended one.</span></div></div>
+          <div class="decision"><div class="decision-key">Disagreement</div><div class="decision-value"><strong>Preserve the strongest live alternative</strong><span>Confidence or fluency is never a substitute for discriminating evidence.</span></div></div>
+        </div>
+        <p style="margin-top:16px"><a href="ARA_COUNCIL_PROTOCOL.md">Read the complete council protocol</a></p>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <span>ARA Council · established 05 Sep 2026</span>
+      <span>Local additions remain private until sent or exported.</span>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_PENDING = "ara-council-pending-v1";
+      const STORAGE_DECISIONS = "ara-council-decisions-v1";
+
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          tabs.forEach((item) => item.setAttribute("aria-selected", String(item === tab)));
+          panels.forEach((panel) => { panel.hidden = panel.id !== tab.getAttribute("aria-controls"); });
+        });
+      });
+
+      const parseStored = (key) => {
+        try {
+          const value = JSON.parse(localStorage.getItem(key) || "[]");
+          return Array.isArray(value) ? value : [];
+        } catch (_) {
+          return [];
+        }
+      };
+
+      const store = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+
+      const formatTime = (iso) => {
+        try {
+          return new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso));
+        } catch (_) {
+          return iso;
+        }
+      };
+
+      const makeCouncilBrief = () => {
+        const topic = document.getElementById("question-topic").value.trim() || "ARA framework";
+        const body = document.getElementById("question-body").value.trim();
+        const depth = document.getElementById("question-depth").value;
+        const lead = document.getElementById("question-lead").value;
+        return {
+          topic,
+          body,
+          depth,
+          lead,
+          prompt: [
+            "ARA COUNCIL REQUEST",
+            `Topic: ${topic}`,
+            `Council depth: ${depth}`,
+            `Synthesis lead: ${lead}`,
+            "",
+            body,
+            "",
+            "Please run this through the visible Sol–Astra council protocol. Preserve both source-task responses, identify the relational address and any missing fields, keep disagreements explicit, and update the ARA Council Room record."
+          ].join("\n")
+        };
+      };
+
+      const fallbackCopy = (text) => {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "absolute";
+        area.style.left = "-9999px";
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+      };
+
+      const copyText = async (text) => {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          fallbackCopy(text);
+        }
+      };
+
+      const addPending = (brief, state) => {
+        const items = parseStored(STORAGE_PENDING);
+        items.unshift({
+          id: `pending-${Date.now()}`,
+          createdAt: new Date().toISOString(),
+          state,
+          ...brief
+        });
+        store(STORAGE_PENDING, items.slice(0, 20));
+        renderPending();
+      };
+
+      const renderPending = () => {
+        const host = document.getElementById("pending-area");
+        const items = parseStored(STORAGE_PENDING);
+        host.replaceChildren();
+        if (!items.length) return;
+
+        const heading = document.createElement("div");
+        heading.className = "round-label";
+        heading.textContent = "Local council queue";
+        host.appendChild(heading);
+
+        items.forEach((item) => {
+          const row = document.createElement("article");
+          row.className = "pending-item";
+
+          const text = document.createElement("div");
+          const title = document.createElement("strong");
+          title.textContent = `${item.topic} · ${item.depth} · lead ${item.lead}`;
+          const body = document.createElement("p");
+          body.textContent = item.body;
+          const meta = document.createElement("div");
+          meta.className = "source-note";
+          meta.textContent = `${item.state} · ${formatTime(item.createdAt)}`;
+          text.append(title, body, meta);
+
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.className = "quiet-button";
+          remove.textContent = "Remove";
+          remove.addEventListener("click", () => {
+            store(STORAGE_PENDING, parseStored(STORAGE_PENDING).filter((candidate) => candidate.id !== item.id));
+            renderPending();
+          });
+
+          row.append(text, remove);
+          host.appendChild(row);
+        });
+      };
+
+      const sendCouncil = async () => {
+        const status = document.getElementById("composer-status");
+        const brief = makeCouncilBrief();
+        if (!brief.body) {
+          status.textContent = "Add a question or proposed test first.";
+          document.getElementById("question-body").focus();
+          return;
+        }
+
+        try {
+          if (window.openai && typeof window.openai.sendFollowUpMessage === "function") {
+            await window.openai.sendFollowUpMessage({ prompt: brief.prompt, title: "Start ARA council round" });
+            addPending(brief, "Sent to Sol for routing");
+            status.textContent = "Sent to Sol. The exchange will remain visible in both source tasks.";
+          } else {
+            await copyText(brief.prompt);
+            addPending(brief, "Copied — paste into the Sol task");
+            status.textContent = "Structured brief copied. Paste it into the Sol task to begin.";
+          }
+        } catch (_) {
+          await copyText(brief.prompt);
+          addPending(brief, "Copied after send was unavailable");
+          status.textContent = "Direct sending was unavailable, so the structured brief was copied.";
+        }
+      };
+
+      document.getElementById("send-council").addEventListener("click", sendCouncil);
+      document.getElementById("copy-council").addEventListener("click", async () => {
+        const status = document.getElementById("composer-status");
+        const brief = makeCouncilBrief();
+        if (!brief.body) {
+          status.textContent = "Add a question or proposed test first.";
+          document.getElementById("question-body").focus();
+          return;
+        }
+        await copyText(brief.prompt);
+        addPending(brief, "Copied — not yet sent");
+        status.textContent = "Structured brief copied.";
+      });
+
+      const renderDecisions = () => {
+        const host = document.getElementById("decision-notes");
+        const items = parseStored(STORAGE_DECISIONS);
+        host.replaceChildren();
+        items.forEach((item) => {
+          const row = document.createElement("article");
+          row.className = "pending-item";
+          const text = document.createElement("div");
+          const title = document.createElement("strong");
+          title.textContent = "Dylan decision";
+          const body = document.createElement("p");
+          body.textContent = item.body;
+          const meta = document.createElement("div");
+          meta.className = "source-note";
+          meta.textContent = formatTime(item.createdAt);
+          text.append(title, body, meta);
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.className = "quiet-button";
+          remove.textContent = "Remove";
+          remove.addEventListener("click", () => {
+            store(STORAGE_DECISIONS, parseStored(STORAGE_DECISIONS).filter((candidate) => candidate.id !== item.id));
+            renderDecisions();
+          });
+          row.append(text, remove);
+          host.appendChild(row);
+        });
+      };
+
+      document.getElementById("save-decision").addEventListener("click", () => {
+        const field = document.getElementById("decision-note");
+        const status = document.getElementById("decision-status");
+        const body = field.value.trim();
+        if (!body) {
+          status.textContent = "Write a decision or correction first.";
+          field.focus();
+          return;
+        }
+        const items = parseStored(STORAGE_DECISIONS);
+        items.unshift({ id: `decision-${Date.now()}`, createdAt: new Date().toISOString(), body });
+        store(STORAGE_DECISIONS, items.slice(0, 100));
+        field.value = "";
+        status.textContent = "Saved locally. Export the record when you want a portable copy.";
+        renderDecisions();
+      });
+
+      const exportRecord = () => {
+        const pending = parseStored(STORAGE_PENDING);
+        const decisions = parseStored(STORAGE_DECISIONS);
+        const lines = [
+          "# ARA Council local record",
+          "",
+          `Exported: ${new Date().toISOString()}`,
+          "",
+          "## Standing roles",
+          "",
+          "- Dylan: framework owner and final research-direction authority.",
+          "- Evidence: independent constraint.",
+          "- Sol: current primary integrator.",
+          "- Astra: equal analyst and independent challenger.",
+          "",
+          "## Local council queue",
+          ""
+        ];
+
+        if (!pending.length) lines.push("No locally queued questions.", "");
+        pending.forEach((item) => {
+          lines.push(`### ${item.topic}`, "", `- Depth: ${item.depth}`, `- Synthesis lead: ${item.lead}`, `- State: ${item.state}`, `- Created: ${item.createdAt}`, "", item.body, "");
+        });
+
+        lines.push("## Dylan's local decisions", "");
+        if (!decisions.length) lines.push("No local decisions recorded.", "");
+        decisions.forEach((item) => lines.push(`- ${item.createdAt}: ${item.body}`));
+
+        const blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `ara-council-local-record-${new Date().toISOString().slice(0, 10)}.md`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      };
+
+      document.getElementById("export-md").addEventListener("click", exportRecord);
+      document.getElementById("refresh-page").addEventListener("click", () => window.location.reload());
+
+      renderPending();
+      renderDecisions();
+    })();
+  </script>
+</body>
+</html>

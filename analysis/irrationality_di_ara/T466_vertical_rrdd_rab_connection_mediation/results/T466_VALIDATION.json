@@ -1,0 +1,271 @@
+{
+  "overall_assessment": "Needs revision for predictive claim; geometry may be reported",
+  "checks_total": 20,
+  "checks_passed": 18,
+  "critical_failures": 1,
+  "high_failures": 1,
+  "checks": [
+    {
+      "check": "NASA archive resolves to 34 unique cells",
+      "passed": true,
+      "evidence": {
+        "mat_files": 38,
+        "unique_batteries": 34
+      },
+      "severity": "high"
+    },
+    {
+      "check": "Duplicate ids are limited to the documented B0025-B0028 copies",
+      "passed": true,
+      "evidence": [
+        "B0025",
+        "B0026",
+        "B0027",
+        "B0028"
+      ],
+      "severity": "high"
+    },
+    {
+      "check": "Primary cohort has complete charge pairing and no zero capacities",
+      "passed": true,
+      "evidence": [
+        {
+          "battery_id": "B0005",
+          "rows": 168,
+          "charge": 168,
+          "impedance": 149,
+          "zero_capacity": 0
+        },
+        {
+          "battery_id": "B0006",
+          "rows": 168,
+          "charge": 168,
+          "impedance": 149,
+          "zero_capacity": 0
+        },
+        {
+          "battery_id": "B0007",
+          "rows": 168,
+          "charge": 168,
+          "impedance": 149,
+          "zero_capacity": 0
+        },
+        {
+          "battery_id": "B0018",
+          "rows": 132,
+          "charge": 132,
+          "impedance": 132,
+          "zero_capacity": 0
+        }
+      ],
+      "severity": "high"
+    },
+    {
+      "check": "Impedance links are causal, never future-dated",
+      "passed": true,
+      "evidence": {
+        "min_age_operations": 1.0,
+        "max_age_operations": 13.0,
+        "max_age_hours": 263.53449222222224
+      },
+      "severity": "high"
+    },
+    {
+      "check": "Grandchild energy coordinates close to 2 by definition",
+      "passed": true,
+      "evidence": {
+        "max_absolute_error": 4.440892098500626e-16,
+        "interpretation": "coordinate check, not evidence"
+      },
+      "severity": "high"
+    },
+    {
+      "check": "Vertical R_AB is nonnegative",
+      "passed": true,
+      "evidence": {
+        "cumulative_min": 0.0,
+        "local8_min": 0.0
+      },
+      "severity": "high"
+    },
+    {
+      "check": "Independent cumulative R_AB recomputation matches",
+      "passed": true,
+      "evidence": {
+        "battery": "B0007",
+        "rows": 80,
+        "max_absolute_error": 6.661338147750939e-16
+      },
+      "severity": "high"
+    },
+    {
+      "check": "Five-cycle parent target is aligned without look-ahead in features",
+      "passed": true,
+      "evidence": {
+        "max_target_error": 5.065392549852277e-16,
+        "feature_rows_begin_at_cycle": 9
+      },
+      "severity": "high"
+    },
+    {
+      "check": "Frozen physical-cell split is preserved",
+      "passed": true,
+      "evidence": {
+        "development_rows": 288,
+        "holdout_rows": 262
+      },
+      "severity": "high"
+    },
+    {
+      "check": "Independent model metric recomputation matches saved values",
+      "passed": true,
+      "evidence": {
+        "max_absolute_error": 3.9968028886505635e-15,
+        "models": 7
+      },
+      "severity": "high"
+    },
+    {
+      "check": "Combined cut improves over state/clock regression",
+      "passed": true,
+      "evidence": {
+        "combined_mae_ah": 0.0303222153462148,
+        "state_clock_mae_ah": 0.0449571280439463,
+        "relative_gain": 0.3255304183004226
+      },
+      "severity": "medium"
+    },
+    {
+      "check": "Combined cut beats simple development-mean reference",
+      "passed": false,
+      "evidence": {
+        "combined_mae_ah": 0.0303222153462148,
+        "development_mean_mae_ah": 0.0192783858175811,
+        "relative_gain": -0.572860696592252
+      },
+      "severity": "critical"
+    },
+    {
+      "check": "Grandchild state predicts later connection change",
+      "passed": false,
+      "evidence": {
+        "baseline_mae": 0.0191693588003146,
+        "grandchild_mae": 0.019530744886642
+      },
+      "severity": "high"
+    },
+    {
+      "check": "Connection child improves parent forecast after grandchild state",
+      "passed": true,
+      "evidence": {
+        "relative_mae_gain": 0.2902391098671971
+      },
+      "severity": "high"
+    },
+    {
+      "check": "Vertical history improves after grandchild and connection child",
+      "passed": true,
+      "evidence": {
+        "relative_mae_gain": 0.1433270400931605
+      },
+      "severity": "high"
+    },
+    {
+      "check": "Chronology beats history-only circular shift",
+      "passed": true,
+      "evidence": {
+        "actual_mae": 0.0303222153462148,
+        "control_median_mae": 0.0322257914639816,
+        "empirical_p": 0.0099900099900099,
+        "null_iterations": 1000
+      },
+      "severity": "high"
+    },
+    {
+      "check": "Chronology beats grandchild+connection+history circular shift",
+      "passed": true,
+      "evidence": {
+        "actual_mae": 0.0303222153462148,
+        "control_median_mae": 0.0397334075488402,
+        "empirical_p": 0.0009990009990009,
+        "null_iterations": 1000
+      },
+      "severity": "high"
+    },
+    {
+      "check": "Forward history beats reverse-history descriptive control",
+      "passed": true,
+      "evidence": {
+        "forward_mae": 0.0303222153462148,
+        "reverse_mae": 0.0317298733329283
+      },
+      "severity": "medium"
+    },
+    {
+      "check": "Frozen local-8 R_AB is best of 4/8/16 sensitivity windows",
+      "passed": true,
+      "evidence": [
+        {
+          "window": 4,
+          "mae": 0.0347812062858461,
+          "rmse": 0.0405600758811187,
+          "r2": -1.0518146729279176,
+          "sign_accuracy": 0.7748091603053435
+        },
+        {
+          "window": 8,
+          "mae": 0.0341677848053782,
+          "rmse": 0.0398760658911074,
+          "r2": -0.9831941079955078,
+          "sign_accuracy": 0.7862595419847328
+        },
+        {
+          "window": 16,
+          "mae": 0.0359154509041183,
+          "rmse": 0.0420343089788664,
+          "r2": -1.2036795328319188,
+          "sign_accuracy": 0.7595419847328244
+        }
+      ],
+      "severity": "medium"
+    },
+    {
+      "check": "Event inventory preserves three crossings and one censored cell",
+      "passed": true,
+      "evidence": [
+        {
+          "battery_id": "B0005",
+          "event_index": 124,
+          "event_type": "observed EOL crossing",
+          "capacity_at_event_ah": 1.3967008232726328
+        },
+        {
+          "battery_id": "B0006",
+          "event_index": 108,
+          "event_type": "observed EOL crossing",
+          "capacity_at_event_ah": 1.395164296571563
+        },
+        {
+          "battery_id": "B0007",
+          "event_index": 167,
+          "event_type": "right-censored near-EOL endpoint",
+          "capacity_at_event_ah": 1.4324552720625434
+        },
+        {
+          "battery_id": "B0018",
+          "event_index": 96,
+          "event_type": "observed EOL crossing",
+          "capacity_at_event_ah": 1.3968547782872414
+        }
+      ],
+      "severity": "high"
+    }
+  ],
+  "required_caveats": [
+    "The combined model does not beat the development-mean forecast reference.",
+    "The grandchild state does not improve prediction of later impedance change, so the proposed G -> C_Q mediation chain is incomplete.",
+    "Chronological ordering is detectable relative to shifts, but this does not rescue out-of-sample calibration.",
+    "There are four physical cells; repeated cycle rows are not independent subjects.",
+    "Repair is not independently observed, so this is an RRDD-shaped partial cut."
+  ]
+}

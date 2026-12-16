@@ -1,0 +1,135 @@
+{
+  "status": "passed",
+  "checks": {
+    "rolling_forecast_no_lookahead": true,
+    "rolling_forecast_targets_align": true,
+    "source_hashes_match": true,
+    "snr_formula_exact": true,
+    "all_windows_have_500_rows": true
+  },
+  "independent_forward_recalculation": {
+    "SCOS": {
+      "forward_slices": 21,
+      "initial_years": 6.034223134839151,
+      "final_years": 16.035592060232716,
+      "initial_HD": -6.909910842180927e-29,
+      "final_HD": 6.049703508780253e-30,
+      "initial_HD_SNR": -2.839113448656919,
+      "final_HD_SNR": 5.013408401987721,
+      "first_persistent_positive_years": 11.534565366187543
+    },
+    "MCOS": {
+      "forward_slices": 21,
+      "initial_years": 6.034223134839151,
+      "final_years": 16.035592060232716,
+      "initial_HD": -6.671734284288957e-29,
+      "final_HD": 4.0835752477262984e-30,
+      "initial_HD_SNR": -2.5397210176636666,
+      "final_HD_SNR": 2.981500885052508,
+      "first_persistent_positive_years": 11.534565366187543
+    }
+  },
+  "duplicate_audit": {
+    "SCOS": {
+      "HD": {
+        "worst_window": {
+          "jobnumber": 25,
+          "start_time": 53216,
+          "end_time": 54507,
+          "number_of_psrs": 9
+        },
+        "full_median": 2.5246855256166155e-28,
+        "deduplicated_median": 2.5329737440643187e-28,
+        "absolute_change": 8.288218447703197e-31,
+        "relative_to_worst_window_scale": 0.0010880761785037553,
+        "rows": 500,
+        "duplicate_rows": 1,
+        "q25": 1.3424874103521442e-28,
+        "q75": 4.211051160366545e-28
+      },
+      "HD_ERR": {
+        "worst_window": {
+          "jobnumber": 25,
+          "start_time": 53216,
+          "end_time": 54507,
+          "number_of_psrs": 9
+        },
+        "full_median": 1.536442515788023e-27,
+        "deduplicated_median": 1.5373559687234817e-27,
+        "absolute_change": 9.134529354587759e-31,
+        "relative_to_worst_window_scale": 0.0005945246412230898,
+        "rows": 500,
+        "duplicate_rows": 1,
+        "q25": 1.0154297397322325e-27,
+        "q75": 2.2846838886877343e-27
+      },
+      "HD_SNR": {
+        "worst_window": {
+          "jobnumber": 33,
+          "start_time": 54494,
+          "end_time": 59072,
+          "number_of_psrs": 67
+        },
+        "full_median": 6.2228452351611425,
+        "deduplicated_median": 6.24017399191351,
+        "absolute_change": 0.017328756752367447,
+        "relative_to_worst_window_scale": 0.002784699939901159,
+        "rows": 500,
+        "duplicate_rows": 1,
+        "q25": 5.111964094951708,
+        "q75": 7.232306609066392
+      }
+    },
+    "MCOS": {
+      "HD": {
+        "worst_window": {
+          "jobnumber": 25,
+          "start_time": 53216,
+          "end_time": 54507,
+          "number_of_psrs": 9
+        },
+        "full_median": 1.3835925902310172e-27,
+        "deduplicated_median": 1.3824687336367617e-27,
+        "absolute_change": 1.1238565942554856e-30,
+        "relative_to_worst_window_scale": 0.0007108903312823293,
+        "rows": 500,
+        "duplicate_rows": 3,
+        "q25": 5.577881679601351e-28,
+        "q75": 2.5336515954040363e-27
+      },
+      "HD_ERR": {
+        "worst_window": {
+          "jobnumber": 25,
+          "start_time": 53216,
+          "end_time": 54507,
+          "number_of_psrs": 9
+        },
+        "full_median": 3.236861362121791e-27,
+        "deduplicated_median": 3.232404100614071e-27,
+        "absolute_change": 4.457261507719903e-30,
+        "relative_to_worst_window_scale": 0.0013770319482568538,
+        "rows": 500,
+        "duplicate_rows": 3,
+        "q25": 2.4626283120092106e-27,
+        "q75": 4.042152909643635e-27
+      },
+      "HD_SNR": {
+        "worst_window": {
+          "jobnumber": 28,
+          "start_time": 53581,
+          "end_time": 59072,
+          "number_of_psrs": 67
+        },
+        "full_median": 3.360719606657786,
+        "deduplicated_median": 3.3686286390094624,
+        "absolute_change": 0.007909032351676615,
+        "relative_to_worst_window_scale": 0.002353374657025344,
+        "rows": 500,
+        "duplicate_rows": 1,
+        "q25": 2.9226836451322753,
+        "q75": 3.9969816355312178
+      }
+    }
+  },
+  "duplicate_interpretation": "Exact duplicates are rare and alter median HD S/N by less than 0.018 in every window. Relative HD_ERR percentages in the main summary look large only because native errors are extremely small; the within-window audit is the relevant sensitivity check."
+}

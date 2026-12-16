@@ -1,0 +1,220 @@
+{
+  "status": "passed",
+  "passed": 26,
+  "total": 26,
+  "material_caveats": [
+    "The primary fixed-gain development selector contains only three stable-command trajectories.",
+    "Parent Phase B is a causal historical estimator derived from parent coherence and its control-adjusted shortfall, not an independent sensor channel.",
+    "Schedule-conditioned models use future externally specified command descriptors and do not predict the external command."
+  ],
+  "checks": [
+    {
+      "group": "source",
+      "check": "raw event eligibility matches saved",
+      "passed": true,
+      "observed": "120",
+      "expected": "120",
+      "note": ""
+    },
+    {
+      "group": "source",
+      "check": "all 33 Bosch trajectories are present",
+      "passed": true,
+      "observed": "33",
+      "expected": "33",
+      "note": ""
+    },
+    {
+      "group": "source",
+      "check": "source-authored development and holdout identities remain disjoint",
+      "passed": true,
+      "observed": "{'development': 12, 'holdout': 10}",
+      "expected": "disjoint",
+      "note": ""
+    },
+    {
+      "group": "scale",
+      "check": "child wavelength remains the frozen development estimate",
+      "passed": true,
+      "observed": "29",
+      "expected": "29",
+      "note": ""
+    },
+    {
+      "group": "scale",
+      "check": "primary horizon remains four child wavelengths",
+      "passed": true,
+      "observed": "11.600000000000001",
+      "expected": "11.600000000000001",
+      "note": ""
+    },
+    {
+      "group": "causality",
+      "check": "primary targets are exactly 116 samples after origins",
+      "passed": true,
+      "observed": "[np.int64(116)]",
+      "expected": "[116]",
+      "note": ""
+    },
+    {
+      "group": "causality",
+      "check": "every target is later than its source",
+      "passed": true,
+      "observed": "58",
+      "expected": ">0",
+      "note": ""
+    },
+    {
+      "group": "selection",
+      "check": "saved development rule selects the saved rho and gain",
+      "passed": true,
+      "observed": "[np.float64(0.25), np.float64(1.0)]",
+      "expected": "[0.25, 1.0]",
+      "note": ""
+    },
+    {
+      "group": "selection",
+      "check": "all 12 frozen gain-retention pairs were evaluated",
+      "passed": true,
+      "observed": "12",
+      "expected": "12",
+      "note": ""
+    },
+    {
+      "group": "selection",
+      "check": "stable-command selector exposes its small identity count",
+      "passed": true,
+      "observed": "3",
+      "expected": "3",
+      "note": "Material precision caveat, not a validation failure."
+    },
+    {
+      "group": "geometry",
+      "check": "parent cap closes exactly after visible legacy and availability",
+      "passed": true,
+      "observed": "4.440892098500626e-16",
+      "expected": "<1e-10",
+      "note": ""
+    },
+    {
+      "group": "geometry",
+      "check": "legacy overflow is retained explicitly and finite",
+      "passed": true,
+      "observed": "[np.float64(0.0), np.float64(1.2548117579018232)]",
+      "expected": "finite and >=0",
+      "note": ""
+    },
+    {
+      "group": "features",
+      "check": "selected causal T474 coordinates are finite",
+      "passed": true,
+      "observed": "12598",
+      "expected": "all finite",
+      "note": ""
+    },
+    {
+      "group": "metrics",
+      "check": "all fixed structural holdout RMSE values recompute",
+      "passed": true,
+      "observed": "12",
+      "expected": "12",
+      "note": ""
+    },
+    {
+      "group": "metrics",
+      "check": "all flexible holdout RMSE values recompute",
+      "passed": true,
+      "observed": "{'persistence': 0.6704063696641333, 'clock_parent': 0.5175796555352242, 'time_history': 0.4931343588004923, 'direct_remainder': 0.5699581511000099, 'child_only': 0.5039816193073101, 'legacy_only': 0.5106804820530176, 'additive': 0.5160181442462024, 'availability_gated': 0.5156508820548096, 'schedule_parent': 0.35395529695848005, 'schedule_additive': 0.36183359972023904, 'schedule_gated': 0.3663556874090169}",
+      "expected": "{'persistence': 0.6704063696641333, 'clock_parent': 0.5175796555352242, 'time_history': 0.4931343588004923, 'direct_remainder': 0.5699581511000099, 'child_only': 0.5039816193073101, 'legacy_only': 0.5106804820530176, 'additive': 0.5160181442462024, 'availability_gated': 0.5156508820548096, 'schedule_parent': 0.35395529695848, 'schedule_additive': 0.361833599720239, 'schedule_gated': 0.3663556874090168}",
+      "note": ""
+    },
+    {
+      "group": "metrics",
+      "check": "prediction grid is complete for every model",
+      "passed": true,
+      "observed": "{'additive': 1528, 'availability_gated': 1528, 'child_only': 1528, 'clock_parent': 1528, 'direct_remainder': 1528, 'legacy_only': 1528, 'persistence': 1528, 'schedule_additive': 1528, 'schedule_gated': 1528, 'schedule_parent': 1528, 'time_history': 1528}",
+      "expected": "1528 each",
+      "note": ""
+    },
+    {
+      "group": "uncertainty",
+      "check": "structural identity-bootstrap summaries recompute",
+      "passed": true,
+      "observed": "2",
+      "expected": "2",
+      "note": ""
+    },
+    {
+      "group": "uncertainty",
+      "check": "model identity-bootstrap summaries recompute",
+      "passed": true,
+      "observed": "6",
+      "expected": "6",
+      "note": ""
+    },
+    {
+      "group": "shape",
+      "check": "aggregate shape correlations and amplitude ratios recompute",
+      "passed": true,
+      "observed": "6",
+      "expected": "6",
+      "note": ""
+    },
+    {
+      "group": "controls",
+      "check": "chronology-shift p-value recomputes",
+      "passed": true,
+      "observed": "0.01990049751243781",
+      "expected": "0.01990049751243781",
+      "note": ""
+    },
+    {
+      "group": "controls",
+      "check": "parent direction inversion swaps A-to-B and B-to-A",
+      "passed": true,
+      "observed": "0.0",
+      "expected": "<1e-12",
+      "note": ""
+    },
+    {
+      "group": "claim",
+      "check": "exact-ratio status follows the frozen rule",
+      "passed": true,
+      "observed": "False",
+      "expected": "False",
+      "note": ""
+    },
+    {
+      "group": "claim",
+      "check": "inherited-availability status follows the frozen rule",
+      "passed": true,
+      "observed": "False",
+      "expected": "False",
+      "note": ""
+    },
+    {
+      "group": "claim",
+      "check": "shape status follows the frozen rule",
+      "passed": true,
+      "observed": "False",
+      "expected": "False",
+      "note": ""
+    },
+    {
+      "group": "claim",
+      "check": "overall status follows the three independent statuses",
+      "passed": true,
+      "observed": "not_supported_in_this_construction",
+      "expected": "not_supported_in_this_construction",
+      "note": ""
+    },
+    {
+      "group": "claim",
+      "check": "physical and external-command boundary is retained",
+      "passed": true,
+      "observed": "Forecasts measured combustion-exhaust parent coherence under observed or explicitly scheduled bench inputs; not unknown fuel commands, torque, whole-engine failure, death or universal Time.",
+      "expected": "combustion-exhaust parent only",
+      "note": ""
+    }
+  ]
+}

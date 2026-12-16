@@ -1,0 +1,1476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime identity star chart · ARA</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1822;--panel:#132330;--ink:#edf3f5;--muted:#afc0ce;--border:#344c5d;--exact:#80c7fa;--observed:#7edac4;--mixed:#f6c276;--open:#cbb5f9;--active:#e9f4f4;--link:#9bdadf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,select,input{font:inherit}button,select{background:var(--panel);color:var(--ink);border:1px solid var(--border);border-radius:7px;padding:9px 13px;cursor:pointer}button:hover,select:hover{border-color:var(--observed)}button:focus-visible,select:focus-visible,a:focus-visible,[role=button]:focus-visible{outline:3px solid var(--observed);outline-offset:4px}button[aria-pressed=true]{background:var(--active);color:var(--bg);border-color:var(--active)}a{color:var(--link)}p{margin:.65em 0}h1,h2,h3{line-height:1.2}h1{font-size:clamp(28px,3vw,43px);font-weight:550;letter-spacing:-.035em;margin:7px 0 14px}h2{font-size:23px;font-weight:550;margin:7px 0 14px}h3{font-size:16px;font-weight:600;margin:20px 0 7px}header{max-width:1620px;margin:auto;padding:32px 32px 16px}.eyebrow{font-size:12px;letter-spacing:.13em;color:var(--observed);text-transform:uppercase}.subtitle{font-size:17px;max-width:900px;color:var(--muted)}.headerrow{display:flex;justify-content:space-between;gap:24px}.stamp{text-align:right;min-width:160px;color:var(--muted);font-size:12px;padding-top:4px}.stamp b{display:block;font-weight:500;color:var(--ink);margin-bottom:4px}main{max-width:1620px;margin:auto;padding:0 32px 40px}.tabs,.routebuttons,.tools,.legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tabs{margin:16px 0 22px;padding-bottom:15px;border-bottom:1px solid var(--border)}.tabs button{border:0}.count{font-size:12px;color:var(--muted);margin-left:auto}.routebuttons button{font-size:13px;padding:7px 11px}.routeintro{color:var(--muted);min-height:45px;max-width:1040px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:26px;align-items:start}.maparea{min-width:0}.tools{margin-bottom:10px}.tools label{display:flex;align-items:center;gap:8px;flex:1;font-size:13px;color:var(--muted)}.tools select{min-width:0;max-width:340px;width:100%;font-size:13px;padding:7px}.tools button{padding:5px 11px;font-size:14px}.mapframe{position:relative;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 45% 40%,#1b3040 0, #10202d 70%)}#chart{display:block;width:100%;height:590px;touch-action:none;user-select:none;cursor:grab}#chart:active{cursor:grabbing}.mapfoot{padding:10px 14px;font-size:12px;color:var(--muted);background:var(--bg);border-top:1px solid var(--border)}.legend{font-size:12px;color:var(--muted);margin:12px 0}.legend span{display:flex;align-items:center;gap:6px}.dot{width:8px;height:8px;border-radius:50%;display:inline-block}.aside{border-left:1px solid var(--border);padding-left:24px;min-width:0}.kicker{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}.status{font-size:12px;display:inline-block;border:1px solid var(--border);border-radius:20px;padding:3px 9px;margin:4px 0}.status.exact{color:var(--exact)}.status.observed{color:var(--observed)}.status.mixed{color:var(--mixed)}.status.open{color:var(--open)}.lead{font-size:16px}.math{font:14px/1.7 ui-monospace,Consolas,monospace;color:#d9ebf4;background:#0d1b27;padding:12px;border-radius:7px;overflow-wrap:anywhere}.facts{font-size:14px}.facts dt{margin:13px 0 3px;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.035em}.facts dd{margin:0}.evidence{border-top:1px solid var(--border);padding-top:2px;margin-top:20px}.sourcebtn{display:block;font-size:13px;text-align:left;padding:7px 0;background:transparent;color:var(--link);border:0;border-radius:0;width:100%;text-decoration:underline;text-underline-offset:3px}.connectionlist{display:grid;gap:7px}.connectionlist button{text-align:left;font-size:13px;padding:8px 10px}.small{color:var(--muted);font-size:12px}.graphnode{cursor:pointer;outline:none}.graphnode text{pointer-events:none;fill:var(--ink);font-size:19px;font-weight:500}.graphnode .sub{font-size:14px;font-weight:400;fill:var(--muted)}.nodehalo{fill:#132a39;stroke:#587082;stroke-width:1.5}.graphnode.selected .nodehalo{stroke:var(--ink);stroke-width:3;fill:#294552}.graphnode:focus-visible .nodehalo{stroke:var(--observed);stroke-width:4}.graphnode:hover .nodehalo{stroke:var(--ink)}.graphnode.dim{opacity:.38}.edge{cursor:pointer}.edge .visible{stroke:#5b768a;stroke-width:2;fill:none;opacity:.75}.edge .hit{stroke:transparent;stroke-width:16;fill:none}.edge.selected .visible{stroke:var(--observed);stroke-width:3.5;opacity:1}.edge.dim .visible{opacity:.15}.edge.hypothesis .visible{stroke:var(--open);stroke-dasharray:6 7}.edge.interpretation .visible{stroke-dasharray:2 7}.edge.observed .visible{stroke:var(--observed)}.sectionintro{max-width:900px;color:var(--muted);font-size:16px}.trail{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 30px}.event{border-top:1px solid var(--border);padding:23px 0}.event .kicker{color:var(--observed)}.event button.jump{font-size:13px;margin:10px 0}.event p{font-size:14px}.examples{display:grid;grid-template-columns:1fr 1fr;gap:34px}.example{min-width:0}.example svg{display:block;width:100%;height:auto;margin:18px 0;overflow:visible}.example p{font-size:14px}.example select{width:100%;max-width:320px}.example svg text{fill:var(--ink);font:14px system-ui}.example svg .tick{font-size:12px;fill:var(--muted)}table{width:100%;border-collapse:collapse;font-size:14px;margin:18px 0}td,th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--border);font-weight:400}th{color:var(--muted);font-size:12px}.sourcegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:0 28px}.sourcerow{border-top:1px solid var(--border);padding:15px 0}.sourcerow .sourcebtn{font-size:15px}.sourcerow p{font-size:12px}.boundary{border-top:1px solid var(--border);margin-top:25px;padding-top:15px;color:var(--muted);font-size:13px;max-width:1100px}dialog{background:var(--bg);color:var(--ink);border:1px solid var(--border);border-radius:12px;width:min(920px,94vw);max-height:88vh;padding:24px}dialog::backdrop{background:#000a}.dialoghead{display:flex;justify-content:space-between;align-items:start;gap:20px}.dialoghead h2{font-size:22px}dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.7 ui-monospace,Consolas,monospace;padding:18px 0;border-top:1px solid var(--border)}#sourcehash{overflow-wrap:anywhere}[hidden]{display:none!important}
+@media(min-width:1500px){#chart{height:680px}.workspace{grid-template-columns:minmax(0,1fr) 415px}}
+@media(max-width:1080px){.workspace{grid-template-columns:minmax(0,1fr) 330px;gap:18px}.aside{padding-left:18px}#chart{height:540px}header,main{padding-left:20px;padding-right:20px}}
+@media(max-width:800px){.workspace{grid-template-columns:1fr}.aside{border-left:0;border-top:1px solid var(--border);padding:22px 0}.examples{grid-template-columns:1fr}.headerrow{display:block}.stamp{text-align:left;margin-top:14px}.stamp b{display:inline;margin-right:12px}#chart{height:510px}.count{margin-left:0}.routeintro{min-height:0}.tools label{flex-basis:100%}}
+@media(max-width:430px){header{padding-top:22px}main,header{padding-left:14px;padding-right:14px}#chart{height:435px}.tabs{gap:4px}.tabs button{padding:8px 9px;font-size:13px}.sourcegrid{grid-template-columns:1fr}.routebuttons{gap:6px}.routebuttons button{font-size:12px}.legend{gap:9px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{body{background:white;color:black}.tabs,.tools,.routebuttons{display:none}.workspace{display:block}.aside{border:0}.mapframe{break-inside:avoid}.sourcebtn{color:#13465e}}
+.graphnode.dim{opacity:.78}
+.viewcontrols{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}.viewcontrols button{font-size:13px;padding:7px 10px}.viewcontrols .camera-tools{display:flex;gap:6px;flex-wrap:wrap}.scene3d{position:relative;height:590px;overflow:hidden}.scene3d canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}.scene3d canvas:active{cursor:grabbing}.scene-labels{position:absolute;inset:0;pointer-events:none}.label3d{position:absolute;pointer-events:auto;max-width:170px;white-space:normal;text-align:center;font-size:12px;line-height:1.2;padding:5px 7px;border-color:transparent;background:#102331e8;color:var(--ink);border-radius:5px}.label3d.is-selected{border-color:var(--observed);background:#2a4354}.camera-status{font-size:12px;color:var(--muted);margin-left:auto}.levelnote{font-size:12px;color:var(--muted);margin:8px 0 12px}.mapframe:fullscreen{background:var(--bg);padding:12px}.mapframe:fullscreen .scene3d{height:calc(100vh - 85px)}.mapframe:fullscreen #chart{height:calc(100vh - 85px)}
+@media(min-width:1500px){.scene3d{height:680px}}@media(max-width:1080px){.scene3d{height:540px}}@media(max-width:800px){.scene3d{height:510px}}@media(max-width:430px){.scene3d{height:450px}.label3d{max-width:125px;font-size:11px}.camera-status{margin-left:0}}
+.exit-expanded{display:none;position:absolute;right:20px;top:20px;z-index:60}.mapframe:fullscreen .exit-expanded{display:block}
+</style>
+</head>
+<body>
+<header>
+ <div class="headerrow"><div><div class="eyebrow">ARA / relational atlas / 01</div><h1>Prime identity star chart</h1><p class="subtitle">Follow an identity through its children, neighbours and changing roles. Each connection leads back to the cut and the record that support it.</p></div><div class="stamp"><b>Reading map · v0.2 · 3D</b>Assembled 10 September 2026<br>Prime lineages through PN42</div></div>
+</header>
+<main>
+ <nav class="tabs" aria-label="Chart pages"><button data-page="map" aria-pressed="true">Explore relations</button><button data-page="examples" aria-pressed="false">Open the geometry</button><button data-page="history" aria-pressed="false">How the map changed</button><button data-page="sources" aria-pressed="false">Source records</button><span class="count" id="counts"></span></nav>
+ <section id="page-map">
+  <div class="routebuttons" id="routes" aria-label="Routes through the chart"></div><p id="routeintro" class="routeintro"></p>
+  <div class="workspace"><div class="maparea"><div class="tools"><label>Go to identity / cut <select id="nodepicker" aria-label="Select an identity or cut"></select></label><button id="zoomout" aria-label="Zoom out">−</button><button id="zoomin" aria-label="Zoom in">+</button><button id="fit">Fit route</button></div>
+   <div class="viewcontrols"><button id="view3d" aria-pressed="true">3D hierarchy</button><button id="view2d" aria-pressed="false">2D chart</button><div class="camera-tools" id="cameratools"><button id="turnleft" aria-label="Rotate left">↶</button><button id="turnright" aria-label="Rotate right">↷</button><button id="tiltup" aria-label="Tilt up">Tilt +</button><button id="tiltdown" aria-label="Tilt down">Tilt −</button><button id="front3d">Front</button><button id="top3d">Above</button><button id="home3d">Reset view</button></div><button id="fullscreen">Expand</button><span class="camera-status" id="camerastatus"></span></div>
+   <p class="levelnote" id="levelnote">World up follows the declared local parent hierarchy. Children sit below their parents; alternative views of one parent share a height. Spacing is illustrative.</p>
+   <div class="mapframe" id="mapframe"><div class="scene3d" id="scene3d"><canvas id="canvas3d" aria-label="Rotatable 3D prime relationship map. Drag to rotate, Shift-drag to pan, scroll to zoom. Use named node buttons or the selector to inspect."></canvas><div class="scene-labels" id="labels3d"></div></div><svg id="chart" hidden xmlns="http://www.w3.org/2000/svg" aria-label="Interactive schematic of prime identities and their relationships"><title>Prime identities and relational cuts</title><desc>Select a node or line to inspect its identity, observable and evidence. Drag to pan and use zoom controls. A text selector provides the same node navigation.</desc><g id="world"></g></svg><div class="mapfoot" id="mapfoot">Drag to rotate · Shift-drag to pan · scroll or + / − to zoom. Heights show local composition; no measured coupling strength or universal rung spacing is assigned.</div></div>
+   <div class="legend"><span><i class="dot" style="background:var(--exact)"></i>Exact construction</span><span><i class="dot" style="background:var(--observed)"></i>Recorded observation</span><span><i class="dot" style="background:var(--mixed)"></i>Construction + bounded test</span><span><i class="dot" style="background:var(--open)"></i>Open proposed bridge</span></div>
+   <p class="small">Solid lines: exact relation or recorded association. Dotted: interpretive comparison. Dashed: proposed bridge. Select a line for its precise meaning.</p>
+  </div><aside class="aside" id="inspector" aria-live="polite" aria-label="Selected relation details"></aside></div>
+ </section>
+ <section id="page-examples" hidden><h2>Same parent reading, different children</h2><p class="sectionintro">These small examples already appear in the prime records. They let you inspect why “ridge” needs a relational address.</p><div class="examples"><article class="example"><h3 id="pairtitle"></h3><p id="pairdesc"></p><label for="pairpicker" class="small">Retained pair in the M=14 wheel</label><br><select id="pairpicker"></select><svg id="pairsvg" viewBox="0 0 540 230" role="img" aria-label="Selected child A and B positions on separate zero to two rulers and their parent mean"></svg><p id="pairreading"></p><div id="pairrefs"></div></article><article class="example"><h3 id="alignmenttitle"></h3><p id="alignmentdesc"></p><svg id="alignmentsvg" viewBox="0 0 540 230" role="img" aria-label="Four selected modular cycles all align at integer 510"></svg><table><thead><tr><th>Child q</th><th>Factor position</th><th>Partner N/q</th><th>Reflected position</th></tr></thead><tbody id="factortable"></tbody></table><p>The four selected factor positions sum to <b>2</b>. Their simultaneous modular phase alignment gives coherence <b>1</b>. These are separate coordinates of the same selected event.</p><div id="alignmentrefs"></div></article></div></section>
+ <section id="page-history" hidden><h2>How the relational address changed</h2><p class="sectionintro">Selected turns in the investigation, including successful recoveries, failed shortcuts and corrections to the object being measured. This is research chronology; the lines on the main map describe relations between objects.</p><div class="trail" id="history"></div></section>
+ <section id="page-sources" hidden><h2>Trace every assignment</h2><p class="sectionintro">Each entry opens a line-numbered excerpt and links to the complete repository file. Session records here are saved summaries, not verbatim transcripts or a new independent audit of historical blindness.</p><div class="sourcegrid" id="sources"></div></section>
+ <footer class="boundary"><p><b>Scope of this edition.</b> A curated prime map, not an exhaustive catalogue of every prime or quantum lineage. It combines established arithmetic constructions, the reports' recorded results, and explicitly open interpretations. No new scientific test was run.</p><p>AI-assembled and awaiting Dylan's review of the chart assignments. A/B, “rung”, “ridge” and traversal retain the meaning of their selected cut. Number order, gate order and physical time are not interchangeable. Unshown relationships are uncharted here, not asserted absent.</p><p><a href="prime_star_chart.json">Chart data</a> · <a href="source_manifest.json">Source fingerprints</a> · <a href="validation.json">Artifact checks</a> · <a href="README.md">How to extend the atlas</a></p></footer>
+</main>
+<dialog id="sourcedialog"><div class="dialoghead"><div><div class="kicker" id="sourcekind"></div><h2 id="sourcetitle"></h2></div><button id="closesource" aria-label="Close source excerpt">Close</button></div><p><a id="sourcelink" target="_blank" rel="noopener">Open complete source file</a></p><p class="small" id="sourcelocation"></p><pre id="sourceexcerpt"></pre><p class="small" id="sourcehash"></p></dialog>
+<script>
+'use strict';
+/* Offline orthographic 3D scene. World Y is up; rotation changes only the camera.
+   No network, external dependencies, data generation, or scientific inference. */
+function createPrimeScene(canvas, labelLayer, onNode, onEdge, onCamera) {
+  const ctx=canvas.getContext('2d'), buttons=new Map();
+  let nodes=[],edges=[],selected='',kind='node',center={x:0,y:0,z:0},radius=450;
+  let yaw=-.55,pitch=.22,magnification=1,panX=0,panY=0,pointer=null,projected=[],segments=[];
+  const palette={exact:'#80c7fa',observed:'#7edac4',mixed:'#f6c276',open:'#cbb5f9'};
+  let width=700,height=590,unit=1;
+  function project(v){
+    const x=v.x-center.x,y=v.y-center.y,z=v.z-center.z;
+    const rx=x*Math.cos(yaw)+z*Math.sin(yaw),rz=-x*Math.sin(yaw)+z*Math.cos(yaw);
+    const ry=y*Math.cos(pitch)-rz*Math.sin(pitch),depth=y*Math.sin(pitch)+rz*Math.cos(pitch);
+    return {x:width/2+rx*unit+panX,y:height/2-ry*unit+panY,depth};
+  }
+  function stroke3(points,color,lineWidth=1,dash=[]){
+    if(!points.length)return;ctx.beginPath();points.forEach((v,i)=>{const p=project(v);i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y);});
+    ctx.strokeStyle=color;ctx.lineWidth=lineWidth;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([]);
+  }
+  function guides(){
+    if(!nodes.length)return;
+    const low=Math.min(...nodes.map(n=>n.world.y)),high=Math.max(...nodes.map(n=>n.world.y));
+    const span=Math.max(160,Math.min(520,radius*.8));
+    for(const y of [...new Set([low,160,high])]){
+      const corners=[[-1,-1],[1,-1],[1,1],[-1,1],[-1,-1]].map(([x,z])=>({x:center.x+x*span,y,z:center.z+z*span}));
+      stroke3(corners,'#55788c45',1);
+    }
+    // A fixed world-up glyph makes camera rotation distinct from rung movement.
+    const up=project({x:center.x,y:center.y+75,z:center.z}),origin=project(center);
+    const dx=up.x-origin.x,dy=up.y-origin.y,len=Math.hypot(dx,dy)||1;
+    ctx.strokeStyle='#afc0ce';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(34,height-35);ctx.lineTo(34+dx/len*42,height-35+dy/len*42);ctx.stroke();
+    ctx.fillStyle='#afc0ce';ctx.font='12px system-ui';ctx.fillText('World up · parent',49,height-67);
+  }
+  function sphere(n,p,active){
+    const r=Math.max(12,Math.min(28,25*unit)),color=palette[n.status];p.r=r;
+    const gradient=ctx.createRadialGradient(p.x-r*.35,p.y-r*.45,1,p.x,p.y,r);
+    gradient.addColorStop(0,active?'#44677c':'#314d61');gradient.addColorStop(1,'#11232f');
+    ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fillStyle=gradient;ctx.fill();ctx.strokeStyle=active?'#edf3f5':color;ctx.lineWidth=active?2.2:1;ctx.stroke();
+    // Great circles project from world geometry and rotate with the scene.
+    for(let plane=0;plane<3;plane++){
+      const points=[];const wr=r/unit;
+      for(let i=0;i<=48;i++){const a=2*Math.PI*i/48,c=Math.cos(a)*wr,s=Math.sin(a)*wr;points.push({x:n.world.x+(plane===1?0:c),y:n.world.y+(plane===0?0:s),z:n.world.z+(plane===0?s:plane===1?c:0)});}
+      stroke3(points,color+'70',.7);
+    }
+    ctx.beginPath();ctx.arc(p.x,p.y,3.5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
+  }
+  function overlaps(a,b){return a.x<b.x+b.w+5&&a.x+a.w+5>b.x&&a.y<b.y+b.h+4&&a.y+a.h+4>b.y;}
+  function labels(){
+    const occupied=[];
+    // Selected label has first choice; others move to avoid covering one another.
+    const order=[...projected].sort((a,b)=>(b.n.id===selected)-(a.n.id===selected)||b.depth-a.depth);
+    for(const p of order){const button=buttons.get(p.n.id);button.hidden=false;button.classList.toggle('is-selected',kind==='node'&&selected===p.n.id);
+      const bw=button.offsetWidth||145,bh=button.offsetHeight||32;
+      const tries=[[0,p.r+9],[0,-p.r-bh-8],[p.r+bw/2+8,-bh/2],[-p.r-bw/2-8,-bh/2]];
+      for(let row=1;row<=10;row++)for(const side of [1,-1])for(const col of [0,1,-1,2,-2])tries.push([col*(bw+12),side*(p.r+row*(bh+8))-(side<0?bh:0)]);
+      let best=null,bestScore=Infinity;
+      for(const [ox,oy] of tries){let b={x:Math.max(5,Math.min(width-bw-5,p.x-bw/2+ox)),y:Math.max(5,Math.min(height-bh-7,p.y+oy)),w:bw,h:bh};
+        const collisions=occupied.filter(o=>overlaps(b,o)).length;
+        const score=collisions*10000+Math.hypot(b.x+bw/2-p.x,b.y+bh/2-p.y);
+        if(score<bestScore){bestScore=score;best=b;}}
+      occupied.push(best);button.style.left=best.x+'px';button.style.top=best.y+'px';button.style.zIndex=p.n.id===selected?30:10;
+      ctx.strokeStyle='#67839570';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(p.x,p.y+p.r);ctx.lineTo(best.x+best.w/2,best.y+best.h/2);ctx.stroke();
+    }
+  }
+  function draw(){
+    const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;
+    width=rect.width;height=rect.height;const dpr=Math.min(window.devicePixelRatio||1,2);
+    if(canvas.width!==Math.round(width*dpr)||canvas.height!==Math.round(height*dpr)){canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);}
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);
+    unit=Math.min(width-110,height-135)/(2*Math.max(radius,130))*magnification;
+    guides();projected=nodes.map(n=>({...project(n.world),n})).sort((a,b)=>a.depth-b.depth);
+    const points=Object.fromEntries(projected.map(p=>[p.n.id,p]));segments=[];
+    for(const e of edges){const a=points[e.a],b=points[e.b];if(!a||!b)continue;
+      const active=kind==='edge'?e.id===selected:e.a===selected||e.b===selected;
+      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineWidth=active?2:1;
+      ctx.strokeStyle=active?'#91decd':e.kind==='hypothesis'?'#cbb5f980':'#7390a175';ctx.setLineDash(e.kind==='hypothesis'?[7,6]:e.kind==='interpretation'?[2,6]:[]);ctx.stroke();ctx.setLineDash([]);
+      segments.push({a,b,e});
+    }
+    projected.forEach(p=>sphere(p.n,p,kind==='node'&&selected===p.n.id));labels();
+    canvas.dataset.yaw=yaw.toFixed(5);canvas.dataset.pitch=pitch.toFixed(5);canvas.dataset.zoom=magnification.toFixed(3);
+    canvas.dataset.projected=JSON.stringify(projected.map(p=>({id:p.n.id,x:Math.round(p.x),y:Math.round(p.y)})));
+    onCamera(`Rotation ${Math.round(yaw*180/Math.PI)}° · tilt ${Math.round(pitch*180/Math.PI)}°`);
+  }
+  function fit(){
+    if(!nodes.length)return;
+    center={};for(const axis of ['x','y','z'])center[axis]=(Math.min(...nodes.map(n=>n.world[axis]))+Math.max(...nodes.map(n=>n.world[axis])))/2;
+    radius=Math.max(160,...nodes.map(n=>Math.hypot(n.world.x-center.x,n.world.y-center.y,n.world.z-center.z)))+45;
+    magnification=1;panX=panY=0;draw();
+  }
+  function orbit(dx,dy){yaw+=dx;pitch=Math.max(-1.3,Math.min(1.3,pitch+dy));draw();}
+  function zoom(f){magnification=Math.max(.35,Math.min(4,magnification*f));draw();}
+  function pick(x,y){
+    for(const p of [...projected].reverse())if(Math.hypot(p.x-x,p.y-y)<Math.max(p.r,19)){onNode(p.n.id);return;}
+    let closest=null,distance=8;
+    for(const s of segments){const dx=s.b.x-s.a.x,dy=s.b.y-s.a.y,l=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((x-s.a.x)*dx+(y-s.a.y)*dy)/l));const d=Math.hypot(x-s.a.x-t*dx,y-s.a.y-t*dy);if(d<distance){distance=d;closest=s.e.id;}}
+    if(closest)onEdge(closest);
+  }
+  canvas.addEventListener('pointerdown',e=>{pointer={id:e.pointerId,x:e.clientX,y:e.clientY,firstX:e.clientX,firstY:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId);});
+  canvas.addEventListener('pointermove',e=>{if(!pointer||e.pointerId!==pointer.id)return;const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;pointer.moved ||= Math.hypot(e.clientX-pointer.firstX,e.clientY-pointer.firstY)>4;pointer.x=e.clientX;pointer.y=e.clientY;if(pointer.moved){if(e.shiftKey){panX+=dx;panY+=dy;draw();}else orbit(dx*.008,dy*.006);}});
+  canvas.addEventListener('pointerup',e=>{if(!pointer)return;const tap=!pointer.moved;pointer=null;if(tap){const rect=canvas.getBoundingClientRect();pick(e.clientX-rect.left,e.clientY-rect.top);}});
+  canvas.addEventListener('pointercancel',()=>{pointer=null;});
+  canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.001));},{passive:false});
+  return {
+    setData(ns,es,k,id){nodes=ns;edges=es;kind=k;selected=id;const ids=new Set(ns.map(n=>n.id));
+      for(const [key,button] of buttons)if(!ids.has(key)){button.remove();buttons.delete(key);}
+      for(const n of nodes)if(!buttons.has(n.id)){const b=document.createElement('button');b.className='label3d';b.textContent=n.label;b.setAttribute('aria-label','Open '+n.label+' in 3D');b.addEventListener('click',()=>onNode(n.id));labelLayer.appendChild(b);buttons.set(n.id,b);}
+    },draw,fit,orbit,zoom,
+    home(){yaw=-.55;pitch=.22;fit();},
+    front(){yaw=0;pitch=0;fit();},
+    top(){yaw=0;pitch=1.3;fit();},
+  };
+}
+
+const DATA={
+  "meta": {
+    "title": "Prime identity star chart",
+    "version": "0.2",
+    "assembled": "2026-09-10",
+    "scope": "Selected prime lineages through PN42, with July session summaries and later scope corrections.",
+    "review": "AI-assembled reading map; Dylan has not yet reviewed these chart assignments.",
+    "geometry": "Schematic layout. Screen position, circle size and line length do not measure rung, coupling strength or physical geometry."
+  },
+  "sources": {
+    "capstone": {
+      "path": "analysis/primes/PRIME_THREAD_CAPSTONE_AND_CLOSURE_2026-07-21.md",
+      "title": "Prime thread capstone and later addenda",
+      "kind": "Synthesis",
+      "anchor": "## What is worth carrying",
+      "sha256": "fe791b16b24525db9c39454cd3b70b51c0226255954e4cb21871001d8aadc637",
+      "line": 198,
+      "excerpt": "## What is worth carrying into the wider ARA framework\n\n1. **Grain-relative ridge is now exact in one mathematical domain.** Asymmetric child coordinates can close to an\n   adult `1.0` reading; a parent ridge does not imply every child is locally balanced.\n2. **Reversibility can provide lossless compression.** `r↔M-r` removes one redundant orientation, but not distinct\n   identities.\n3. **Completion and prediction are different.** Completing all factor children identifies primes exactly; early\n   child geometry may be real yet non-discriminating.\n4. **Information³ needs retained relation, not just three readings.** The complete child state plus two parent views\n   can close a decision, while arbitrary scalar averaging destroys location.\n5. **Fractal reuse is a rule-reuse claim, not a free-computation claim.** The same lift law can recur while the number\n   of children grows.\n6. **A complete child is different from one child label.** PN20's two factor labels failed; PN26's whole lower parent\n   transferred at 93.983% first-state accuracy because it retained its descendants.\n7. **Frame and locator are separate coordinates.** The `3.5` cross-rung route remained exact but constant. The child\n   quiet-state pattern supplied the changing integer correction.\n\n## PN35 post-capstone same-scale correction\n\nThe later correction that eight visible distinctions are decompressed children of one parent total `2`, with\ndoubling at the actual `2 -> 0` singularity, is retained. PN35 tested an unfitted `1/phi^2` handover on that same\ncircumference over `196,608` sealed candidates. Golden AUC was `0.497180` and nearest-two capture `24.4753%`; all\nfive preregistered gates failed. Therefore the exact eight anti-pair closure remains a structural crosswalk, while\nthe constant same-scale Phi prime locator is **NOT SUPPORTED**. See\n`analysis/primes/PN35_SAME_SCALE_GOLDEN_CROSS_REPORT_2026-07-22.md`.\n\n## PN36 post-capstone conversion test\n\nPN36 then tested the post-PN35 idea that raw Phi is a moving/time carrier whose structured appearance is\npentagonal. Before labels, the carrier was frozen through a nearest-fivefold-vertex conversion and compared with\nraw Phi, direct pentagon, direct 36 degrees and matched non-fivefold conversions on six untouched rungs. Converted\nfivefold AUC was `0.499851`, nearest-two capture `24.8858%`, and all five registered gates failed. The no-flip\nfivefold control (`0.503772`) exceeded the registered flipped form, with a wholly negative flip-minus-no-flip\ninterval. The exact nearest-vertex conversion is therefore **NOT SUPPORTED** as a prime locator. See\n`analysis/primes/PN36_PHI_TO_PENTAGON_CONVERSION_REPORT_2026-07-22.md`.\n\n### Late PN36 geometry-scope correction\n\nAfter the frozen result and first visualization, Dylan clarified that his intended object was not nearest-fivefold\nquantisation. It was one common traversal read by a structural ruler `S(u)=2u` and its pentagonal projection\n`P(u)=2u cos(36 degrees)=phi*u`, so the same traversal reaches `2` head-on and `phi` through the pentagon angle.\nThe reversed chart reaches the mirror landmark `2-phi`.\n\nPN36's arithmetic and verdict remain unchanged, but their scope is narrower: PN36 rejects the AI-added\nnearest-fivefold quantizer as a prime locator; it did not test the corrected continuous `2 -> phi` projection.\nAn initial crossing calculation on the staircase visualization is likewise superseded for the corrected geometry.\nA post-hoc angle scan found only a tiny broad `39-48 degree` texture (selected-angle mean held-out AUC `0.501223`),\nnot an independent third wave. Full correction and audit:\n`analysis/primes/PN36_GEOMETRY_SCOPE_AMENDMENT_2026-07-22.md` and\n`FableConvo/SESSION_RECORD_2026-07-22_PRIME_GEOMETRY_AND_AUDIT.md`.\n\n### Independent 22 July audit actions\n\nThe independent audit reproduced PN35/PN36's headline values. It also identified a likely mechanical confound in\nPN27: `N+29-a` automatically avoids divisibility by its selected nontrivial divisor `a`, while the uniform-offset\ncontrol did not receive the same guarantee. PN27 must therefore remain audit-confounded until a matched\ncoprimality/wheel null is run. The audit also found that the PN35/PN36 validators relied on large prediction CSVs\nthat were not suitable for Git. This fresh-clone gap was closed on 23 July by\n`analysis/primes/reproduce_pn35_pn36_csvs.py`, which rebuilds both label-free and scored CSVs through the frozen\nscripts and verifies the recorded hashes. See `analysis/primes/PN35_PN36_CSV_REPRODUCTION.md`.\n\n### 23 July PN7B exact adjacent-prime decompression\n\nThe exact PN7B gap-pair inventories were combined across all five complete windows, covering `44,360,409` internal\nprime nodes. The population mean ARA is `0.9999986966`, but only `2.1178%` of individual nodes have equal incoming",
+      "href": "../../analysis/primes/PRIME_THREAD_CAPSTONE_AND_CLOSURE_2026-07-21.md"
+    },
+    "pn1g": {
+      "path": "analysis/primes/PN1G_PRIME29_TRANSFER_REPORT.md",
+      "title": "PN1G · frozen prime-29 wheel transfer",
+      "kind": "Test report",
+      "anchor": "## Answer first",
+      "sha256": "88d3e5734ff7095a4164d601d134b38732c9d078a0488a3e757dd47319378f51",
+      "line": 9,
+      "excerpt": "## Answer first\n\nThe neutral structure found through prime 23 transferred cleanly to the untouched prime-29 sieve rung.\n\nAll six frozen checks passed:\n\n| Frozen check | Registered criterion | Prime-29 result | Verdict |\n|---|---:|---:|---:|\n| residual-shape inheritance | cosine at least `0.98` | `0.999006` | pass |\n| continued residual contraction | below p23 `0.0500419` | `0.0460902` | pass |\n| deformation-direction continuation | cosine at least `0.98` | `0.995225` | pass |\n| low-dimensional progression | leading energy at least `95%` | `97.6588%` | pass |\n| downward representation order | exact seven-model order | exact; Kendall `tau=1.0` | pass |\n| non-base fold stability | positive gain in every fold | all six models, all eight folds | pass |\n\nThis is a strong transfer result for this arithmetic hierarchy. The cross-rung object did not merely remain similar: the new signed change continued the previously observed direction within `5.60 degrees`, while the residual amplitude contracted again. Independently, the entire downward information ordering transferred exactly across a wheel almost 28 times larger than prime 23.\n\nIt is not a proof of a physical wave, universal ARA geometry, the Riemann hypothesis, or prime predictability. The observed trajectory could still be ordinary convergence toward a limiting wheel distribution, and the raw-gap representations remain stronger predictors than compressed ARA position alone.\n\n## Plain-language explanation\n\nBefore looking at prime 29, we drew a compact picture of what should survive from the earlier prime wheels.\n\nFirst, we predicted that the leftover relation shape—after removing what an ordinary one-step gap model already explains—would look almost the same. It did: similarity was `0.999` on a scale where `1` is identical.\n\nSecond, we predicted that the shape would keep fading in strength without changing direction. It did. Its size fell from about `0.0500` to `0.0461`, and the new change pointed almost exactly along the earlier change.\n\nThird, we predicted the order in which progressively decompressed descriptions would recover the next ARA reading. The exact child gap was best, then the ordinary raw-gap transition, then the full two-position ARA history, signed step, distance, direction, and current position alone. Prime 29 reproduced that complete order exactly.\n\nSo the result supports two connected ideas: a stable parent-scale relation persists across rungs, and drilling downward restores child information that the compressed 0–2 position hides.\n\n## Frozen setup\n\nFor circular gaps `(g_i)`, PN1G retained the previously fixed coordinate\n\n\\[\nx_i=\\frac{2g_{i+1}}{g_i+g_{i+1}},\n\\qquad\nZ_i=(x_i,x_{i+1}).\n\\]\n\nAt each rung, the exact ordered relation plane was compared with:\n\n1. `Gap-IID`, preserving only the one-gap inventory;\n2. `Gap-Markov-1`, preserving the fitted immediate raw-gap transition matrix.\n\nThe primary residual and unopened deformation were\n\n\\[\nR_{29}=P_{29}^{ordered}-P_{29}^{Gap\\text{-}Markov1},\n\\qquad\nD_{23\\to29}=R_{29}-R_{23}.\n\\]\n\nThe primary plane used 12 by 12 bins. A 24 by 24 replay was frozen as sensitivity only. No Space/Time, Phase A/Phase B, accumulation/release, or ARA latitude was assigned by the calculation.\n\n## Exact streamed construction\n\nThe complete prime-29 wheel has:\n\n- primorial period `6,469,693,230`;\n- `1,021,870,080` circular gap slots;\n- 23 observed gap sizes, the even values `2` through `46`;\n- exact gap SHA-256 `92646B2A27C0836D0D99B49B83C3982FC9FE604E3A9780F2DC8FDDBB99DF8A2C` under the saved int32 stream convention.\n",
+      "href": "../../analysis/primes/PN1G_PRIME29_TRANSFER_REPORT.md"
+    },
+    "pn9": {
+      "path": "analysis/primes/PN9_TANGENT_SPHERE_RIDGE_SCALE_REPORT.md",
+      "title": "PN9 · tangent gap-spheres",
+      "kind": "Test report",
+      "anchor": "## 1. What was tested",
+      "sha256": "9b67b7ef261510489e5d4af17cbbc66ead84340d0820e6ef85c593ddadafea2e",
+      "line": 22,
+      "excerpt": "## 1. What was tested\n\nFor every internal prime `p_i`, let\n\n\\[\n\\underbrace{g_i^-}_{\\substack{\\text{incoming prime gap}\\\\\n\\text{left sphere diameter}}}=p_i-p_{i-1},\n\\qquad\n\\underbrace{g_i^+}_{\\substack{\\text{outgoing prime gap}\\\\\n\\text{right sphere diameter}}}=p_{i+1}-p_i.\n\\]\n\nThe midpoint distance between the two gap intervals is\n\n\\[\n\\underbrace{\\left|m_i^+-m_i^-\\right|}_{\\substack{\\text{centre separation}\\\\\n\\text{distance between sphere centres}}}\n=\n\\underbrace{\\frac{g_i^-}{2}+\\frac{g_i^+}{2}}_{\\substack{\\text{sum of radii}\\\\\n\\text{external tangent condition}}}.\n\\]\n\nPlainly: when the gap on each side of a prime is treated as a diameter, both one-dimensional sphere sections touch\nexactly at that prime. This is the ridge/contact construction Dylan described. It is exact for primes, but also for\nevery strictly increasing sequence, so the contact identity alone cannot distinguish primes.\n\nTwo ARA coordinates were then frozen:\n\n\\[\n\\underbrace{x_i}_{\\substack{\\text{contact-balance coordinate}\\\\\n\\text{ARA: which gap-sphere is larger}}}\n=\n\\frac{2g_i^+}{g_i^-+g_i^+},\n\\qquad\n\\underbrace{L_i}_{\\substack{\\text{local sphere scale}\\\\\n\\text{mean adjacent diameter}}}\n=\n\\frac{g_i^-+g_i^+}{2},\n\\]\n\n\\[\n\\underbrace{y_i}_{\\substack{\\text{adult scale coordinate}\\\\\n\\text{ARA: local scale versus log home}}}\n=\n\\frac{2L_i}{L_i+\\ln(p_i)}.\n\\]\n\nPlainly: `x=1` means the incoming and outgoing gaps are equal. `y=1` means their mean size equals the conventional\nlocal prime-gap scale `ln(p)`. Both coordinates use the same reversible 0–2 comparison; `y` applies it to scale one\ndimension above the contact balance.\n\nBefore binning, the map loses no local gap information:\n\n\\[\nL_i=\\frac{\\ln(p_i)y_i}{2-y_i},\\qquad\ng_i^+=x_iL_i,\\qquad\ng_i^-=(2-x_i)L_i.\n\\]\n\nThe largest numerical reconstruction error across all three rungs was `3.41×10^-13` gap units.\n\n## 2. Data and evidence boundary\n\n| Rung | Interval | Prime count | Gap count | First prime | Last prime | Largest gap |\n|---|---:|---:|---:|---:|---:|---:|",
+      "href": "../../analysis/primes/PN9_TANGENT_SPHERE_RIDGE_SCALE_REPORT.md"
+    },
+    "pn17": {
+      "path": "analysis/primes/PN17_ONE_SHOT_LOCAL_RIDGE_REPORT.md",
+      "title": "PN17 · full local child field",
+      "kind": "Test report",
+      "anchor": "## Frozen construction",
+      "sha256": "2778af23b2d55a70cbe285ac080ff0cc92386b11adf0e1a911cc5fe064fca4c4",
+      "line": 55,
+      "excerpt": "## Frozen construction\n\nFor every lower prime child\n\n\\[\nq\\leq\\sqrt{400{,}000{,}065{,}535},\n\\]\n\nPN17 retained\n\n\\[\n\\underbrace{A_q(N)}_{\\text{phase since the previous collision}}\n=2\\frac{N\\bmod q}{q},\n\\qquad\n\\underbrace{B_q(N)}_{\\text{phase until the next collision}}\n=2-A_q(N).\n\\]\n\nThe child inventory contained `51,526` primes; the largest was `632,447`, immediately below the complete block\nboundary `floor(sqrt(N+65,535))=632,455`.\n\nFor each offset `t`, the collision field was\n\n\\[\n\\underbrace{C_N(t)}_{\\substack{\\text{how many lower children}\\\n\\text{strike the candidate}}}\n=\n\\sum_q\\mathbf 1[(N+t)\\bmod q=0].\n\\]\n\nThe first quiet ridge was then\n\n\\[\n\\Delta_N=\\min\\{t>0:C_N(t)=0\\}.\n\\]\n\nThis is one formula applied to one local child web. No target primality label enters it.\n\n## Development integrity\n\nThe same unfitted rule was checked first at four already-opened anchors:\n\n| Anchor | Lower children | Correction | Predicted first prime | Established control |\n|---:|---:|---:|---:|---:|\n| 100,000,000 | 1,229 | +7 | 100,000,007 | 100,000,007 |\n| 1,000,000,000 | 3,401 | +7 | 1,000,000,007 | 1,000,000,007 |\n| 10,000,000,000 | 9,592 | +19 | 10,000,000,019 | 10,000,000,019 |\n| 100,000,000,000 | 27,293 | +3 | 100,000,000,003 | 100,000,000,003 |\n\nAll four passed before the target field was built. These are integrity checks of an exact rule rather than fitted\nevidence.\n\n## Target result and baselines\n\n| Quantity | Result |\n|---|---:|\n| Anchor | 400,000,000,000 |\n| Full child phases | 51,526 |\n| First quiet correction | +19 |\n| Sealed candidate | 400,000,000,019 |\n| Independent primality checks | prime under deterministic 64-bit Miller-Rabin and full trial division |\n| Earlier integers | all +1 through +18 composite |\n| Odd-scan candidates through the answer | 10 |\n| p29-wheel candidates through the answer | 5 |\n| Full-block quiet offsets | 2,463 |",
+      "href": "../../analysis/primes/PN17_ONE_SHOT_LOCAL_RIDGE_REPORT.md"
+    },
+    "pn23": {
+      "path": "analysis/primes/PN23_ANTI_PAIR_FRACTAL_LIFT_REPORT.md",
+      "title": "PN23 · recursive anti-pair reconstruction",
+      "kind": "Test report",
+      "anchor": "## Frozen test",
+      "sha256": "5db9f8e3e60ca2a93060d385a196a025d205cc8bfb695d080db0cacf3bee3238",
+      "line": 27,
+      "excerpt": "## Frozen test\n\nThe starting wheel modulo 14 contains three reversible pairs:\n\n\\[\n(1,13),\\quad(3,11),\\quad(5,9).\n\\]\n\nOnly the lower-side representatives\n\n\\[\n1,\\quad3,\\quad5\n\\]\n\nwere carried. Development used new prime gates `3, 5, 11, 13`; gate `17` was held back until the rule was frozen.\n\nFor stored representative `r`, modulus `M`, and new prime gate `p`, the killed A-side copy is\n\n\\[\n\\underbrace{k_A}_{\\substack{\\text{A-side child copy}\\\\\\text{removed by gate }p}}\n\\equiv\n\\underbrace{-rM^{-1}}_{\\substack{\\text{solve the collision}\\\\r+k_AM\\equiv0}}\n\\pmod p.\n\\]\n\nARA reversibility fixes the opposite collision without another search:\n\n\\[\n\\underbrace{k_B}_{\\substack{\\text{B-side removed copy}\\\\\\text{anti-phase location}}}\n=\n\\underbrace{p-1-k_A}_{\\substack{\\text{reflection across}\\\\\\text{the child-copy ridge}}}.\n\\]\n\nNormalize the child positions to the 0–2 ARA diameter:\n\n\\[\n\\underbrace{x_A}_{\\text{A-side ARA position}}\n=\\frac{2k_A}{p-1},\n\\qquad\n\\underbrace{x_B}_{\\text{B-side ARA position}}\n=\\frac{2k_B}{p-1}.\n\\]\n\nThen\n\n\\[\n\\underbrace{\\frac{x_A+x_B}{2}}_{\\substack{\\text{adult reading of}\\\\\\text{both child directions}}}\n=1.\n\\]\n\nPlainly: the two child positions are exact reflections. They can be individually asymmetric, but the complete pair reads as the adult 1.0 ridge.\n\n## Results by rung\n\n| Phase | Lift | Parent pairs | Child pairs | Full residues recovered | Direct 1/1 ridges | Pair-ridge error | Result |\n|---|---:|---:|---:|---:|---:|---:|---|\n| Development | `14 × 3 → 42` | 3 | 6 | 12 | 1 | 0 | Pass |\n| Development | `42 × 5 → 210` | 6 | 24 | 48 | 2 | 0 | Pass |\n| Development | `210 × 11 → 2310` | 24 | 240 | 480 | 3 | 0 | Pass |\n| Development | `2310 × 13 → 30030` | 240 | 2,880 | 5,760 | 18 | 0 | Pass |\n| **Held out** | **`30030 × 17 → 510510`** | **2,880** | **46,080** | **92,160** | **170** | **0** | **Pass** |\n\nEvery rung also matched an independently enumerated `gcd(n,Mp)=1` control exactly. Storage was always one representative for every two individual residue lanes: an exact `2:1` compression.\n\n## Smallest worked rung",
+      "href": "../../analysis/primes/PN23_ANTI_PAIR_FRACTAL_LIFT_REPORT.md"
+    },
+    "pn26": {
+      "path": "analysis/primes/PN26_DOMINANT_PARENT_RIDGE_LOCATOR_REPORT.md",
+      "title": "PN26 · complete lower-parent locator",
+      "kind": "Test report",
+      "anchor": "## Frozen construction",
+      "sha256": "bdfde1627d03d672a92743ca5c13cda1f58d6e754e37e18711fb5ff3c9aa0c7a",
+      "line": 57,
+      "excerpt": "## Frozen construction\n\nFor cohort scale anchor `S`, the declared rung was `S -> 2S`. All prime children through\n\n\\[\np\\leq\\lfloor\\sqrt{2S}\\rfloor\n\\]\n\nwere split at the closest cumulative-log half:\n\n\\[\n\\underbrace{E_A}_{\\substack{\\text{complete lower parent}\\\\\\text{Phase A}}}\n=\n2\\frac{\\sum_{p\\in A}\\log p}{\\sum_{p\\in A\\cup B}\\log p},\n\\qquad\n\\underbrace{E_B}_{\\substack{\\text{complementary parent}\\\\\\text{Phase B}}}\n=2-E_A.\n\\]\n\nThe primary locator used only Phase A. For each target `N`, it sealed the first three offsets satisfying\n\n\\[\n\\underbrace{S_A(N+t)}_{\\text{Phase A quiet}}\n=1\n\\quad\\Longleftrightarrow\\quad\nN+t\\text{ is divisible by no child in A}.\n\\]\n\nThe signed correction was therefore not inferred from an averaged scalar. It was the location of the first quiet\nstate in the retained parent wave:\n\n\\[\n\\widehat\\Delta_1(N)=\\min\\{t>0:S_A(N+t)=1\\}.\n\\]\n\n## What happened to the `3.5` route?\n\nThe cross-and-up frame was retained exactly:\n\n\\[\n\\underbrace{2}_{\\text{rung span}}\n+\n\\underbrace{1}_{\\text{current whole}}\n+\n\\underbrace{\\frac12}_{\\text{same whole at doubled scale}}\n=\\frac72=3.5.\n\\]\n\nBut it is `3.5` for every anchor. Its measured variance was exactly zero. It identifies the **kind of route and\ndeclared scale relation**, but it cannot tell one anchor's next-prime correction from another. The changing\ninformation lives in the Phase A quiet-state pattern; the fixed frame does not supply the changing decoder.\n\nThis is an important successful clarification, not a failure of the `3.5` geometry: frame and locator are different\ncoordinates.\n\n## Fresh results by scale\n\n| Cohort | Phase A children | First state | First two | First three | `p\u003c=29` first three |\n|---|---:|---:|---:|---:|---:|\n| 71 million | 780 | 92.400% | 99.650% | 99.950% | 74.500% |\n| 71 billion | 17,045 | 94.050% | 99.600% | 100.000% | 57.600% |\n| 710 billion | 48,817 | 95.500% | 99.700% | 99.950% | 55.000% |\n| **Pooled** | — | **93.983%** | **99.650%** | **99.967%** | **62.367%** |\n\nThe ordinary first-three-odd-number control reached only `25.217%` pooled. Phase A was therefore not merely",
+      "href": "../../analysis/primes/PN26_DOMINANT_PARENT_RIDGE_LOCATOR_REPORT.md"
+    },
+    "pn34": {
+      "path": "analysis/primes/PN34_FILL_RANK_BUDGET_REPORT_2026-07-22.md",
+      "title": "PN34 · omitted-parent rank budget",
+      "kind": "Test report",
+      "anchor": "##",
+      "sha256": "5100aec502769d19aebc1d2b784c2a86b28c8d40ed9e231d34372a8aadaddfbc",
+      "line": 8,
+      "excerpt": "## Answer first\n\nYes—the useful relation is real, but it is a **population rank-budget rule**, not an individual prime cheat.\n\nPN34 combined PN26's complete Phase A quiet-state locator with the PN33 inverse-density fill of the omitted Phase B parent. Without fitting to the fresh labels, it predicted how often the true next prime would appear in the first, first two and first three Phase A quiet states. All **9/9 calibration tolerances** and all **6/6 rank-budget thresholds** passed.\n\nFull support was blocked by one deliberately strict endpoint: predicted first-reading success increased low → middle → high, while the observed middle and high cohorts swapped by only **0.20 percentage points**. The formal verdict is therefore partial support.\n\n| Scale | Remaining fill x_B | Top 1 predicted | Top 1 observed | Top 2 predicted | Top 2 observed | Top 3 predicted | Top 3 observed |\n|---|---:|---:|---:|---:|---:|---:|---:|\n| low | 0.215884 | 92.791% | 92.850% | 99.480% | 99.450% | 99.963% | 99.950% |\n| middle | 0.158364 | 94.659% | 95.450% | 99.715% | 99.700% | 99.985% | 100.000% |\n| high | 0.134089 | 95.459% | 95.250% | 99.794% | 99.650% | 99.991% | 99.900% |\n\n## What the bridge means in plain language\n\nPN26 first removes every position struck by the complete lower Phase A parent. Its remaining quiet positions are strong prime candidates. Phase B is the omitted upper band of factor gates that can still turn some of those candidates into composites.\n\nPN34 measured the unresolved Phase B thinning as\n\n```text\nR_B = product over Phase B of p/(p-1)\nx_B = 2 log(R_B)/log(2)\nfirst-reading prior = 1/R_B = 2^(-x_B/2)\ntop-k coverage = 1 - (1 - first-reading prior)^k\n```\n\nPlainly: if the omitted parent is small, most Phase A quiet states survive it and the first reading is usually enough. The residual failure probability tells us how quickly a second and third reading close the ranked list.\n\n## Fresh rank counts\n\n| Scale | Rank 1 | Rank 2 | Rank 3 | Beyond rank 3 |\n|---|---:|---:|---:|---:|\n| low | 1,857 | 132 | 10 | 1 |\n| middle | 1,909 | 85 | 6 | 0 |\n| high | 1,905 | 88 | 5 | 2 |\n\nAcross all three scales, two readings exceeded 99% coverage and three reached at least 99.9%. The fresh data contained three cases beyond rank three, so the construction remains an extremely short ranked approximation rather than a universal three-state identity.\n\n## Benchmark reading\n\nThe fill prior's top-one log loss was `0.211445496`, versus `0.212766751` for the frozen pooled PN26 prior and `0.246562071` for the simple conditional PNT prior. That is only a `0.62%` improvement over the already-strong flat prior, but a `14.24%` improvement over the tested PNT conditional approximation.\n\nThe comparison matters: most predictive power still comes from PN26's complete Phase A parent. PN34 adds a small but coherent scale-aware calibration layer.\n\n## Why the greater-than-1.5 shortcut is not the rule\n\nThe prospectively successful coordinate was not `max child > 1.5`. The relevant remaining-fill readings were only `0.134–0.216`. Earlier direct five-wave threshold checks rejected true primes and hard composites at almost the same rate. The successful object is the **complete omitted-parent density**, not one child's largest local coordinate.\n\n## Scientific boundary\n\nPN34 supports:\n\n- a prospective bridge from PN33-style fill to PN26 rank depth;\n- a no-fit population prior that calibrated all nine fresh scale/depth cells; and\n- the interpretation that the omitted upper parent supplies the residual correction budget.\n\nPN34 does not support:\n\n- identifying which individual first candidate is composite;\n- skipping construction of the lower/upper prime-gate parents;\n- constant-cost prime generation or certification;\n- improved asymptotic complexity; or\n- new number theory beyond an ARA crosswalk to conditional sieve density.\n",
+      "href": "../../analysis/primes/PN34_FILL_RANK_BUDGET_REPORT_2026-07-22.md"
+    },
+    "pn37": {
+      "path": "analysis/primes/PN37_FULL_CHILD_ARA_PHI_REPORT_2026-07-23.md",
+      "title": "PN37 · complete factor-child field",
+      "kind": "Test report",
+      "anchor": "##",
+      "sha256": "58999982e242dd58453969e85ebbaaff76f5d0569301e5822b27b586a1709301",
+      "line": 7,
+      "excerpt": "## Answer first\n\nDylan's parent/child correction is borne out very clearly in this representation.\n\nThe complete population of `45,166` prime parents has pooled child ARA\n\n\\[\n\\bar A=1.0000472387,\n\\]\n\nwhich is almost exactly the `1.0` ridge. But this does **not** mean the children are individually quiet or balanced. Opening every parent against every lower prime gate through its square root produced `286,253,917` child relations. Their mean absolute distance from the ridge is `0.4997970`, and their A readings span `0.00003164` to `1.99996835`.\n\nOnly `45,166` child readings equal `1.0` exactly: one per parent, all supplied by the parity gate `q=2`. Every one of the other `286,208,751` odd-gate child readings is asymmetric.\n\nPlainly: the whole looks balanced because a huge population of below-ridge and above-ridge children nearly cancels. This is the same measurement-grain issue encountered in the LLM work and anticipated by PN10B, now shown using the complete lower factor-child field rather than nine selected children.\n\nThe child-level Phi proposal is **not supported by this test**. Phi is microscopically favorable against its within-gate nonzero-residue baseline, but the effect is essentially null and is not distinctive from matched rational landmarks.\n\n## What was measured\n\nFor every prime parent `p` in\n\n\\[\n[4{,}000{,}000{,}000,\\;4{,}001{,}000{,}000),\n\\]\n\nand every lower prime child gate `q \u003c= sqrt(p)`, PN37 calculated\n\n\\[\n\\underbrace{A_q(p)}_{\\substack{\\text{distance since the previous}\\\\\\text{child collision}}}\n=2\\frac{p\\bmod q}{q},\n\\qquad\n\\underbrace{B_q(p)}_{\\substack{\\text{distance to the next}\\\\\\text{child collision}}}\n=2-A_q(p).\n\\]\n\nThus each decompressed child has exact TE-ARA closure:\n\n\\[\nA_q(p)+B_q(p)=2.\n\\]\n\nThe full raw pair table would contain more than 286 million rows. Instead, the deterministic script streams it into a per-parent table and a per-gate table. Their child counts reconcile exactly, and any raw `(p,q)` relation can be regenerated from the formula.\n\n## Complete child geometry\n\n| Quantity | Result |\n|---|---:|\n| Prime parents | 45,166 |\n| Lower prime gate identities | 6,338 |\n| Complete `(parent, child gate)` relations | 286,253,917 |\n| Pooled Phase A | 1.0000472387 |\n| Pooled Phase B | 0.9999527613 |\n| Mean child distance from ridge | 0.4997970299 |\n| Minimum child A | 0.0000316401 |\n| Maximum child A | 1.9999683529 |\n| Below 1.0 | 143,096,936 (49.9895%) |\n| Exactly 1.0 | 45,166 (0.01578%) |\n| Above 1.0 | 143,111,815 (49.9947%) |\n\nThe below/above difference is only `14,879` readings across 286 million relations. That near mirror balance is why the pooled whole lands so close to `1.0`.\n\n### ARA landmark regions\n\n| Child ARA region | Count | Share |",
+      "href": "../../analysis/primes/PN37_FULL_CHILD_ARA_PHI_REPORT_2026-07-23.md"
+    },
+    "pn38": {
+      "path": "analysis/primes/PN38_CHILD_FILL_RESOLUTION_REPORT_2026-07-23.md",
+      "title": "PN38 · resolution sensitivity",
+      "kind": "Post-hoc analysis",
+      "anchor": "## Result",
+      "sha256": "d0fb780694dc95099d7973d22419a4f0ed24ddd0187c6070f8715764bcb481ab",
+      "line": 7,
+      "excerpt": "## Result\n\nThe mean occupancy at every resolution is exactly the compulsory partition value `2/B`. It therefore moves when the analyst changes the number of bins and is not a discovered ARA landmark.\n\nThe table below reports residual structure after subtracting the exact gate-conditioned nonzero-residue expectation.\n\n| bins | forced mean share | forced occupancy ARA | adjusted TV | adjusted RMS relative residual | mirror correlation | first/second-half residual correlation |\n|---:|---:|---:|---:|---:|---:|---:|\n| 80 | 1.250000% | 0.02500000 | 0.00019037 | 0.000482 | -0.114709 | -0.224965 |\n| 120 | 0.833333% | 0.01666667 | 0.00023516 | 0.000599 | -0.045150 | -0.144205 |\n| 160 | 0.625000% | 0.01250000 | 0.00028181 | 0.000688 | -0.089081 | -0.106610 |\n| 180 | 0.555556% | 0.01111111 | 0.00028466 | 0.000720 | -0.025367 | -0.084563 |\n| 320 | 0.312500% | 0.00625000 | 0.00036773 | 0.000914 | 0.009966 | -0.081582 |\n| 360 | 0.277778% | 0.00555556 | 0.00038706 | 0.000962 | -0.048270 | -0.084316 |\n\n## Cross-resolution residual correlation\n\nEach residual profile is repeated over its exact cells on the common 2,880-cell ruler. These are descriptive correlations of differently smoothed views of the same child field, not independent replications.\n\n| bins | 80 | 120 | 160 | 180 | 320 | 360 |\n|---:|---:|---:|---:|---:|---:|---:|\n| 80 | 1.0000 | 0.7034 | 0.7002 | 0.6248 | 0.5267 | 0.4964 |\n| 120 | 0.7034 | 1.0000 | 0.6965 | 0.7542 | 0.5880 | 0.6227 |\n| 160 | 0.7002 | 0.6965 | 1.0000 | 0.6954 | 0.7524 | 0.6156 |\n| 180 | 0.6248 | 0.7542 | 0.6954 | 1.0000 | 0.6435 | 0.7486 |\n| 320 | 0.5267 | 0.5880 | 0.7524 | 0.6435 | 1.0000 | 0.6905 |\n| 360 | 0.4964 | 0.6227 | 0.6156 | 0.7486 | 0.6905 | 1.0000 |\n\nThe residual sign is the same at all six resolutions across **41.111%** of the common ruler.\n\n## Conclusion\n\nThe compulsory fill rule is confirmed: changing `B` moves the mean exactly as `2/B`. After the stronger gate-conditioned correction, only **0.019% to 0.039%** of probability mass must be redistributed to match the exact baseline, and the RMS relative residual is **0.048% to 0.096%** across the frozen resolutions.\n\nThe residual views remain moderately related across resolutions (`r = 0.4964` to `0.7542` off the diagonal), which shows that rebinning does not manufacture wholly unrelated pictures. However, every consecutive-half correlation is negative (`r = -0.2250` to `-0.0816`). The residual therefore does not recur as a stable same-orientation grandchild profile across this interval. A moving or flipping profile is not ruled out, but it was not predeclared here and cannot be inferred from the negative correlations alone.\n\n## Interpretation rule\n\n- A high cross-resolution correlation alone shows that coarse and fine histograms retain related departures; it does not establish a new wave because the same observations underlie every resolution.\n- The consecutive-half correlation is the more important recurrence check. Strong positive values would support a stable residual shape; weak, zero, or negative values would indicate that the apparent fine structure is not reproducible across the interval.\n- Even a stable residual remains a number-theoretic distribution pattern until it predicts an untouched interval or beats the exact gate-conditioned control on a frozen endpoint.\n\n## Reproduction\n\nRun:\n\n```powershell\npython analysis/primes/pn38_child_fill_resolution_sensitivity.py\n```\n\nMachine-readable output: `PN38_CHILD_FILL_RESOLUTION_RESULTS.json`.",
+      "href": "../../analysis/primes/PN38_CHILD_FILL_RESOLUTION_REPORT_2026-07-23.md"
+    },
+    "pn39": {
+      "path": "analysis/primes/PN39_INDIVIDUAL_PRIME_CHILD_RASTER_NOTE_2026-07-23.md",
+      "title": "PN39 · individual-prime child raster",
+      "kind": "Opened-data visualization",
+      "anchor": "## Purpose",
+      "sha256": "4a17d10df29698685121c2717f56e57a487ce44ce199365af1d3a0454b44ebe2",
+      "line": 6,
+      "excerpt": "## Purpose\n\nShow the complete lower child field separately for consecutive individual prime parents rather than pooling all parent-child relations into one histogram.\n\nEach column is one prime in occurrence order. For every lower prime gate `q \u003c= sqrt(p)`, place\n\n\\[\nA_q(p)=2\\frac{p\\bmod q}{q}\n\\]\n\ninto one of 160 equal bins on `[0,2]`. Cell intensity is the number of lower gates landing in that ARA interval for that parent. Overlay the parent centroid `mean_q A_q(p)` as the compressed parent reading.\n\nThe first view uses the first 512 primes in the PN37 interval. This bounded window preserves individual parents at screen-readable width. It is exploratory and must not be treated as a fresh statistical test.\n\n## Descriptive findings\n\n- Every one of the 512 individual primes occupies all `160/160` child ARA bins. At this grain, complete diameter fill is therefore present within each prime separately rather than appearing only after pooling different parents.\n- The compressed parent centroids range from `0.9899269` to `1.0102765`.\n- Adjacent primes have mean child-histogram residual correlation `0.7657`; this decays through `0.6172` at lag 2, `0.5008` at lag 3, `0.3298` at lag 5, `0.1661` at lag 8, and `0.0157` at lag 13.\n- The parent-centroid lag-1 correlation is `0.9094`.\n- A reversed distant-half pairing has mean residual correlation `0.0034`.\n\nPlainly: the individual child fields do not redraw independently at each prime. They glide through strongly related nearby configurations, with most similarity gone after roughly thirteen prime events in this window. This is expected to some degree from modular residues advancing continuously as the parent integer increases, so it is a clear structural crosswalk rather than evidence that ARA uniquely predicts primes.\n\n## Reproduction\n\n```powershell\npython analysis/primes/pn39_individual_prime_child_raster.py\n```\n\nMachine data: `PN39_INDIVIDUAL_PRIME_CHILD_RASTER.json`.\n\n## Follow-up\n\nPN40 quantified Dylan's visual observation of rising diagonal crests in this raster. Local 128-prime fits sit at approximately `4.2°–6.0°` on the displayed chart, while a frozen three-band continuation remains unusually aligned in the second half. See `PN40_DIAGONAL_CHILD_BAND_REPORT_2026-07-23.md`.",
+      "href": "../../analysis/primes/PN39_INDIVIDUAL_PRIME_CHILD_RASTER_NOTE_2026-07-23.md"
+    },
+    "pn40": {
+      "path": "analysis/primes/PN40_DIAGONAL_CHILD_BAND_REPORT_2026-07-23.md",
+      "title": "PN40 · child-band continuation",
+      "kind": "Development / same-file transfer",
+      "anchor": "## Arithmetic source",
+      "sha256": "801afb4adc84b17034548cc27112bf82c9c01f33511cc0ef6693b56cee3d2212",
+      "line": 46,
+      "excerpt": "## Arithmetic source and ARA crosswalk\n\nFor an individual lower child gate `q`, the raw child coordinate obeys\n\n\\[\nA_q(p_{i+1})\n=\nA_q(p_i)+2\\frac{p_{i+1}-p_i}{q}\n\\pmod 2.\n\\]\n\nPlainly: as the parent moves from one prime to the next, each lower child advances around its own `0–2` circle. Because the horizontal axis is **prime occurrence order**, while actual prime gaps vary, a fixed child gate does not appear as a perfectly constant screen-angle line. It speeds up and slows down slightly. Many nearby gates superpose into visible travelling bands.\n\nThe primary fitted slope corresponds to an effective child-gate scale near `q ≈ 53,000–55,000` in this interval, inside the available lower-gate range. This supplies a direct arithmetic mechanism for the observed motion.\n\nIn ARA language: PN39 does not show each prime as a static filled strip. It shows the lower child phases **travelling around the circular `0–2` diameter from one parent identity to the next**, with wrapping at the singularities. The parent centroid remains near the `1.0` ridge while the child distribution underneath it moves asymmetrically.\n\n## Scientific boundary\n\nThis result strengthens the descriptive ARA crosswalk: the child field has measurable circular phase transport, and Dylan correctly saw it before numerical fitting. The arithmetic transport law is established modular behaviour in the coordinates used here. PN40 does not yet show that the band predicts an unseen prime or that five degrees is a universal ARA landmark.\n\n## Reproduction\n\n```powershell\n& 'C:\\Users\\Dylan\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\python\\python.exe' analysis/primes/pn40_diagonal_child_band.py\n```\n\nFiles:\n\n- `PN40_DIAGONAL_CHILD_BAND_PROTOCOL_v1_FROZEN.md`\n- `pn40_diagonal_child_band.py`\n- `PN40_DIAGONAL_CHILD_BAND_RESULTS.json`",
+      "href": "../../analysis/primes/PN40_DIAGONAL_CHILD_BAND_REPORT_2026-07-23.md"
+    },
+    "pn41": {
+      "path": "analysis/primes/PN41_PRIME_THALWEG_PHI_REPORT_2026-07-23.md",
+      "title": "PN41 · factor-gated thalweg",
+      "kind": "Test report",
+      "anchor": "##",
+      "sha256": "4266c426ef46e09d5a842e70fce199ffa1ae0af3038ba5fb4c3df39eb3882a58",
+      "line": 8,
+      "excerpt": "## Answer first\n\nDylan's river/valley idea produced a valid new coordinate: follow the nearest number-channel that remains open as\nsuccessive prime-factor gates close composite candidates. The resulting path is an exact discrete thalweg through\nthe factor-collision terrain and ends at the first prime above each anchor.\n\nThe preregistered question was whether a killed channel hands over near the mirrored golden position\n\n\\[\n2-\\phi=0.38196601125\\ldots\n\\]\n\ninside the newly opened survivor interval. It did not. Across two untouched million-integer regions, the best\nfixed landmark by mean absolute distance was `1/3`, the unrestricted optimum was `0.334`, and the median folded\nhandover split was exactly `1/3`. Phi was significantly farther away than the one-third control in both regions.\n\nThis rejects **this specific local split as the Phi location**. It does not test every possible Phi role in ARA.\nIn particular, path curvature, cross-rung drift, or another independently defined handover operator would be a new\nhypothesis and must be frozen separately.\n\n## What was tested\n\nFor each deterministic anchor `N`:\n\n1. Start at the first odd number above `N`.\n2. If that candidate is composite, its least prime factor is the next natural gate that closes the channel.\n3. At that gate, locate the surviving neighbours `L \u003c U \u003c R` around the killed candidate `U`.\n4. Move to `R` and repeat until the first prime above `N` is reached.\n\nThe handover coordinate was frozen as\n\n\\[\nf=\\frac{U-L}{R-L},\n\\qquad\nm=\\min(f,1-f).\n\\]\n\n`m` folds left- and right-oriented handovers onto the same `[0,0.5]` scale. Phi's frozen target was\n`m = 2-phi`. Fixed controls were `0.25`, `1/3`, `0.40`, and `0.50`.\n\nTwo untouched target intervals were used:\n\n- Target A: `[4,010,000,000, 4,011,000,000)`\n- Target B: `[4,020,000,000, 4,021,000,000)`\n\nEach contained 1,000 predeclared anchors. Every anchor was weighted equally, so anchors with long paths could not\ndominate the result merely by producing more handovers.\n\n## Results\n\n| Measure | Target A | Target B |\n|---|---:|---:|\n| Anchors | 1,000 | 1,000 |\n| Anchors with at least one handover | 878 | 891 |\n| Visible handovers | 2,076 | 2,077 |\n| Mean handovers per anchor | 2.076 | 2.077 |\n| Mean folded split | 0.330044 | 0.330008 |\n| Median folded split | 0.333333 | 0.333333 |\n| Best unrestricted landmark | 0.334 | 0.334 |\n| Mean absolute distance to Phi mirror | 0.115358 | 0.113490 |\n| Mean absolute distance to `1/3` | **0.110964** | **0.109643** |\n| Phi minus `1/3` distance | +0.004394 | +0.003847 |\n| Paired-bootstrap 95% interval | `[+0.001999, +0.006797]` | `[+0.001409, +0.006353]` |\n\nPositive `Phi minus 1/3` values mean Phi was worse. Both confidence intervals are wholly above zero. All four",
+      "href": "../../analysis/primes/PN41_PRIME_THALWEG_PHI_REPORT_2026-07-23.md"
+    },
+    "pn42": {
+      "path": "analysis/primes/PN42_PRIME_AS_TEARA_SINGULARITY_NOTE_2026-07-23.md",
+      "title": "PN42 · prime as TE-ARA completion",
+      "kind": "Untested conceptual note",
+      "anchor": "## Dylan's correction",
+      "sha256": "bd1f3c022886d6b5842f25e9fc97bcba748f83bcd61baa6fc537f07dc2ecdb56",
+      "line": 7,
+      "excerpt": "## Dylan's correction\n\nA prime should not be flattened into only a `1.0` ridge. The ridge and singularity can be two directional readings\nof the same cross-rung event:\n\n- laterally, the completed parent boundary appears as the `1.0` contact ridge between spheres;\n- vertically, completion is the parent's `2 -> 0` singularity crossing;\n- after the crossing, the prime becomes a new `0` source or factor gate for subsequent integers.\n\nThe proposed sequence is:\n\n\\[\n\\underbrace{\\text{lower factor-wave accumulation}}_{\\text{children filling the parent}}\n\\longrightarrow\n\\underbrace{\\mathrm{TE\\!\\text{-}\\!ARA}=2}_{\\text{completed multiplicative sphere}}\n\\longrightarrow\n\\underbrace{\\text{prime}}_{\\substack{\\text{ridge viewed laterally}\\\\\n\\text{singularity viewed vertically}}}\n\\longrightarrow\n\\underbrace{\\text{new factor source}}_{\\text{next-rung }0}.\n\\]\n\nThe asymmetric children underneath a prime do not need to read `1.0` individually. Their coarse-grained parent is\nthe object proposed to complete its TE-ARA capacity.\n\n## Proposed forward calculation\n\nFor a chosen integer `N`, define a label-free ARA phase `a(N)` and a local geometric rate `v(N)`. Then the nearest\nterminal singularity would be estimated by\n\n\\[\n\\boxed{\n\\widehat p\n=\nN+\\frac{2-a(N)}{v(N)}\n}\n\\]\n\nwhere:\n\n- `a(N)` is the current number's position on its multiplicative ARA diameter;\n- `2-a(N)` is the remaining distance to the completed-sphere singularity;\n- `v(N)` converts one integer step into local ARA motion;\n- `p-hat` is the predicted integer location of the `2 -> 0` crossing.\n\nThe reversed orientation may place the active terminal at `0`; pole labels must therefore be frozen before each\ntest.\n\n## Exact unresolved bridge\n\nThe hypothesis becomes computationally new only if `a(N)` and `v(N)` can be calculated:\n\n1. from `N` and independently defined local child relations;\n2. without knowing the next prime;\n3. without testing every prime factor through `sqrt(N)`;\n4. without embedding a sieve, primality test, or nearby-prime label in the coordinate; and\n5. with less work than the established comparison methods.\n\nDylan proposes that only the dominant Phase-A and Phase-B child relations should be required because the geometry\nis fractal. Their exact label-free selection rule remains undefined. That selection rule, not another large prime\nscan, is the next mathematical problem.\n\n## Relation to completed tests\n\n- PN7B found a near-`1.0` population parent while most individual gap children were asymmetric.",
+      "href": "../../analysis/primes/PN42_PRIME_AS_TEARA_SINGULARITY_NOTE_2026-07-23.md"
+    },
+    "centering": {
+      "path": "analysis/primes/PN_CENTERING_TERMINOLOGY_CORRECTION_2026-07-19.md",
+      "title": "Centering and terminology correction",
+      "kind": "Interpretation correction",
+      "anchor": "## Correction 4",
+      "sha256": "8768a8f788790912100e0721af517803a12405fe97aeda37048f9f02ba989e6b",
+      "line": 64,
+      "excerpt": "## Correction 4 — exact survival/release is calibration\n\nFor the adult sieve path,\n\n\\[\nS(q)+R(q)=1,\n\\qquad\nx_{SR}(q)=2R(q)\n\\]\n\nis an exact accounting crosswalk. It locates a candidate population on a survival–release diameter but does not by\nitself support universal ARA or a new prime law. At \\(x=1\\), half the declared population has been released; no\ncancellation or resonance interpretation follows without an additional activity/phase observable.\n\n## Correction 5 — current geometric ceiling\n\nThe prime series has recovered:\n\n1. a strong deterministic Connection/divisibility hierarchy;\n2. an exact adult survival–release path across later sieve gates;\n3. rung-local relation structure and one prospective p29 wheel transfer;\n4. no independent recurring Time-like pole;\n5. no ARA advantage over established prime-survival mathematics in PN2 or PN3.\n\nThe complete ARA sphere has therefore not been recovered in the prime domain. Present evidence supports one\nconnection-dense directional slice plus a decompressed process path. Randomness and negative numbers remain controls\nor orientations, not automatically the missing opposite wave.\n\n## Files governed by this correction\n\n- `PN2_PRIME_SURVIVAL_BRIDGE_REPORT.md`\n- `PN2_VALIDATION_REPORT.md`\n- `PN3_STANDALONE_ARA_PARENT_CHILD_REPORT.md`\n- `PN3_STANDALONE_ARA_PARENT_CHILD_PROTOCOL_v1_FROZEN.md` — interpretation only; file remains frozen\n- `PN3B_RAW_DUAL_PHASE_DIAGNOSTIC_REPORT.md`\n- `PN3B_RAW_DUAL_PHASE_DIAGNOSTIC_PROTOCOL.md` — historical development protocol remains unchanged\n- `PN1H_PRIME31_CAPSTONE_TRANSFER_PROTOCOL_v1_FROZEN.md` — frozen terminology retained; any eventual report must use\n  the centred interpretation\n- `FableConvo/ARA_MAPPING_PRIMES.md`\n\n## Numerical decision\n\nNo headline number, target boundary, model score, bootstrap interval, validation count or registered pass/fail result\nis changed by this correction.",
+      "href": "../../analysis/primes/PN_CENTERING_TERMINOLOGY_CORRECTION_2026-07-19.md"
+    },
+    "scope36": {
+      "path": "analysis/primes/PN36_GEOMETRY_SCOPE_AMENDMENT_2026-07-22.md",
+      "title": "PN36 · tested proxy versus intended projection",
+      "kind": "Scope correction",
+      "anchor": "## Correction",
+      "sha256": "a9c8b25a3e4cf0351553a2763041045d530ddfd36b5817da2cd5fe3cd20161d0",
+      "line": 8,
+      "excerpt": "## Correction\n\nPN36 froze and tested the AI-added nearest-fivefold quantizer\n\n\\[\nC_5(\\theta)=\\frac{\\lfloor5\\theta+1/2\\rfloor\\bmod5}{5}.\n\\]\n\nThat operator converts a continuous phase into one of five discrete structural sectors. Its registered prime-location prediction failed all five gates. The result remains a valid preregistered **NOT SUPPORTED** verdict for that operator.\n\nAfter the result and its first visualization, Dylan clarified that this was not his intended geometric object. His intended relation is one shared traversal viewed head-on and through the pentagonal angle:\n\n\\[\n\\underbrace{S(u)=2u}_{\\text{ARA ruler: }0\\to2},\n\\qquad\n\\underbrace{P_+(u)=2u\\cos36^\\circ=\\varphi u}_{\\text{projected ruler: }0\\to\\varphi},\n\\qquad 0\\le u\\le1.\n\\]\n\nOn the reversed chart,\n\n\\[\nP_-(u)=2-\\varphi u,\n\\qquad\nP_-(1)=2-\\varphi=\\varphi^{-2}\\approx0.381966.\n\\]\n\nThis is a continuous `2 -> Phi` projection. It is not nearest-vertex quantization.\n\n## Scientific handling\n\nThe correct statements are now:\n\n1. PN36 **did test** whether one continuous Phi phase, snapped to its nearest fivefold vertex, locates primes on six frozen rungs.\n2. That exact quantized locator was **not supported**.\n3. PN36 **did not test** Dylan's later clarified continuous `0 -> 2` versus `0 -> Phi` projected-ruler geometry.\n4. The exact identity `Phi = 2 cos(36 degrees)` supports the mathematical projection relation, but by itself predicts no prime locations.\n5. A future empirical test would need to define, before labels, which continuous ruler event should identify a prime and why.\n\n## Superseded diagnostic\n\nThe first post-result visual placed the orange object on the PN36 five-sector staircase. A literal distance-to-crossing check on that picture produced approximately `AUC=0.478` and `1/18` primes within distance `0.01`. Those numbers remain descriptive of the wrong visual object but are **superseded as evidence about the corrected projection**.\n\n## Corrected visual and angled-axis audit\n\nThe corrected local visual is:\n\n`C:/Users/Dylan/.codex/visualizations/2026/07/10/019f4b72-0e34-74d1-8f40-cd5ccd4a532e/phi-projected-ara-prime-crossings.html`\n\nRepository copy: `analysis/primes/ARA_TWO_RULER_PROJECTED_PRIME_LAB.html`.\n\nAn explicitly post-hoc angle scan on the PN36 scored data found only a tiny broad texture around `39-48 degrees`; fixed `36`, `42` and `45` degree projections all had mean leave-one-rung-out AUC about `0.503`. The selected-angle mean was `0.501223`, and one fold fell below chance. This does not support an independent third wave. A true third axis would require an independently measured coordinate outside the two-ruler plane, not another linear combination of the same two coordinates.\n\nNo standalone scorer was preserved for this live post-hoc diagnostic. It is a session record, not a frozen or\nindependently reproducible result; any later use requires reconstruction and preregistration.\n\nFull chronology, numerical table and audit actions:\n`FableConvo/SESSION_RECORD_2026-07-22_PRIME_GEOMETRY_AND_AUDIT.md`.",
+      "href": "../../analysis/primes/PN36_GEOMETRY_SCOPE_AMENDMENT_2026-07-22.md"
+    },
+    "glossary": {
+      "path": "analysis/primes/PRIME_TEST_RELATIONAL_GLOSSARY.md",
+      "title": "Prime relational glossary",
+      "kind": "Reference",
+      "anchor": "## The ten-second map",
+      "sha256": "4addda1223fd801d013340e6948b09de45f7519e6e1e4c53eaa8c5f4662d50ba",
+      "line": 6,
+      "excerpt": "## The ten-second map\n\nWhen you see a compact label, first ask which direction it names:\n\n| Label shape | Direction it names | Read it as |\n|---|---|---|\n| `PN6` | **Test lineage** | “Prime test number 6: the native circumference test.” |\n| `PN9` | **Test lineage** | “Prime test number 9: tangent gap-spheres, their contact ridge, and local sphere scale.” |\n| `R11` | **Scale rung** | “The decimal window around (10^{11}).” |\n| `p29` | **A particular prime gate** | “Prime 29, or the sieve boundary ending at prime 29.” |\n| `Q29` | **A connection mask/control** | “The known divisibility pattern through prime 29.” |\n| `q` | **A moving later gate** | “Whichever later prime gate we are currently walking through.” |\n| `candidate` / `edge` | **Measured identity** | “One surviving number” / “a relation between two neighbouring survivors.” |\n| `S`, `x`, `theta` | **Three views of one state** | “Survival share” / “ARA diameter position” / “position around the circle.” |\n\nThe central relational chain is:\n\n```text\nraw consecutive integers\n    -> pass the fixed gates 2, 3, 5, ... 29\n    -> p29-conditioned candidates\n    -> walk through later gates q = 31, 37, 41, ...\n    -> candidate and adjacent-edge survival/release paths\n    -> terminal survivors, which are primes in the bounded interval\n```\n\nThe two scales must not be flattened together:\n\n```text\nR6 -> R7 -> R8 -> R9 -> R10 -> R11       whole-window / adult scale rungs\n              inside any one R rung:\n        q=31 -> 37 -> 41 -> ... -> qmax  later sieve-gate / within-rung path\n```\n\nSo `R11 at q=101` means: **on the large (10^{11}) window, look at the state after the later prime gates have\nadvanced through 101**.\n\n## PN33 seed/fill terms\n\n| PN33 term | Plain relational meaning | Mathematical reading |\n|---|---|---|\n| `D(p)` | **How sparse the current wheel survivors have become** | `product_(r\u003c=p) r/(r-1)`, the inverse density retained after prime gates through `p` |\n| baseline `b` | **The completed identity from which this local walk begins** | a predeclared prime such as `10,007` |\n| seed | **The first new connection inside the reset identity** | the first prime after `b` |\n| local fill `x_b(p)` | **Where the new identity sits on its reset 0-2 diameter** | `2 log(D(p)/D(b))/log(2)` |\n| `x=1` ridge | **Halfway in logarithmic fill, not necessarily equal raw gate count** | `D(p)/D(b)=sqrt(2)` |\n| `x=2` completion | **The first gate where raw inverse density has doubled** | first prime with `D(p)/D(b)>=2` |\n| retained scale | **The old completion is not erased when the new local coordinate resets** | raw `D` remains at least twice the preceding baseline |\n| spacing expression | **Prime gaps grow as the connection lattice becomes sparser** | band median gaps compared with `2^(x/2)` and PNT `log(p)` |\n| boundary-compatible doubling | **The uncertainty interval reaches 2, although the observed point is lower** | PN33 point `1.5`, corrected 95% CI `[1.5,2.0]` |\n\nThe PN33 completion near `b^2` is expected from established Mertens/PNT scaling. It is a clean ARA translation of\nthat scale relation, not evidence that six literal prime gates form a spatial hexagon and not a fixed-step method\nfor locating the next prime.\n\n## PN34 remaining-fill rank-budget terms\n\n| PN34 term | Plain relational meaning | Mathematical reading |\n|---|---|---|\n| **omitted Phase B parent** | The upper factor-gate band not used by PN26's first locator | children after the cumulative-log Phase A/Phase B split and through `floor(sqrt(2S))` |\n| **remaining-fill ratio `R_B`** | How much further the Phase A survivor population is thinned when the omitted parent acts | `product_(p in B) p/(p-1)` |\n| **remaining-fill coordinate `x_B`** | The unresolved parent expressed on a local total-2 logarithmic diameter | `2 log(R_B)/log(2)` |\n| **first-reading prior `pi_1`** | Expected share of Phase A quiet candidates that also survive the omitted parent | `1/R_B=2^(-x_B/2)` |\n| **rank budget `pi_k`** | Expected share closed after keeping the first `k` Phase A quiet states | `1-(1-pi_1)^k` for `k=1,2,3` |\n| **population prior** | One probability shared by a declared scale cohort | useful for choosing list depth; cannot label which individual candidate fails |",
+      "href": "../../analysis/primes/PRIME_TEST_RELATIONAL_GLOSSARY.md"
+    },
+    "s510": {
+      "path": "FableConvo/NOTE_PRIME_510_RESONANCE_RIDGE_2026-07-21.md",
+      "title": "510 · Dylan's four-child resonance observation",
+      "kind": "Interpretive arithmetic note",
+      "anchor": "## Exact arithmetic",
+      "sha256": "b11487843b4c6e2ca83fa30bc67e4bfd06f0f1685307282d7bf3185764fc0768",
+      "line": 14,
+      "excerpt": "## Exact arithmetic\n\nLet the four prime-child periods be\n\n\\[\nP=\\{2,3,5,17\\}.\n\\]\n\nTheir joint recurrence is\n\n\\[\n\\underbrace{L(P)}_{\\substack{\\text{least shared period}\\\\\n\\text{ARA: fundamental resonance node}}}\n=\n\\underbrace{\\operatorname{lcm}(2,3,5,17)}_{\\text{first exact phase alignment}}\n=510.\n\\]\n\nBecause the four periods are distinct primes, the least common multiple is their product:\n\n\\[\n510=2\\times3\\times5\\times17.\n\\]\n\nUsing the discrete phase of child `p`,\n\n\\[\n\\underbrace{\\theta_p(n)}_{\\substack{\\text{phase of child }p\\\\\n\\text{at number-line node }n}}\n=\n2\\pi\\frac{n\\bmod p}{p},\n\\]\n\nall four phases are zero at 510:\n\n\\[\n\\theta_2(510)=\\theta_3(510)=\\theta_5(510)=\\theta_{17}(510)=0.\n\\]\n\nEquivalently, the standard phase-coherence magnitude is maximal:\n\n\\[\n\\underbrace{R(510;P)}_{\\substack{\\text{collective phase coherence}\\\\\n\\text{resonance discriminator}}}\n=\n\\left|\\frac14\\sum_{p\\in P}e^{i\\theta_p(510)}\\right|\n=1.\n\\]\n\nThis is exact modular synchronization. It repeats at `1020`, `1530`, and every `510k`; `510` is the fundamental\njoint period and the first shared strike after the `p=17` child becomes independently active at `17²=289`.\n\n## Collective ARA closure\n\nUnder the PN10 factor-diameter coordinate\n\n\\[\nx_n(d)=\\frac{2\\log d}{\\log n},\n\\]\n\nthe four child positions at 510 are\n\n| Child | ARA factor position at 510 | Reflected partner |\n|---:|---:|---:|\n| `2` | `0.222362` | `1.777638` (`255`) |",
+      "href": "../../FableConvo/NOTE_PRIME_510_RESONANCE_RIDGE_2026-07-21.md"
+    },
+    "sgaps": {
+      "path": "FableConvo/SESSION_RECORD_2026-07-23_ALL_MEASURED_PRIME_ARA.md",
+      "title": "Session · all measured adjacent primes",
+      "kind": "Session summary, not verbatim transcript",
+      "anchor": "## Request and interpretation",
+      "sha256": "6491ce15cad97a98cc0e468837cd303e1303a03f38d62b23ef6b1427f4077b52",
+      "line": 6,
+      "excerpt": "## Request and interpretation\n\nDylan asked to obtain the ARA between all primes after distinguishing prime non-closure from a fixed Phi\nnon-closing traversal. Because the prime sequence is infinite, “all” was operationalized without sampling as every\ninternal prime in PN7B's five previously opened complete windows.\n\nFor consecutive primes `(p_previous, p, p_next)`, the canonical reading is\n\n```text\nincoming gap = p - p_previous\noutgoing gap = p_next - p\nARA = 2 * outgoing / (incoming + outgoing)\n```\n\nSwapping the two gaps maps `x` to `2-x`.\n\n## Result\n\n- Complete measured prime nodes: `44,360,409`.\n- Observed exact incoming/outgoing gap pairs: `8,642`.\n- Distinct reduced ARA ratios: `5,280`.\n- Mean ARA: `0.9999986966`.\n- Median ARA: `1.0`.\n- Below ridge: `48.9366%`.\n- Exactly on ridge: `2.1178%`.\n- Above ridge: `48.9456%`.\n- Exact reversal cosine: `0.9999918763`.\n- Exact reversal total-variation distance: `0.00313169`.\n\nThe whole population therefore reads almost exactly `1.0`, while approximately `97.88%` of individual prime nodes\nremain locally asymmetric. The whole ridge is produced by mirrored asymmetric children, not by most children being\nindividually equal.\n\n## Phi boundary\n\nEvery value on this adjacent-gap coordinate is rational because it is formed from integer gaps. Exact Phi is\nirrational and cannot occur. Proximity to the two golden landmarks can be counted, but without a declared null it is\nonly post-hoc occupancy and cannot establish golden enrichment.\n\n## Two prime axes kept separate\n\n1. Factor-survival non-closure identifies a prime only after all required lower-prime gates fail to close.\n2. Adjacent-prime gap ARA describes the lateral spacing around already-known prime nodes.\n\nThey can be treated as two appearances of ARA geometry, but they are not interchangeable measurements.\n\n## Artifacts\n\n- `analysis/primes/PN7B_ALL_MEASURED_PRIME_ARA_NOTE_2026-07-23.md`\n- `analysis/primes/pn7b_combine_all_measured_prime_ara.py`\n- `analysis/primes/PN7B_ALL_MEASURED_PRIME_ARA_EXACT_GAP_PAIRS.csv`\n- `analysis/primes/PN7B_ALL_MEASURED_PRIME_ARA_EXACT_STATES.csv`\n- `analysis/primes/PN7B_ALL_MEASURED_PRIME_ARA_SUMMARY.json`\n\nAll eight reconciliation checks passed against the independently validated PN7B source metadata.",
+      "href": "../../FableConvo/SESSION_RECORD_2026-07-23_ALL_MEASURED_PRIME_ARA.md"
+    },
+    "schild": {
+      "path": "FableConvo/SESSION_RECORD_2026-07-23_PRIME_FULL_CHILD_ARA_AND_PHI.md",
+      "title": "Session · Dylan's parent/child correction",
+      "kind": "Session summary, not verbatim transcript",
+      "anchor": "## Dylan's correction",
+      "sha256": "3e837be95e36859290b0b4d75d40a5be869096aa1b6dc935c9e0068dba56bcea",
+      "line": 6,
+      "excerpt": "## Dylan's correction\n\nDylan proposed that the recent adjacent-prime ARA and earlier population summaries were measuring the parent or whole, analogous to the LLM ridge problem: visible asymmetry remained underneath, but aggregation returned a near-1 reading. He requested the ARA of the child waves for every prime and suggested that Phi might occur at the child grain rather than the larger parent scale.\n\n## Translation used\n\nThe parent adjacent-gap coordinate was kept separate from the internal multiplicative children. For a prime `p`, every lower prime gate `q \u003c= sqrt(p)` was treated as one child identity:\n\n\\[\nA_q(p)=2(p\\bmod q)/q,\n\\qquad B_q(p)=2-A_q(p).\n\\]\n\nThis is the complete PN17 factor-child definition, not a newly invented proxy. It extends PN10B from nine paid gates to every complete lower gate.\n\n## Result\n\nThe complete PN10B interval contained `45,166` prime parents and `286,253,917` child relations across `6,338` gate identities.\n\n- pooled child Phase A: `1.0000472387`;\n- mean individual child distance from ridge: `0.4997970299`;\n- range: `0.0000316401–1.9999683529`;\n- below/equal/above ridge: `143,096,936 / 45,166 / 143,111,815`.\n\nThe `45,166` exact-ridge children are exactly the parity child `q=2`, one per odd prime. Every odd-gate child is asymmetric. The parent centroids nevertheless lie tightly around 1: median `1.00027217`, range `0.97199284–1.02568655`.\n\nThis confirms the measurement-grain diagnosis: the near-1 whole is cancellation across strongly asymmetric children. It does not by itself establish new prime mathematics; allowed prime residues are expected to balance across nonzero modular classes.\n\n## Phi result\n\nPhi was tested as the nearest available residue pair to `(2-phi, phi)` within each child gate and compared with the exact uniform nonzero-residue baseline plus four equally sized mirror controls.\n\n- Phi occupancy lift: `1.0000550`;\n- Phi mean-distance delta: `-0.00001190`;\n- favorable gates: `48.56%` on occupancy, `50.69%` on distance;\n- quarter was stronger on distance;\n- third was stronger on occupancy.\n\nVerdict: **child-level Phi is not supported by this factor-gate representation.** The result does not exclude Phi in a different child identity, motion measure or coupling operator.\n\n## Durable interpretation\n\n1. Do not describe a near-1 prime population mean as locally quiet without opening the measurement grain.\n2. Distinguish the lateral adjacent-gap parent axis from the internal factor-child axis.\n3. The complete full-child vector is very large and reconstructs known factor-sieve information; aggregation is useful descriptively but has not yielded a prime shortcut.\n4. Exact Phi hits are impossible on these rational child coordinates. Any Phi claim requires an enrichment or transfer test against crowded-neighborhood controls.\n\n## Validation\n\nInternal validation passed `11/11`. Independent regeneration and sample reconstruction passed `6/6` with maximum errors at floating-point scale.",
+      "href": "../../FableConvo/SESSION_RECORD_2026-07-23_PRIME_FULL_CHILD_ARA_AND_PHI.md"
+    },
+    "sthalweg": {
+      "path": "FableConvo/SESSION_RECORD_2026-07-23_PRIME_THALWEG_AND_PHI.md",
+      "title": "Session · river, handover and terminal correction",
+      "kind": "Session summary, not verbatim transcript",
+      "anchor": "## Dylan's geometric proposal",
+      "sha256": "d8d4efd97cc1c40d40b55d5209347926dced79621808fe57bbfb73ca4491f11e",
+      "line": 6,
+      "excerpt": "## Dylan's geometric proposal\n\nDylan reframed the prime child-band picture as a wave-pool or river terrain. Composite factor collisions provide\nthe surrounding ridges. The fast or least-obstructed route should run through a valley or thalweg, hand over into a\nlarger channel, and eventually arrive at a prime. His intuition was that the missing handover geometry might be\nPhi-shaped.\n\nThis was treated as a serious but bounded hypothesis, not dismissed as “Phi hunting” and not promoted from visual\nresemblance alone.\n\n## Translation into a frozen test\n\nThe operational thalweg was defined through natural factor gates. At each gate that killed the current candidate,\nthe old channel's position `U` was measured inside its new surviving interval `[L,R]`:\n\n\\[\nf=(U-L)/(R-L),\\qquad m=\\min(f,1-f).\n\\]\n\nThe mirrored golden landmark `2-phi` was preregistered against quarter, third, two-fifths, and half controls. The\ntest used two fresh million-integer targets and 1,000 deterministic anchors per target.\n\n## Result\n\nThe river metaphor exposed a real exact path, but its local handover was not Phi-shaped in this coordinate.\n\n- Target A: folded mean `0.330044`, median `1/3`, optimum `0.334`.\n- Target B: folded mean `0.330008`, median `1/3`, optimum `0.334`.\n- Phi was farther from the handovers than the `1/3` control in both targets, with both paired-bootstrap intervals\n  wholly on the losing side.\n- All frozen Phi-support gates failed.\n\nThe unexpected replicated landmark was one third. This is compatible with Dylan's triangle / `Information^3`\nlanguage as an ARA interpretation, but it is not yet evidence for an ARA-specific mechanism because discrete\nsurvivor-gap arithmetic can naturally generate rational splits.\n\n## Important distinction retained\n\nThe negative result applies only to the frozen **local interval split**. It does not test a golden curvature of the\nwhole thalweg, a cross-rung drift, or another independently defined temporal handover. Those cannot replace PN41\nafter reveal; any such proposal requires a new frozen test.\n\nThe exact prime endpoint remains established sieve arithmetic expressed through a new terrain/path lens. PN41 does\nnot establish a faster prime algorithm.\n\n## Durable references\n\n- `analysis/primes/PN41_PRIME_THALWEG_PHI_REPORT_2026-07-23.md`\n- `analysis/primes/PN41_PRIME_THALWEG_PHI_PROTOCOL_v1_FROZEN.md`\n- `analysis/primes/pn41_prime_thalweg_phi.py`\n- `analysis/primes/PN41_PRIME_THALWEG_PHI_VALIDATION.json`\n\n## Final clarification before parking\n\nDylan identified the likely scale error behind calling a prime only a ridge. His proposed object is the completed\nmultiplicative TE-ARA sphere: the boundary reads as `1.0` laterally but as the `2 -> 0` singularity vertically, and\nthe prime then becomes a new `0`-source gate. The desired algorithm is therefore to calculate a nearby number's ARA\nphase and its distance to that singularity, rather than search for a ridge label.\n\nThis was preserved without treating it as a completed algorithm. The missing definitions are the label-free phase\n`a(N)`, local scale `v(N)`, and an independent rule selecting the two dominant children. See\n`analysis/primes/PN42_PRIME_AS_TEARA_SINGULARITY_NOTE_2026-07-23.md`.",
+      "href": "../../FableConvo/SESSION_RECORD_2026-07-23_PRIME_THALWEG_AND_PHI.md"
+    },
+    "sscope": {
+      "path": "FableConvo/SESSION_RECORD_2026-07-22_PRIME_GEOMETRY_AND_AUDIT.md",
+      "title": "Session · geometric corrections and audit",
+      "kind": "Session summary, not verbatim transcript",
+      "anchor": "## 3. The PN35/PN36 geometry correction",
+      "sha256": "5a68b830faa47cd98e343ddc7cbe1bded8df1b9e6b906ee58936f9538f61e47e",
+      "line": 74,
+      "excerpt": "## 3. The PN35/PN36 geometry correction\n\n### 3.1 What PN35 tested\n\nPN35 placed a continuous `1/Phi^2` carrier around the exact eight-lane total-2 structural cell. It is a valid null for that frozen same-scale crossing rule.\n\n### 3.2 What PN36 tested\n\nPN36 used the AI-added operator\n\n\\[\nC_5(\\theta)=\\frac{\\lfloor5\\theta+1/2\\rfloor\\bmod5}{5}.\n\\]\n\nThis takes a continuous phase and assigns it to one of five nearest sectors. The protocol and result are internally sound, and the fidelity packet did identify the operator as an AI addition rather than a pre-existing ARA axiom.\n\n### 3.3 What Dylan meant\n\nDylan's later correction was not “snap Phi to the nearest pentagon vertex.” It was “the full ARA ruler reaches `2`, while the same traversal projected through the pentagon angle reaches `Phi`.” The correct mathematical bridge is therefore the continuous projection\n\n\\[\n2\\cos36^\\circ=\\varphi,\n\\]\n\napplied over one shared traversal. The intended object and PN36's tested object are different.\n\n### 3.4 Consequence for claim scope\n\n- PN36's numerical result and frozen verdict do not change.\n- PN36 rejects the nearest-fivefold quantizer as a prime locator on the tested rungs.\n- PN36 does **not** reject the corrected continuous `2 -> Phi` projection.\n- The corrected projection has not yet been given a fresh preregistered prime-prediction test.\n- Any future test must define what event on the two continuous rulers predicts a prime before labels are opened. The projection identity alone does not provide such an event.\n\n## 4. Visualization record\n\nTwo visualizers were produced late in the session:\n\n1. `phi-pentagon-prime-overlay.html` used the nearest-fivefold staircase. It remains a faithful picture of PN36's AI proxy, but it is **superseded as a picture of Dylan's intended geometry**.\n2. `phi-projected-ara-prime-crossings.html` uses the corrected continuous rulers. Each structural cell spans `0 -> 2`; the projected ruler spans `0 -> Phi` or the reversed chart to `2-Phi`; exact primes are shown as stars and displayed ruler intersections as black rings.\n\nThe corrected artifact has been preserved in the repository as\n`analysis/primes/ARA_TWO_RULER_PROJECTED_PRIME_LAB.html`.\n\nCurrent local paths:\n\n- `C:/Users/Dylan/.codex/visualizations/2026/07/10/019f4b72-0e34-74d1-8f40-cd5ccd4a532e/phi-pentagon-prime-overlay.html`\n- `C:/Users/Dylan/.codex/visualizations/2026/07/10/019f4b72-0e34-74d1-8f40-cd5ccd4a532e/phi-projected-ara-prime-crossings.html`\n\nThe initial literal crossing-distance calculation made on the staircase visual gave approximately `AUC=0.478` and only `1/18` primes within distance `0.01`. That calculation is **superseded for the corrected geometry**, because it measured distance to the wrong orange object. It must not be quoted as a test of the `2 -> Phi` projection.\n\n## 5. Exploratory angled-axis check\n\nAfter the corrected visual was built, the already-open PN36 scored data were used for one explicitly post-hoc diagnostic. The tested coordinates were\n\n\\[\ns=\\frac{\\text{residue}}{15},\n\\qquad\nt=t_{\\rm singularity}+\\frac{\\text{residue}}{30},\n\\]\n\n\\[\np=(\\text{orientation}\\cdot\\varphi t)\\bmod2,\n\\qquad\nz_\\theta=(s\\cos\\theta+p\\sin\\theta)\\bmod2.",
+      "href": "../../FableConvo/SESSION_RECORD_2026-07-22_PRIME_GEOMETRY_AND_AUDIT.md"
+    },
+    "oldmap": {
+      "path": "FableConvo/ARA_MAPPING_PRIMES.md",
+      "title": "Earlier prime / zeta mapping",
+      "kind": "Historical mapping",
+      "anchor": "#",
+      "sha256": "4b84d82f29775d527a3d6174160fd5fb43b125dbb12aa6e417d3dbe8d21bd27a",
+      "line": 1,
+      "excerpt": "# ARA Mapping — Prime Numbers (3 Jul 2026)\n\n**Status: MAPPING (correspondence exercise).** Number theory is the crank\nhoneypot of mathematics; this doc therefore opens with its prohibition:\n**nothing here may ever be cited as progress toward, or evidence about, the\nRiemann Hypothesis.** The mapping aligns vocabulary with established\nresults; every tier is tagged. Supersedes the ARA readings of script\n243BL16 (early era, whole-signal method — inherits the ridge artifact;\nre-run canonically before ever citing).\n\n## 1. The royal road: primes are a spectrum\n\n- **Explicit formula (theorem, Riemann/von Mangoldt):** the prime counting\n  staircase decomposes EXACTLY into a smooth term plus oscillations — one\n  oscillation per zeta zero. Primes and zeros are a Fourier-dual pair:\n  **zeros = the frequency spectrum; primes = the interference pattern.**\n- **Hilbert-Polya / Berry-Keating (conjecture, mainstream):** the zeros are\n  the eigenvalues of an unknown quantum system; in the Gutzwiller trace-\n  formula analogy the PRIMES play the periodic orbits, with log p as the\n  orbit periods. Framework translation: **the primes are the cycle\n  inventory — the rung ladder — of a hidden oscillator nobody has built.**\n  Tier: serious conjecture, 100+ years open.\n- Local rung spacing: average prime gap near x is ln x (PNT, theorem) —\n  a logarithmically thinning ladder.\n\n## 2. The flip and the ridge (this week's §36, in zeta)\n\nThe functional equation relates s \u003c-> 1-s: an EXACT duality flip (theorem).\nIts fixed line — the self-dual line of the flip — is Re(s) = 1/2: **the\ncritical line is the self-dual point of zeta's 0\u003c->2 flip**, precisely the\nKramers-Wannier structure of session notes §36 (ridge = self-dual point).\nThe Riemann Hypothesis, in framework vocabulary, reads: **every oscillation\nof the prime field sits exactly ON the ridge.** Status: 10^13 zeros verified\non the line (numerics); RH open; the framework reading is vocabulary, not\ninsight, and adds NOTHING toward proof (see prohibition).\n\n## 3. Slot competition, measured (the strongest established anchor)\n\n**Montgomery-Odlyzko (conjecture + massive numerics):** the spacing\nstatistics of the zeta zeros match GUE random-matrix eigenvalues — the\nsame statistics as heavy quantum systems. Concretely: **level repulsion**\n— zeros avoid each other (P(s) ~ s^2 at small s); two modes cannot crowd\none slot. That is the framework's slot-competition/avoided-crossing\nsignature (§21), measured across millions of zeros (Odlyzko's tables,\npublic). Plus spectral RIGIDITY: long-range order in the zero sequence far\nstiffer than Poisson — lock-like order in the spectrum of the prime field.\n\n## 4. Jurisdiction honesty (the pinned boundary applied)\n\nPrimes are a STATIC, determined sequence — no time, no bath, no shed. All\ndirect prime measures are SLICE objects; the framework expects octave/\nrational/e-family structure there and NO phi (any phi found in prime gaps\nwould embarrass the boundary, not confirm the framework). The motion-side\nvocabulary attaches only to the CONJECTURAL hidden dynamical system\n(Berry-Keating), which cannot be measured because it has not been found.\nConsequence: this mapping is vocabulary-alignment ONLY; primes cannot feed\nthe duty table's evidence columns in either direction.\n\n## 5. What a local AI could compute (verification, not discovery)\n\nFrom Odlyzko's public zero tables: (1) nearest-neighbor spacing histogram\nvs GUE (reproduce the classic curve; verifies the slot-competition\nvocabulary against ground truth); (2) repulsion exponent at small s;\n(3) spectral rigidity Delta_3 vs GUE prediction; (4) prime-gap ladder:\nlocal mean gap vs ln x (PNT verification). All four are established",
+      "href": "../../FableConvo/ARA_MAPPING_PRIMES.md"
+    },
+    "oldatlas": {
+      "path": "Mapping/README.md",
+      "title": "Older cross-domain mapping atlas",
+      "kind": "Historical mapping",
+      "anchor": "# Mapping",
+      "sha256": "c9833e9acbc187f8fc9355e980218ce4b1d723fc1259aae3c9aaf0172225bcff",
+      "line": 1,
+      "excerpt": "# Mapping\n\nThis folder is for geometry-first diagnostic workbenches and map-building assets.\n\n**10 September 2026:** [Prime identity star chart](identity_star_charts/prime_star_chart.html) — a new source-linked reading map of selected prime identities, cuts and relationships through PN42, with session corrections and evidence boundaries. See the [atlas notes](identity_star_charts/README.md) for scope and reuse. This is a draft mapping aid; it does not revise the older atlas or scientific claims.\n\nThe files here are not the forward formula itself. They are for locating systems, rungs, ARA positions, orientations, boundaries, and relation candidates before deciding whether a prediction test makes sense.\n\n> **Ladder correction (30 May 2026):** the atlas X axis is labelled `period phi-rung` — a log-base-phi *display coordinate* for laying nodes out, not a claim that physical rung spacing is phi. On re-checking against the data (54-heart two-band ECG, solar flywheel), the physical rung **spacing is octave (x2)** — system geometry sits at ARA = 2.0, the harmonic ceiling. Phi is kept where it belongs: in the **coupling/handover relations** (e.g. the `1/phi` structure-time and `P_cross/P_orb` ratios below are couplings, correctly phi). The display axis was left as-is to avoid regenerating the atlas data; read it as a coordinate ruler, not a spacing law.\n\nThe atlas visualiser uses a fixed `0..2` Y axis for bounded ARA position. Above-2 diagnostic values are pinned to the top rail so overflow readings do not compress the clean geometry band. The Y axis draws quarter markers at `0`, `1/4 anti-phi`, `1/2`, `3/4`, `1 balance`, `5/4`, `3/2`, `phi`, `7/4`, and `2`.\n\nCurrent contents:\n\n- `ara_mapping_atlas_3d.html` - interactive 3D mapping atlas.\n- `ara_mapping_atlas_build.py` - rebuilds the atlas data from the old temporal-coordinate visualiser and current `TheFormula` data exports.\n- `ara_mapping_atlas_data.json` - structured atlas data.\n- `ara_mapping_atlas_data.js` - browser-loadable atlas data.\n- `build_mapping_extensions.py` - builds the current mapping-extension layer for nostril dominance, tides, solar hemispheres, human gait, MJO/QBO, and the 10-system quantum-to-cosmic anchor ladder.\n- `ara_mapping_extensions.json` - generated extension nodes and hand-declared diagnostic relations.\n- `galactic_rotation_phi_test.py` - checks whether the Milky Way rotation-curve geometry supports the old galactic-rotation phi scaffold.\n- `galactic_rotation_phi_test_result.json` - generated result from that check.\n- `galactic_structure_time_phi_test.py` - checks whether bar/spiral time-through-structure is phi-like after separating the rotation carrier.\n- `galactic_structure_time_phi_test_result.json` - generated result from that structure-time check.\n- `audit_over2_ara_nodes.py` - audits all atlas nodes above the clean `0..2` ARA band.\n- `ara_over2_audit.json` - generated above-2 audit data.\n- `ARA_OVER2_AUDIT.md` - readable above-2 review ledger and retest rules.\n\nTo rebuild:\n\n```powershell\npython Mapping\\galactic_rotation_phi_test.py\npython Mapping\\galactic_structure_time_phi_test.py\npython Mapping\\build_mapping_extensions.py\npython Mapping\\ara_mapping_atlas_build.py\npython Mapping\\audit_over2_ara_nodes.py\n```\n\nThe gait disease/control nodes in the extension layer are based on the raw PhysioNet rerun from `analysis\\gait\\analyze_gait_phi.py`. Treat those as controlled instructed-walk geometry. The preferred walking, walk-run handoff, and sustainable running anchors come from the literature locomotion arc in `analysis\\gait\\analyze_running_phi.py`.\n\nThe cross-scale anchor ladder is pulled from older archive ladder scripts. It is useful for orientation across quantum, molecular, organism, planetary, and cosmic scales, but its ladder edges are visual adjacency links rather than causal or predictive claims.\n\nATP synthase uses the ATP-specific chemical-oscillator rerun at ARA `1.50`. The earlier hard-coded rotor/gradient child coordinates were removed; testing that coupled-subsystem idea needs real substep dwell-time data.\n\nGalactic rotation no longer uses the old archived phi value as its measured ARA. The rotation-curve diagnostic supports the rough galactic-year period near the solar radius (`220.25 Myr`, close to the old `230 Myr` scaffold), but maps the pure circular carrier at ARA `1.0`. The old phi assignment is kept only as archived-prior metadata.\n\nThe structure-time follow-up is more favourable but still provisional: a four-arm spiral crossing becomes `P_orb / phi` at pattern speed `16.61 km/s/kpc`, close to the slow density-wave `12..17 km/s/kpc` literature range. The upper slow-wave candidate gives `P_cross/P_orb = 0.640`, within `0.022` of `1/phi`. Bar-pattern central values are sub-phi.\n\nThe above-2 audit currently finds `45` nodes over the clean `0..2` ARA band. All `45` are from the older hand-curated catalogue layer; no over-2 nodes are introduced by `measured_fit`, `state_geometry`, or `mapped_extension`. Treat them as diagnostic overflow until each one is remeasured, inverted for orientation, moved to a better rung, or split into child subsystems.",
+      "href": "../../Mapping/README.md"
+    },
+    "fidelity": {
+      "path": "FableConvo/ARA_TRANSLATION_FIDELITY_PROTOCOL.md",
+      "title": "Translation fidelity protocol",
+      "kind": "Methodology",
+      "anchor": "## Purpose",
+      "sha256": "3517392331ba150e71e5404fa90ca7acca374adab00bc8740ae044d81c2960aa",
+      "line": 7,
+      "excerpt": "## Purpose\n\nPrevent **construct-validity failure**: a mathematically clean test can refute only an AI-invented proxy, flattened\nanalogy, reversed orientation, or wrong observable rather than Dylan's intended ARA claim.\n\nExploration remains free. This gate binds only when a musing is translated into a mathematical claim, test,\n`CLAIMS_STATUS` entry, README headline, or public statement.\n\n## Prime rule\n\n## Post-compaction reconfirmation kill gate — added 30 July 2026\n\nIf chat context is compacted at any point after a test idea is proposed but\nbefore the test is run, all earlier fidelity approval expires for execution\npurposes. Retrieval from the repository is required but is not sufficient.\n\nBefore freezing code or touching target data, the AI must ask Dylan to\nreconfirm:\n\n```text\nI think the test is:\n- identity being moved/measured:\n- axis or relation:\n- ordered poles/direction:\n- observable:\n- what nearby relation must NOT be substituted:\n\nIs that EXACT ENOUGH TO TEST?\n```\n\nNo answer, no test. An answer given before compaction cannot be inferred to\ncover the AI's reconstructed post-compaction object. If the AI runs anyway\nand later discovers that it measured a neighboring axis, the result is\nautomatically:\n\n`PROXY TEST — CONSTRUCT INVALID FOR THE INTENDED CLAIM`.\n\nThis rule applies even when the mathematics is clean, the data are valid, or\nthe proxy produces an interesting result.\n\n> No formalisation is authorised as “the ARA claim” until it survives plain-language back-translation and Dylan\n> recognises the intended relational object, direction and scope.\n\nIf fidelity fails after a test was run, preserve the result but relabel it `PROXY TEST — CONSTRUCT INVALID FOR THE\nINTENDED CLAIM`. It is evidence about the proxy, not evidence for or against ARA.\n\n## Step F0 — freeze the source\n\nCreate one versioned claim packet before domain lookup or real-data testing:\n\n```text\nClaim ID / version:\nUSER PRIOR — verbatim wording:\nIdentity/system being measured:\nOrdered poles and declared direction:\nScale/rung origin:\nInvariant relational claim — what must survive translation:\nPermitted decompression:\nForbidden substitutions/proxies:\nObservable needed:\nKnown ambiguity / competing reading:\nWhat would count as “wrong object”:\n```\n\nHash or commit the packet when priority or blindness matters. A later correction creates `v2`; never silently edit",
+      "href": "../../FableConvo/ARA_TRANSLATION_FIDELITY_PROTOCOL.md"
+    }
+  },
+  "nodes": [
+    {
+      "id": "integer",
+      "label": "Chosen integer",
+      "subtitle": "N · the current address",
+      "group": "children",
+      "x": 530,
+      "y": 350,
+      "status": "exact",
+      "identity": "One specified integer N, or a specified candidate N+t.",
+      "cut": "Number-line position, with a declared local interval and gate boundary.",
+      "orientation": "Moving along N and moving up the list of gates q are different operations. Neither is automatically physical time.",
+      "operator": "N → {N mod q : q in the declared lower-gate set}",
+      "meaning": "Keep the number's identity fixed while opening its child relations. Then distinguish a new number from a new view of that number.",
+      "origin": "PN17 operationalized the request to stand at an arbitrary number, inspect its children and correct locally.",
+      "evidence": "PN17 sealed N=400,000,000,000 → N+19 before independent primality validation.",
+      "limit": "This address alone is not a complete ARA phase and does not tell us the next prime.",
+      "refs": [
+        "pn17",
+        "pn42"
+      ],
+      "world": {
+        "x": 0,
+        "y": 160,
+        "z": 0,
+        "note": "Parent address: the chosen number."
+      }
+    },
+    {
+      "id": "gate",
+      "label": "One child gate",
+      "subtitle": "q · retain its identity",
+      "group": "children",
+      "x": 315,
+      "y": 175,
+      "status": "exact",
+      "identity": "One lower prime q acting as a divisibility gate relative to N.",
+      "cut": "One modular child, not an average over primes or gates.",
+      "orientation": "A_q: phase since a collision. B_q: complementary phase. These are local labels.",
+      "operator": "A_q(N)=2(N mod q)/q; B_q(N)=2−A_q(N)",
+      "meaning": "Track the same gate while the number changes. Its phase runs around its own 0–2 coordinate.",
+      "origin": "PN17 retained complete child phases; Dylan's later correction requested this native child grain in PN37.",
+      "evidence": "The coordinate is exact modular arithmetic. PN37 evaluated 286,253,917 child relations.",
+      "limit": "An A/B sum of 2 is built into this coordinate; it does not independently establish the whole TE-ARA ledger.",
+      "refs": [
+        "pn17",
+        "schild",
+        "pn37"
+      ],
+      "world": {
+        "x": -120,
+        "y": -180,
+        "z": 0,
+        "note": "One lower factor-child role beneath the declared parent. Membership in a particular band must still be specified."
+      }
+    },
+    {
+      "id": "field",
+      "label": "Complete child web",
+      "subtitle": "all required q · collisions",
+      "group": "children",
+      "x": 365,
+      "y": 515,
+      "status": "exact",
+      "identity": "The complete lower-prime gate inventory for a declared candidate interval.",
+      "cut": "For PN17, all prime q through the square root of the block's upper endpoint.",
+      "orientation": "Gate order resolves the candidate; number-line offset locates the first survivor.",
+      "operator": "C_N(t)=Σ_q 1[(N+t) mod q=0]",
+      "meaning": "The parent field retains every child's strike schedule. Quiet means no retained factor hits that candidate.",
+      "origin": "The full web succeeded where scalar parent averages did not retain location.",
+      "evidence": "PN17 used 51,526 gates and recovered the first quiet offset +19 exactly; report validation 26/26.",
+      "limit": "A candidate is certified prime only when the required factor coverage is complete (with the usual small-number sieve handling). This is a segmented-sieve crosswalk.",
+      "refs": [
+        "pn17",
+        "capstone"
+      ],
+      "world": {
+        "x": -165,
+        "y": 160,
+        "z": 105,
+        "note": "Complete retained view of the parent; same height as its integer address."
+      }
+    },
+    {
+      "id": "childmean",
+      "label": "Compressed parent",
+      "subtitle": "mean of the child phases",
+      "group": "children",
+      "x": 85,
+      "y": 370,
+      "status": "observed",
+      "identity": "One prime parent's mean child coordinate, or the explicitly labelled pooled population mean.",
+      "cut": "An aggregation of the factor-child vector; these two averaging levels must remain distinct.",
+      "orientation": "Below/above 1 retain modular orientation; averaging discards individual child identities.",
+      "operator": "For each prime p: mean_q A_q(p)",
+      "meaning": "A near-1 reading can coexist with broad child asymmetry. Open the vector to see what the average hides.",
+      "origin": "Dylan compared the earlier aggregate reading to the LLM ridge problem and asked to measure the children.",
+      "evidence": "PN37: per-parent median 1.00027217; mean individual child distance from 1 ≈0.499797. Only q=2 gives exact ridge children for these odd primes.",
+      "limit": "The mean cannot reconstruct the lost child vector. PN38 also showed that bin occupancy means move mechanically as 2/B.",
+      "refs": [
+        "schild",
+        "pn37",
+        "pn38"
+      ],
+      "world": {
+        "x": -320,
+        "y": 160,
+        "z": -60,
+        "note": "Within-prime compressed view, at the same parent height. The separate pooled interpretation has no additional height assigned here."
+      }
+    },
+    {
+      "id": "transport",
+      "label": "Follow the child",
+      "subtitle": "circular phase transport",
+      "group": "children",
+      "x": 80,
+      "y": 105,
+      "status": "mixed",
+      "identity": "The same gate q across successive known prime parents p_i.",
+      "cut": "PN39's individual-parent raster, then PN40's band continuation.",
+      "orientation": "Horizontal axis: prime occurrence order. Vertical axis: modular ARA, wrapped at 2→0.",
+      "operator": "A_q(p_next) = [A_q(p)+2(p_next−p)/q] mod 2",
+      "meaning": "The child follows a traceable circular route; different prime gaps change how quickly it moves on the displayed chart.",
+      "origin": "PN40 records Dylan identifying rising crests and mentally wrapping the diameter into a circle before fitting.",
+      "evidence": "A frozen three-band fit continued into the second half of the same file. The exact transport equation explains a source of the moving bands.",
+      "limit": "The observed screen angle depends on the axes. Same-file continuation is not a new blind interval or an unseen-prime forecast.",
+      "refs": [
+        "pn39",
+        "pn40"
+      ],
+      "world": {
+        "x": -355,
+        "y": -180,
+        "z": -145,
+        "note": "The same child role followed through successive parents; its changing view remains at child height."
+      }
+    },
+    {
+      "id": "factor",
+      "label": "Factor and reflection",
+      "subtitle": "d ↔ N/d",
+      "group": "children",
+      "x": 545,
+      "y": 65,
+      "status": "exact",
+      "identity": "A divisor d and its partner N/d within one factored integer N>1.",
+      "cut": "Logarithmic factor diameter, separate from modular phase.",
+      "orientation": "Reflection around 1 exchanges d and N/d; the square root is the midpoint.",
+      "operator": "x_N(d)=2 log(d)/log(N); x_N(d)+x_N(N/d)=2",
+      "meaning": "Two multiplicative partners close a diameter; a self-reflected divisor at sqrt(N) sits at 1.",
+      "origin": "The 510 note makes explicit that a factor-position ridge differs from simultaneous phase alignment.",
+      "evidence": "For 510, none of its prime factors sits at x=1; each has an exact reflected partner.",
+      "limit": "A factor-space coordinate is not the same observable as A_q(N). Known factors are inputs here.",
+      "refs": [
+        "s510"
+      ],
+      "world": {
+        "x": -80,
+        "y": -65,
+        "z": -280,
+        "note": "A factor-pair cut inside a factored integer. The intermediate height is schematic, not a measured rung."
+      }
+    },
+    {
+      "id": "coherence",
+      "label": "Collective alignment",
+      "subtitle": "510 · four voices together",
+      "group": "children",
+      "x": 780,
+      "y": 80,
+      "status": "exact",
+      "identity": "The selected gate set {2,3,5,17} at integer 510.",
+      "cut": "Simultaneous modular phase closure of that declared set.",
+      "orientation": "Each gate has its own period; joint repetition occurs at multiples of the least common multiple.",
+      "operator": "lcm(2,3,5,17)=510; θ_q(510)=0",
+      "meaning": "A parent can show one coordinated event while its children occupy different factor positions.",
+      "origin": "The note attributes the four-collision observation and resonance-ridge interpretation to Dylan.",
+      "evidence": "Exact synchronization for this set. Its four prime-factor log positions also sum to 2.",
+      "limit": "This is a selected child set, not every lower gate at 510. Phase coherence 1 and factor closure 2 are different readings; no physical-energy resonance is established.",
+      "refs": [
+        "s510"
+      ],
+      "world": {
+        "x": 105,
+        "y": 160,
+        "z": -290,
+        "note": "The selected 510 alignment is a parent event of its declared four-child set."
+      }
+    },
+    {
+      "id": "gap",
+      "label": "Neighbouring primes",
+      "subtitle": "incoming ↔ outgoing gap",
+      "group": "lateral",
+      "x": 825,
+      "y": 350,
+      "status": "exact",
+      "identity": "A known prime p and its two known neighbouring primes.",
+      "cut": "Lateral spacing around p; the neighbour identities are retained.",
+      "orientation": "x below 1: outgoing gap smaller; above 1: outgoing gap larger. Swapping gaps gives 2−x.",
+      "operator": "x=2g_out/(g_in+g_out)",
+      "meaning": "Read the asymmetry between the two adjoining intervals without replacing it by a population average.",
+      "origin": "The 23 July session distinguishes this spacing cut from the internal multiplicative children.",
+      "evidence": "44,360,409 internal prime nodes were decompressed across five previously opened PN7B windows.",
+      "limit": "The next neighbour is already known in this measurement. This ratio alone is not a next-prime prediction.",
+      "refs": [
+        "sgaps",
+        "pn9"
+      ],
+      "world": {
+        "x": 290,
+        "y": 160,
+        "z": -70,
+        "note": "The individual prime-centred gap-pair cut; same height as its tangent representation."
+      }
+    },
+    {
+      "id": "contact",
+      "label": "Two gap-spheres",
+      "subtitle": "the prime is their contact",
+      "group": "lateral",
+      "x": 1090,
+      "y": 255,
+      "status": "mixed",
+      "identity": "The incoming and outgoing gap intervals represented as diameters of tangent circles/sphere sections.",
+      "cut": "PN9's contact balance plus local scale L.",
+      "orientation": "x carries relative gap shape. L carries the absolute mean gap size; retain both for reconstruction.",
+      "operator": "L=(g_in+g_out)/2; g_out=xL; g_in=(2−x)L",
+      "meaning": "The contact locates the prime between two neighbouring identities. Unequal sizes shift the balance while preserving contact.",
+      "origin": "PN9 explicitly identifies this as the contact construction Dylan described.",
+      "evidence": "Exact reversible geometry. PN9's primary 24-bin cross-scale transfer failed; a coarser sensitivity gave a different outcome.",
+      "limit": "Tangency works for any strictly increasing sequence. Geometry alone does not distinguish primes, and the fine-grain bridge was not rung-invariant.",
+      "refs": [
+        "pn9"
+      ],
+      "world": {
+        "x": 415,
+        "y": 160,
+        "z": -260,
+        "note": "An alternative representation of the gap pair, not a higher parent."
+      }
+    },
+    {
+      "id": "gapmean",
+      "label": "Population ridge",
+      "subtitle": "many asymmetric neighbours",
+      "group": "lateral",
+      "x": 1090,
+      "y": 490,
+      "status": "observed",
+      "identity": "The population of internal prime nodes across five opened windows.",
+      "cut": "Average of lateral gap ratios, not a reading of one prime or its factor children.",
+      "orientation": "Reversed gap pairs nearly balance over this population.",
+      "operator": "mean_p x(p)=0.9999986966",
+      "meaning": "At this resolution the whole reads near 1 even though most individual nodes remain asymmetric.",
+      "origin": "Dylan asked for ARA between all primes; the session records how 'all' was bounded to the measured windows.",
+      "evidence": "Only 2.1178% of measured nodes have equal incoming/outgoing gaps; about 97.88% do not.",
+      "limit": "This is a different parent average from the factor-child centroid. Near equality is not proof of a universal quiet state.",
+      "refs": [
+        "sgaps",
+        "schild"
+      ],
+      "world": {
+        "x": 335,
+        "y": 380,
+        "z": -65,
+        "note": "Population aggregation above its individual gap-pair readings."
+      }
+    },
+    {
+      "id": "wheel",
+      "label": "Whole wheel",
+      "subtitle": "M · repeating survivor pattern",
+      "group": "wheel",
+      "x": 65,
+      "y": 745,
+      "status": "exact",
+      "identity": "A complete residue pattern for a declared set of prime gates, repeating modulo M.",
+      "cut": "All allowed residue lanes and their circular gaps in one period.",
+      "orientation": "Around a wheel: lateral position. Adding a new gate: a lift to a new wheel. Decimal windows are another scale again.",
+      "operator": "allowed(r) ⇔ gcd(r,M)=1",
+      "meaning": "The repeating connection pattern becomes an identity in its own right and can be decompressed into lanes.",
+      "origin": "The glossary prevents confusing a particular gate, a full wheel, a sampled integer window and a test number.",
+      "evidence": "PN1G's neutral ordered relation structure transferred to the frozen prime-29 wheel on all six registered checks.",
+      "limit": "Wheel survivors are candidates; larger factors may remain. PN1G did not assign universal Space/Time or A/B meanings.",
+      "refs": [
+        "glossary",
+        "pn1g"
+      ],
+      "world": {
+        "x": -340,
+        "y": 160,
+        "z": 355,
+        "note": "One whole wheel above its constituent residue pairs."
+      }
+    },
+    {
+      "id": "pair",
+      "label": "Opposite lanes",
+      "subtitle": "r ↔ M−r",
+      "group": "wheel",
+      "x": 290,
+      "y": 855,
+      "status": "exact",
+      "identity": "A reversible pair of surviving residue lanes within one wheel M.",
+      "cut": "Two orientations of the declared modular pair.",
+      "orientation": "One stored representative recovers the opposite through reflection.",
+      "operator": "B=M−A",
+      "meaning": "Preserve the relation so the opposite can be reconstructed, rather than discard an independent child.",
+      "origin": "PN23 turned the recursive anti-pair proposal into a frozen lift rule.",
+      "evidence": "Exact lossless 2:1 lane storage across the tested lifts, including the held-out gate 17.",
+      "limit": "The count of independent pairs still grows. This does not compress the whole wheel into two scalar identities.",
+      "refs": [
+        "pn23"
+      ],
+      "world": {
+        "x": -355,
+        "y": -70,
+        "z": 320,
+        "note": "A residue-pair child inside the selected wheel."
+      }
+    },
+    {
+      "id": "lift",
+      "label": "Next wheel",
+      "subtitle": "M → M·q",
+      "group": "wheel",
+      "x": 515,
+      "y": 770,
+      "status": "exact",
+      "identity": "Parent wheel lanes replicated and filtered by one new coprime prime gate q.",
+      "cut": "Child-copy index k at this one lift; q is not a physical frequency assignment.",
+      "orientation": "The opposite killed copy is k_B=q−1−k_A.",
+      "operator": "k_A≡−rM⁻¹ (mod q); x_A=2k_A/(q−1); x_B=2−x_A",
+      "meaning": "The same local rule survives the next wheel. Asymmetric child positions can still give a pair mean of 1.",
+      "origin": "The smallest PN23 rung explicitly distinguishes (1,1), (0,2) and (2,0) beneath the same adult mean.",
+      "evidence": "Held-out 30030×17: 92,160 residues recovered with no missing or extra values; 40/40 report validation.",
+      "limit": "These killed-copy positions use denominator q−1. Do not substitute the raw child phase denominator q.",
+      "refs": [
+        "pn23"
+      ],
+      "world": {
+        "x": -110,
+        "y": 380,
+        "z": 330,
+        "note": "The next whole wheel after a lift. Height records a local recursive step, not a numerical scale ratio."
+      }
+    },
+    {
+      "id": "locator",
+      "label": "Lower parent A",
+      "subtitle": "retain its full child wave",
+      "group": "prediction",
+      "x": 670,
+      "y": 575,
+      "status": "mixed",
+      "identity": "PN26's complete lower band of prime gates for one scale cohort.",
+      "cut": "Split the full gate inventory at its nearest cumulative-log half; retain A's complete survivor pattern.",
+      "orientation": "A and B name lower/upper factor bands for this experiment, not universal Connection/Time.",
+      "operator": "Δ₁(N)=min{t>0 : no q in A divides N+t}",
+      "meaning": "Use the full immediate lower parent, then follow its quiet states. The parent includes many children.",
+      "origin": "The report records the correction from two isolated large factors to the whole child wave underneath the target scale.",
+      "evidence": "Fresh 6,000 anchors: 5,639 first states and 5,998 first-three lists included the next prime. The frozen 50-point wheel advantage failed.",
+      "limit": "Partial-sieve ranked support, not a cheap exact prime generator. The constant 3.5 route names a frame, not the changing offset.",
+      "refs": [
+        "pn26",
+        "capstone"
+      ],
+      "world": {
+        "x": 65,
+        "y": 20,
+        "z": 225,
+        "note": "The complete lower-band parent: a part of the full field, itself containing many gate children."
+      }
+    },
+    {
+      "id": "upper",
+      "label": "Complementary parent B",
+      "subtitle": "what A leaves unresolved",
+      "group": "prediction",
+      "x": 1090,
+      "y": 735,
+      "status": "mixed",
+      "identity": "The remaining upper band of required factor gates in the PN26 split.",
+      "cut": "Its inverse survivor-density contribution, grouped by scale cohort in PN34.",
+      "orientation": "Complement to the local lower parent A, not a measured physical Time wave.",
+      "operator": "R_B=∏_(q in B) q/(q−1); π_k=1−(1−1/R_B)^k",
+      "meaning": "The omitted parent helps estimate how deep the shortlist should be.",
+      "origin": "PN34 extends the seed/fill coordinate to the part of the parent that PN26 omitted.",
+      "evidence": "The reports record 9/9 calibration and 6/6 budget gates passed; the exact scale-order endpoint failed.",
+      "limit": "A cohort-level prior cannot identify which individual candidate is the false first survivor.",
+      "refs": [
+        "pn34",
+        "glossary",
+        "capstone"
+      ],
+      "world": {
+        "x": 335,
+        "y": 20,
+        "z": 250,
+        "note": "The complementary upper-band parent, at the same level as lower band A."
+      }
+    },
+    {
+      "id": "handover",
+      "label": "Survivor handover",
+      "subtitle": "a channel changes at a strike",
+      "group": "prediction",
+      "x": 870,
+      "y": 865,
+      "status": "mixed",
+      "identity": "A candidate path displaced when an added factor gate strikes the current candidate.",
+      "cut": "PN41's local interval split inside a natural factor-gated thalweg.",
+      "orientation": "U is the old channel position within the new surviving interval [L,R].",
+      "operator": "f=(U−L)/(R−L); m=min(f,1−f)",
+      "meaning": "The route can be followed through successive child constraints toward a surviving prime.",
+      "origin": "Dylan's wave-pool / river proposal framed composite collisions as terrain and the quiet route as a thalweg.",
+      "evidence": "Both frozen targets rejected the tested Phi split; folded means ≈0.3300 and medians 1/3.",
+      "limit": "The exact endpoint uses complete sieve arithmetic. Local split, whole-path curvature and terminal singularity are separate claims.",
+      "refs": [
+        "sthalweg",
+        "pn41"
+      ],
+      "world": {
+        "x": 270,
+        "y": -100,
+        "z": 425,
+        "note": "A local survivor-path view. This display height is not a validated parent-child rung assignment."
+      }
+    },
+    {
+      "id": "completion",
+      "label": "Terminal / new source",
+      "subtitle": "PN42 · the proposed next bridge",
+      "group": "prediction",
+      "x": 845,
+      "y": 620,
+      "status": "open",
+      "identity": "The proposed completed multiplicative parent viewed across its boundary, then the prime as a new factor source.",
+      "cut": "Lateral contact and vertical completion are proposed directional readings of one event.",
+      "orientation": "Lateral ridge 1; vertical 2→0 completion; next role begins as a source. These assignments remain conceptual here.",
+      "operator": "Proposed: p̂=N+(2−a(N))/v(N)",
+      "meaning": "The next prime would be located by remaining phase distance, if phase, rate and dominant-child selection can be defined independently.",
+      "origin": "Dylan's final post-PN41 correction says a prime should not be flattened to just a ridge.",
+      "evidence": "PN42 preserves the intended geometry and the unresolved definitions. It records no successful forward test of this rule.",
+      "limit": "a(N), v(N), and a label-free dominant-child rule are missing. Existing child closure does not supply them automatically.",
+      "refs": [
+        "pn42",
+        "sthalweg"
+      ],
+      "world": {
+        "x": 195,
+        "y": 160,
+        "z": 430,
+        "note": "PN42 proposed boundary/new-source view. Its conceptual parent height does not validate the forward rule."
+      }
+    },
+    {
+      "id": "projection",
+      "label": "Two views, one traversal",
+      "subtitle": "continuous projected rulers",
+      "group": "lateral",
+      "x": 1065,
+      "y": 65,
+      "status": "open",
+      "identity": "One common traversal u viewed head-on and through a pentagonal angle.",
+      "cut": "Corrected PN36 intended projection; not the tested nearest-fivefold quantizer.",
+      "orientation": "Head-on S=2u, projected P=φu; the reversed view is 2−φu.",
+      "operator": "P(u)=2u cos(36°)=φu",
+      "meaning": "Changing the view changes the ruler reading while retaining the underlying traversal.",
+      "origin": "Dylan corrected the AI's nearest-vertex translation after PN36; the scope amendment keeps both records.",
+      "evidence": "The projection identity is exact. PN36's failed quantized locator did not test this corrected continuous object.",
+      "limit": "No independently defined prime-location event follows from this projection alone.",
+      "refs": [
+        "scope36",
+        "sscope"
+      ],
+      "world": {
+        "x": 465,
+        "y": 160,
+        "z": 75,
+        "note": "A view-comparison shelf only: no common measured parent hierarchy has been established for this operator."
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "integer--gate",
+      "a": "integer",
+      "b": "gate",
+      "label": "open one child's relation",
+      "kind": "exact",
+      "explanation": "At a fixed integer N, choose and retain a particular gate q; evaluate its modular phase.",
+      "refs": [
+        "pn17"
+      ]
+    },
+    {
+      "id": "gate--field",
+      "a": "gate",
+      "b": "field",
+      "label": "retain all required children",
+      "kind": "exact",
+      "explanation": "The full collision field combines the schedules of every gate required by the interval boundary.",
+      "refs": [
+        "pn17"
+      ]
+    },
+    {
+      "id": "gate--transport",
+      "a": "gate",
+      "b": "transport",
+      "label": "follow the same q",
+      "kind": "exact",
+      "explanation": "Keep q fixed across changing parent primes. The next gap advances the modular phase by 2g/q.",
+      "refs": [
+        "pn40"
+      ]
+    },
+    {
+      "id": "field--childmean",
+      "a": "field",
+      "b": "childmean",
+      "label": "compress; identities are lost",
+      "kind": "exact",
+      "explanation": "A mean can summarize the vector but cannot invert it. The parent-centering operation is many-to-one.",
+      "refs": [
+        "schild",
+        "pn38"
+      ]
+    },
+    {
+      "id": "childmean--transport",
+      "a": "childmean",
+      "b": "transport",
+      "label": "decompress the moving field",
+      "kind": "observed",
+      "explanation": "PN39 opened individual parents; PN40 followed the resulting bands. An almost fixed centroid does not imply static children.",
+      "refs": [
+        "pn39",
+        "pn40"
+      ]
+    },
+    {
+      "id": "integer--factor",
+      "a": "integer",
+      "b": "factor",
+      "label": "change to factor space",
+      "kind": "exact",
+      "explanation": "This changes the observable from modular phase to relative logarithmic factor position. It is not a unit conversion between identical coordinates.",
+      "refs": [
+        "s510"
+      ]
+    },
+    {
+      "id": "gate--coherence",
+      "a": "gate",
+      "b": "coherence",
+      "label": "align a declared child set",
+      "kind": "exact",
+      "explanation": "At 510 the four selected prime periods all divide the integer and have phase zero.",
+      "refs": [
+        "s510"
+      ]
+    },
+    {
+      "id": "factor--coherence",
+      "a": "factor",
+      "b": "coherence",
+      "label": "same 510; different readings",
+      "kind": "exact",
+      "explanation": "At 510, selected prime-factor positions sum to 2 while modular coherence is 1. No individual prime factor sits at the factor midpoint.",
+      "refs": [
+        "s510"
+      ]
+    },
+    {
+      "id": "integer--gap",
+      "a": "integer",
+      "b": "gap",
+      "label": "open the lateral neighbours",
+      "kind": "exact",
+      "explanation": "Requires a known prime and both neighbours. This adds information not present in the bare integer address.",
+      "refs": [
+        "sgaps"
+      ]
+    },
+    {
+      "id": "gap--contact",
+      "a": "gap",
+      "b": "contact",
+      "label": "wrap intervals as diameters",
+      "kind": "exact",
+      "explanation": "Using each adjacent gap as a diameter yields tangent circles at p. Keeping absolute scale preserves the two gaps.",
+      "refs": [
+        "pn9"
+      ]
+    },
+    {
+      "id": "gap--gapmean",
+      "a": "gap",
+      "b": "gapmean",
+      "label": "average across identities",
+      "kind": "observed",
+      "explanation": "The measured population nearly balances even though only 2.1178% of individual nodes have equal gaps.",
+      "refs": [
+        "sgaps"
+      ]
+    },
+    {
+      "id": "gapmean--childmean",
+      "a": "gapmean",
+      "b": "childmean",
+      "label": "compare grain effects",
+      "kind": "interpretation",
+      "explanation": "These are analogous losses under aggregation in different cuts, not interchangeable parent values or a proved conversion.",
+      "refs": [
+        "sgaps",
+        "schild"
+      ]
+    },
+    {
+      "id": "wheel--pair",
+      "a": "wheel",
+      "b": "pair",
+      "label": "open reflected lanes",
+      "kind": "exact",
+      "explanation": "Coprimality to M is preserved under r↔M−r, so the two lanes are related by an exact reflection.",
+      "refs": [
+        "pn23"
+      ]
+    },
+    {
+      "id": "pair--lift",
+      "a": "pair",
+      "b": "lift",
+      "label": "reconstruct the opposite child",
+      "kind": "exact",
+      "explanation": "The killed child-copy reflection is k_B=q−1−k_A. Reuse this law at each tested wheel lift.",
+      "refs": [
+        "pn23"
+      ]
+    },
+    {
+      "id": "lift--wheel",
+      "a": "lift",
+      "b": "wheel",
+      "label": "close the next wheel",
+      "kind": "exact",
+      "explanation": "Surviving child pairs form the next whole wheel at modulus Mq. This is a recursive operation, not chronological ordering of reports.",
+      "refs": [
+        "pn23"
+      ]
+    },
+    {
+      "id": "gate--lift",
+      "a": "gate",
+      "b": "lift",
+      "label": "add one new coprime gate",
+      "kind": "exact",
+      "explanation": "The new prime gate filters lifted copies. A gate identity and a killed-copy index are different objects.",
+      "refs": [
+        "pn23"
+      ]
+    },
+    {
+      "id": "field--locator",
+      "a": "field",
+      "b": "locator",
+      "label": "retain the lower band",
+      "kind": "exact",
+      "explanation": "PN26 divides the complete gate set at a cumulative-log half and retains the lower parent's full collision information.",
+      "refs": [
+        "pn26"
+      ]
+    },
+    {
+      "id": "locator--upper",
+      "a": "locator",
+      "b": "upper",
+      "label": "restore the omitted band",
+      "kind": "exact",
+      "explanation": "A and B are the two declared gate bands. Their density budget helps calibrate shortlist depth without resolving every candidate.",
+      "refs": [
+        "pn26",
+        "pn34"
+      ]
+    },
+    {
+      "id": "locator--handover",
+      "a": "locator",
+      "b": "handover",
+      "label": "follow changes of survivor",
+      "kind": "interpretation",
+      "explanation": "PN26 quiet-state lists and PN41 factor-gated paths offer related navigation views, with different frozen operators and no asserted identity of their scores.",
+      "refs": [
+        "pn26",
+        "pn41"
+      ]
+    },
+    {
+      "id": "field--handover",
+      "a": "field",
+      "b": "handover",
+      "label": "factor strikes change the route",
+      "kind": "exact",
+      "explanation": "The natural sieve gates determine which candidate survives each stage. Complete gate coverage resolves the endpoint.",
+      "refs": [
+        "pn41"
+      ]
+    },
+    {
+      "id": "handover--completion",
+      "a": "handover",
+      "b": "completion",
+      "label": "distinguish route and terminal",
+      "kind": "hypothesis",
+      "explanation": "The local handover split motivated, but did not validate, PN42's terminal-phase proposal.",
+      "refs": [
+        "sthalweg",
+        "pn42"
+      ]
+    },
+    {
+      "id": "completion--gate",
+      "a": "completion",
+      "b": "gate",
+      "label": "prime becomes a new source",
+      "kind": "hypothesis",
+      "explanation": "A prime acts as a factor gate for later integers arithmetically; interpreting that as a completed sphere's 2→0 boundary is the PN42 proposal.",
+      "refs": [
+        "pn42"
+      ]
+    },
+    {
+      "id": "projection--contact",
+      "a": "projection",
+      "b": "contact",
+      "label": "check which view was measured",
+      "kind": "interpretation",
+      "explanation": "Both require a declared viewing operator. This is a comparison of measurement practice, not a derived equality of prime observables.",
+      "refs": [
+        "pn9",
+        "scope36"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "children",
+      "title": "Follow a child",
+      "nodes": [
+        "integer",
+        "gate",
+        "field",
+        "childmean",
+        "transport"
+      ],
+      "text": "Start at one number. Open a child gate, retain its identity, then follow it through changing parents. Compare the full field with the compressed parent."
+    },
+    {
+      "id": "neighbours",
+      "title": "Across neighbouring primes",
+      "nodes": [
+        "integer",
+        "gap",
+        "contact",
+        "gapmean",
+        "childmean"
+      ],
+      "text": "Move sideways into the two gap identities. Keep the lateral population mean separate from the internal factor-child mean."
+    },
+    {
+      "id": "recursive",
+      "title": "Through a recursive lift",
+      "nodes": [
+        "wheel",
+        "pair",
+        "lift",
+        "gate"
+      ],
+      "text": "Open a wheel, recover its opposite lanes, then add one new gate. The same reflection rule reconstructs the next wheel."
+    },
+    {
+      "id": "ridge",
+      "title": "Different ridge readings",
+      "nodes": [
+        "gate",
+        "factor",
+        "coherence",
+        "childmean",
+        "gap",
+        "gapmean"
+      ],
+      "text": "Ask what coordinate produced the ridge. Synchronization, a factor midpoint, a gap balance and an average of children are distinct addresses."
+    },
+    {
+      "id": "prediction",
+      "title": "Toward the next prime",
+      "nodes": [
+        "integer",
+        "field",
+        "locator",
+        "upper",
+        "handover",
+        "completion",
+        "gate"
+      ],
+      "text": "The retained child web can locate survivors. Follow what is kept, what the lower parent omits, and the precise definitions still missing from PN42."
+    },
+    {
+      "id": "all",
+      "title": "Whole chart",
+      "nodes": [],
+      "text": "All selected views together. Select any node or connection to inspect its relational address and supporting record. Positions are schematic."
+    }
+  ],
+  "history": [
+    {
+      "title": "A relation transfers to a new wheel",
+      "tag": "PN1G · frozen transfer",
+      "node": "wheel",
+      "body": "The residual relation shape, contraction and ordering of increasingly detailed descriptions passed six registered checks at prime 29. Raw gaps still carried more predictive information than compressed ARA position.",
+      "refs": [
+        "pn1g"
+      ]
+    },
+    {
+      "title": "Wrap the gap, then preserve its scale",
+      "tag": "PN7B → PN9",
+      "node": "contact",
+      "body": "The tangent-circle construction is exact. Its first primary fine-grain transfer failed; changing the grain changed the result. The map must keep both shape and scale visible.",
+      "refs": [
+        "pn9",
+        "sgaps"
+      ]
+    },
+    {
+      "title": "A complete child is more than a label",
+      "tag": "PN17 → PN20/21 → PN23/26",
+      "node": "locator",
+      "body": "Full child fields recovered primes; two tested two-child shortcuts did not. Exact anti-pair reconstruction and the complete lower-parent locator succeeded in narrower, recorded senses.",
+      "refs": [
+        "capstone",
+        "pn17",
+        "pn23",
+        "pn26"
+      ]
+    },
+    {
+      "title": "Correct the object without erasing the result",
+      "tag": "PN36 · scope amendment",
+      "node": "projection",
+      "body": "The AI tested a nearest-fivefold quantizer. Dylan meant a continuous projected ruler. The failed frozen result remains about the quantizer; the intended continuous prime-locator claim remains untested.",
+      "refs": [
+        "scope36",
+        "sscope"
+      ]
+    },
+    {
+      "title": "Open the hidden child asymmetry",
+      "tag": "PN37 → PN38/39",
+      "node": "childmean",
+      "body": "Dylan challenged the near-1 whole reading. The complete child field exposed strong asymmetry; changing histogram resolution also exposed a compulsory 2/B occupancy mean.",
+      "refs": [
+        "schild",
+        "pn37",
+        "pn38",
+        "pn39"
+      ]
+    },
+    {
+      "title": "A visual trace becomes an exact transport rule",
+      "tag": "PN39 → PN40",
+      "node": "transport",
+      "body": "The report records Dylan spotting diagonal bands before fitting. The same-file continuation retained structure, and modular phase transport supplied a mechanism. No unseen-prime forecast was established.",
+      "refs": [
+        "pn39",
+        "pn40"
+      ]
+    },
+    {
+      "title": "Follow the valley, then name the terminal",
+      "tag": "PN41 → PN42",
+      "node": "completion",
+      "body": "The tested local Phi split failed. Dylan then clarified the completed parent / new-source reading. PN42 preserves that proposal with its missing phase, rate and dominant-child rule explicitly unresolved.",
+      "refs": [
+        "sthalweg",
+        "pn41",
+        "pn42"
+      ]
+    }
+  ],
+  "examples": {
+    "pairs": {
+      "title": "Three child pairs, one parent reading",
+      "refs": [
+        "pn23"
+      ],
+      "description": "PN23's smallest worked lift: M=14, new gate q=3. Switch the retained lane pair. The children change, but the exact pair mean stays at 1.",
+      "rows": [
+        {
+          "pair": "1 ↔ 13",
+          "a": 1,
+          "b": 1
+        },
+        {
+          "pair": "3 ↔ 11",
+          "a": 0,
+          "b": 2
+        },
+        {
+          "pair": "5 ↔ 9",
+          "a": 2,
+          "b": 0
+        }
+      ]
+    },
+    "alignment": {
+      "title": "510: shared event, distinct child positions",
+      "refs": [
+        "s510"
+      ],
+      "description": "A selected four-child example from the record. All four modular phases are zero here. Their factor-space positions are different; each reflected pair closes at 2.",
+      "N": 510,
+      "gates": [
+        2,
+        3,
+        5,
+        17
+      ],
+      "partners": [
+        255,
+        170,
+        102,
+        30
+      ]
+    }
+  },
+  "hierarchy": [
+    {
+      "parent": "integer",
+      "child": "gate",
+      "refs": [
+        "schild",
+        "pn17"
+      ]
+    },
+    {
+      "parent": "field",
+      "child": "gate",
+      "refs": [
+        "pn17"
+      ]
+    },
+    {
+      "parent": "childmean",
+      "child": "gate",
+      "refs": [
+        "schild"
+      ]
+    },
+    {
+      "parent": "gapmean",
+      "child": "gap",
+      "refs": [
+        "sgaps"
+      ]
+    },
+    {
+      "parent": "wheel",
+      "child": "pair",
+      "refs": [
+        "pn23"
+      ]
+    },
+    {
+      "parent": "lift",
+      "child": "wheel",
+      "refs": [
+        "pn23"
+      ]
+    },
+    {
+      "parent": "field",
+      "child": "locator",
+      "refs": [
+        "pn26"
+      ]
+    },
+    {
+      "parent": "field",
+      "child": "upper",
+      "refs": [
+        "pn26"
+      ]
+    }
+  ]
+};
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const byId=Object.fromEntries(DATA.nodes.map(n=>[n.id,n]));
+const byEdge=Object.fromEntries(DATA.edges.map(e=>[e.id,e]));
+const labels={exact:'Exact construction',observed:'Recorded observation',mixed:'Construction + bounded test',open:'Open proposed bridge'};
+const colors={exact:'var(--exact)',observed:'var(--observed)',mixed:'var(--mixed)',open:'var(--open)'};
+let routeId='children',selected='integer',selectionKind='node',view={x:0,y:0,w:1000,h:700},drag=null;
+let viewMode='3d';
+const scene=createPrimeScene($('canvas3d'),$('labels3d'),id=>selectNode(id),id=>selectEdge(id),message=>{$('camerastatus').textContent=message;});
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function refs(keys){return [...new Set(keys)].map(k=>`<button class="sourcebtn" data-source="${esc(k)}">${esc(DATA.sources[k].title)}</button>`).join('');}
+function svg(tag,attrs={},parent){const el=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));if(parent)parent.appendChild(el);return el;}
+function txt(parent,x,y,value,cls=''){const t=svg('text',{x,y,'text-anchor':'middle',class:cls},parent);t.textContent=value;return t;}
+function currentNodes(){const ids=DATA.routes.find(r=>r.id===routeId).nodes;return DATA.nodes.filter(n=>!ids.length||ids.includes(n.id));}
+function paintView(){
+ $('chart').setAttribute('viewBox',`${view.x} ${view.y} ${view.w} ${view.h}`);
+ const scale=$('chart').getBoundingClientRect().width/view.w;
+ document.querySelectorAll('.graphnode text').forEach(el=>{
+  const secondary=el.classList.contains('sub');
+  el.style.fontSize=Math.max(secondary?14:19,(secondary?11:13)/scale)+'px';
+  // A fitted overview keeps the identity names; zooming reveals their subtitles.
+  el.style.display=secondary&&scale<.77?'none':'';
+ });
+}
+function fit(){if(viewMode==='3d'){scene.fit();return;}const ns=currentNodes(),left=Math.min(...ns.map(n=>n.x))-125,right=Math.max(...ns.map(n=>n.x))+125,top=Math.min(...ns.map(n=>n.y))-72,bottom=Math.max(...ns.map(n=>n.y))+100;const box=$('chart').getBoundingClientRect(),aspect=box.width/(box.height||590);let w=right-left,h=bottom-top;if(w/h>aspect)h=w/aspect;else w=h*aspect;view={x:(left+right-w)/2,y:(top+bottom-h)/2,w,h};paintView();}
+function zoom(f){if(viewMode==='3d'){scene.zoom(1/f);return;}const w=Math.min(3000,Math.max(240,view.w*f)),h=w*view.h/view.w;view={x:view.x+(view.w-w)/2,y:view.y+(view.h-h)/2,w,h};paintView();}
+function renderMap(refit=false){
+ if(viewMode==='3d'){scene.setData(currentNodes(),DATA.edges,selectionKind,selected);if(refit)scene.fit();else scene.draw();return;}
+ const world=$('world');world.replaceChildren();const nodes=currentNodes(),visible=new Set(nodes.map(n=>n.id));
+ const links=DATA.edges.filter(e=>visible.has(e.a)&&visible.has(e.b));
+ const neighbors=new Set([selected]);if(selectionKind==='node')links.filter(e=>e.a===selected||e.b===selected).forEach(e=>{neighbors.add(e.a);neighbors.add(e.b);});else if(byEdge[selected]){neighbors.add(byEdge[selected].a);neighbors.add(byEdge[selected].b);}
+ links.forEach((e,i)=>{const a=byId[e.a],b=byId[e.b],active=selectionKind==='edge'?selected===e.id:e.a===selected||e.b===selected;const g=svg('g',{class:`edge ${e.kind} ${active?'selected':'dim'}`,role:'button',tabindex:0,'aria-label':e.label},world);const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1,bend=18*((i%2)?1:-1);const d=`M ${a.x} ${a.y} Q ${(a.x+b.x)/2-dy/len*bend} ${(a.y+b.y)/2+dx/len*bend} ${b.x} ${b.y}`;svg('path',{d,class:'visible'},g);svg('path',{d,class:'hit'},g);g.addEventListener('click',()=>selectEdge(e.id));g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();selectEdge(e.id);}});});
+ nodes.forEach(n=>{const isSelected=selectionKind==='node'&&selected===n.id;const g=svg('g',{class:`graphnode ${isSelected?'selected':''} ${neighbors.has(n.id)?'':'dim'}`,transform:`translate(${n.x} ${n.y})`,role:'button',tabindex:0,'aria-label':`${n.label}: ${n.subtitle}`},world);svg('circle',{r:35,class:'nodehalo'},g);svg('circle',{r:20,fill:'none',stroke:colors[n.status],'stroke-width':1,opacity:.5},g);svg('circle',{r:5,fill:colors[n.status]},g);txt(g,0,62,n.label);txt(g,0,84,n.subtitle,'sub');g.addEventListener('click',()=>selectNode(n.id));g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();selectNode(n.id);}});});
+ if(refit)fit();else paintView();
+}
+function nodePanel(n){
+ const neighbours=DATA.edges.filter(e=>e.a===n.id||e.b===n.id);
+ $('inspector').innerHTML=`<div class="kicker">Selected identity / cut</div><h2>${esc(n.label)}</h2><div class="status ${n.status}">${labels[n.status]}</div><p class="lead">${esc(n.meaning)}</p><p class="math">${esc(n.operator)}</p><dl class="facts"><dt>Who is being followed?</dt><dd>${esc(n.identity)}</dd><dt>Where is the cut?</dt><dd>${esc(n.cut)}</dd><dt>Direction and local roles</dt><dd>${esc(n.orientation)}</dd></dl><div class="evidence"><h3>How this address was assigned</h3><p class="facts">${esc(n.origin)}</p><h3>What the record establishes</h3><p class="facts">${esc(n.evidence)}</p><h3>What this view leaves unresolved</h3><p class="facts">${esc(n.limit)}</p>${refs(n.refs)}</div><h3>Follow a connection</h3><div class="connectionlist">${neighbours.map(e=>`<button data-edge="${e.id}">${esc(byId[e.a===n.id?e.b:e.a].label)}<br><span class="small">${esc(e.label)}</span></button>`).join('')}</div>`;
+}
+function selectNode(id,ensureVisible=false){if(ensureVisible&&!currentNodes().some(n=>n.id===id)){routeId='all';setRouteButtons();}selected=id;selectionKind='node';$('nodepicker').value=id;nodePanel(byId[id]);$('inspector').querySelector('.facts').insertAdjacentHTML('beforeend',`<dt>3D placement</dt><dd>${esc(byId[id].world.note)}</dd>`);renderMap(ensureVisible);}
+function selectEdge(id){const e=byEdge[id];let refit=false;if(!currentNodes().some(n=>n.id===e.a)||!currentNodes().some(n=>n.id===e.b)){routeId='all';setRouteButtons();refit=true;}selected=id;selectionKind='edge';$('inspector').innerHTML=`<div class="kicker">Selected relationship</div><h2>${esc(e.label)}</h2><p class="small">${esc(e.kind==='exact'?'Exact relation':e.kind==='observed'?'Recorded association':e.kind==='hypothesis'?'Proposed bridge':'Interpretive comparison')}</p><p class="lead">${esc(e.explanation)}</p><div class="connectionlist"><button data-node="${e.a}">${esc(byId[e.a].label)} · open address</button><button data-node="${e.b}">${esc(byId[e.b].label)} · open address</button></div><h3>Source of the connection</h3>${refs(e.refs)}<p class="small">This line records the relation described above. It has no numerical coupling strength or physical distance assigned.</p>`;renderMap(refit);}
+function setRouteButtons(){$('routes').innerHTML=DATA.routes.map(r=>`<button data-route="${r.id}" aria-pressed="${r.id===routeId}">${esc(r.title)}</button>`).join('');$('routeintro').textContent=DATA.routes.find(r=>r.id===routeId).text;}
+function selectRoute(id){routeId=id;setRouteButtons();const nodes=currentNodes();if(selectionKind!=='node'||!nodes.some(n=>n.id===selected)){selected=nodes[0].id;selectionKind='node';}selectNode(selected);fit();}
+function page(id){document.querySelectorAll('[data-page]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.page===id)));['map','examples','history','sources'].forEach(p=>$('page-'+p).hidden=p!==id);if(id==='map')fit();}
+function setView(mode){viewMode=mode;$('view3d').setAttribute('aria-pressed',String(mode==='3d'));$('view2d').setAttribute('aria-pressed',String(mode==='2d'));$('scene3d').hidden=mode!=='3d';$('chart').toggleAttribute('hidden',mode!=='2d');$('cameratools').hidden=mode!=='3d';$('camerastatus').hidden=mode!=='3d';$('levelnote').hidden=mode!=='3d';$('mapfoot').textContent=mode==='3d'?'Drag to rotate · Shift-drag to pan · scroll or + / − to zoom. Heights show local composition; no measured coupling strength or universal rung spacing is assigned.':'Schematic positions · circle size and distance carry no measured strength or scale. Drag to pan; use + / − to inspect.';renderMap(true);}
+function openSource(id){const s=DATA.sources[id];$('sourcekind').textContent=s.kind;$('sourcetitle').textContent=s.title;$('sourcelink').href=s.href;$('sourcelocation').textContent=`${s.path} · excerpt begins at line ${s.line}`;$('sourceexcerpt').textContent=s.excerpt.split('\n').map((line,i)=>String(s.line+i).padStart(4)+'  '+line).join('\n');$('sourcehash').textContent='Source SHA-256 at build: '+s.sha256;$('sourcedialog').showModal();}
+function examples(){
+ const p=DATA.examples.pairs;$('pairtitle').textContent=p.title;$('pairdesc').textContent=p.description;$('pairpicker').innerHTML=p.rows.map((r,i)=>`<option value="${i}">${r.pair}</option>`).join('');$('pairrefs').innerHTML=refs(p.refs);drawPair();
+ const a=DATA.examples.alignment;$('alignmenttitle').textContent=a.title;$('alignmentdesc').textContent=a.description;$('alignmentrefs').innerHTML=refs(a.refs);const s=$('alignmentsvg');s.replaceChildren();
+ a.gates.forEach((q,i)=>{const cx=69+i*133;svg('circle',{cx,cy:94,r:45,fill:'none',stroke:'var(--border)','stroke-width':2},s);svg('line',{x1:cx,y1:94,x2:cx+45,y2:94,stroke:'var(--observed)','stroke-width':2},s);svg('circle',{cx:cx+45,cy:94,r:6,fill:'var(--observed)'},s);txt(s,cx,99,'q = '+q);txt(s,cx,159,'phase 0');txt(s,cx,184,'period '+q,'tick');});txt(s,270,216,'Selected cycles align together at N = 510');
+ $('factortable').innerHTML=a.gates.map((q,i)=>{const x=2*Math.log(q)/Math.log(a.N);return `<tr><td>${q}</td><td>${x.toFixed(6)}</td><td>${a.partners[i]}</td><td>${(2-x).toFixed(6)}</td></tr>`;}).join('');
+}
+function drawPair(){const p=DATA.examples.pairs.rows[Number($('pairpicker').value)||0],s=$('pairsvg');s.replaceChildren();[['Child A',p.a,45,'var(--exact)'],['Child B',p.b,115,'var(--mixed)'],['Parent mean',(p.a+p.b)/2,185,'var(--observed)']].forEach(([label,val,y,col])=>{svg('line',{x1:125,y1:y,x2:505,y2:y,stroke:'var(--border)','stroke-width':2},s);const title=svg('text',{x:5,y:y+5},s);title.textContent=label;[0,1,2].forEach(t=>txt(s,125+190*t,y+27,String(t),'tick'));svg('circle',{cx:125+val*190,cy:y,r:8,fill:col},s);});$('pairreading').innerHTML=`Children <b>(${p.a}, ${p.b})</b> → parent mean <b>1</b>. ${p.a===p.b?'Here the children also sit individually at the ridge.':'Here the children sit at opposing ends; the same parent reading hides their asymmetry.'}`;}
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.page)page(b.dataset.page);if(b.dataset.route)selectRoute(b.dataset.route);if(b.dataset.source)openSource(b.dataset.source);if(b.dataset.node){page('map');selectNode(b.dataset.node,true);}if(b.dataset.edge)selectEdge(b.dataset.edge);});
+$('nodepicker').addEventListener('change',e=>selectNode(e.target.value,true));$('pairpicker').addEventListener('change',drawPair);$('fit').addEventListener('click',fit);$('zoomin').addEventListener('click',()=>zoom(.8));$('zoomout').addEventListener('click',()=>zoom(1.25));$('closesource').addEventListener('click',()=>$('sourcedialog').close());
+$('view3d').addEventListener('click',()=>setView('3d'));$('view2d').addEventListener('click',()=>setView('2d'));$('turnleft').addEventListener('click',()=>scene.orbit(-Math.PI/8,0));$('turnright').addEventListener('click',()=>scene.orbit(Math.PI/8,0));$('tiltup').addEventListener('click',()=>scene.orbit(0,.2));$('tiltdown').addEventListener('click',()=>scene.orbit(0,-.2));$('front3d').addEventListener('click',()=>scene.front());$('top3d').addEventListener('click',()=>scene.top());$('home3d').addEventListener('click',()=>scene.home());
+const exitExpanded=document.createElement('button');exitExpanded.className='exit-expanded';exitExpanded.textContent='Return to chart';exitExpanded.addEventListener('click',()=>document.exitFullscreen());$('mapframe').appendChild(exitExpanded);
+$('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('mapframe').requestFullscreen();}catch(e){$('mapfoot').textContent='Expand is unavailable in this browser. Drag, zoom and the camera controls remain available.';}});document.addEventListener('fullscreenchange',()=>{fit();});
+$('chart').addEventListener('pointerdown',ev=>{if(ev.target.closest('.graphnode,.edge'))return;drag={x:ev.clientX,y:ev.clientY,v:{...view}};$('chart').setPointerCapture(ev.pointerId);});
+$('chart').addEventListener('pointermove',ev=>{if(!drag)return;const rect=$('chart').getBoundingClientRect();view.x=drag.v.x-(ev.clientX-drag.x)*view.w/rect.width;view.y=drag.v.y-(ev.clientY-drag.y)*view.h/rect.height;paintView();});['pointerup','pointercancel'].forEach(name=>$('chart').addEventListener(name,()=>{drag=null;}));
+$('counts').textContent=`${DATA.nodes.length} addresses · ${DATA.edges.length} relations`;
+$('nodepicker').innerHTML=DATA.nodes.map(n=>`<option value="${n.id}">${esc(n.label)}</option>`).join('');
+$('history').innerHTML=DATA.history.map(h=>`<article class="event"><div class="kicker">${esc(h.tag)}</div><h3>${esc(h.title)}</h3><p>${esc(h.body)}</p><button class="jump" data-node="${h.node}">Locate on chart</button>${refs(h.refs)}</article>`).join('');
+$('sources').innerHTML=Object.entries(DATA.sources).map(([key,s])=>`<article class="sourcerow"><div class="kicker">${esc(s.kind)}</div>${refs([key])}<p>${esc(s.path)}<br>Source anchor: line ${s.line}</p></article>`).join('');
+examples();setRouteButtons();selectNode('integer');requestAnimationFrame(fit);
+let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(!$('page-map').hidden)fit();},150);});
+</script>
+</body>
+</html>

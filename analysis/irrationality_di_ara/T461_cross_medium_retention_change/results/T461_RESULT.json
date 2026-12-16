@@ -1,0 +1,87 @@
+{
+  "test": "T461",
+  "title": "Cross-medium retention\u2013change relation",
+  "generated_utc": "2026-08-30T02:38:09.748626+00:00",
+  "frozen_before_t461_results": true,
+  "parent_candidate": "Time as retained cross-slice relation R_AB",
+  "primary_empirical_medium": "prospective single-cell yeast lifespan",
+  "yeast_cells": 217,
+  "yeast_prefix_rows": 2131,
+  "yeast_mean_cell_mae_gain_relation_vs_additive": {
+    "external": 0.00846072728137954,
+    "holdout": -0.013102623267763125
+  },
+  "quasar_selector_summary": [
+    {
+      "selector": "change_b",
+      "median_published_error_days": 1.7,
+      "median_holdout_improvement_pct": 11.356590630894388,
+      "branches_beating_zero": 7
+    },
+    {
+      "selector": "connection_a",
+      "median_published_error_days": 1.6999999999999997,
+      "median_holdout_improvement_pct": 11.040938798710421,
+      "branches_beating_zero": 7
+    },
+    {
+      "selector": "relation_rab",
+      "median_published_error_days": 1.7000000000000022,
+      "median_holdout_improvement_pct": 11.356590630894388,
+      "branches_beating_zero": 7
+    }
+  ],
+  "quasar_branches_with_abs_spearman_below_0_95": 2,
+  "quasar_branches": 8,
+  "quasar_published_regions_outside_frozen_eligibility": 3,
+  "quasar_bridge_validity": "support-truncated diagnostic only; not hypothesis evidence",
+  "gates_passed": 3,
+  "gates_total": 6,
+  "gate_results": [
+    {
+      "gate": "Y1",
+      "statement": "Relation R_AB improves both yeast holdout outcomes versus additive A+B",
+      "observed": -0.01597543307344651,
+      "threshold": 0.0,
+      "passed": false
+    },
+    {
+      "gate": "Y2",
+      "statement": "Relation R_AB improves both yeast external outcomes versus additive A+B",
+      "observed": 0.0008428767145325367,
+      "threshold": 0.0,
+      "passed": true
+    },
+    {
+      "gate": "Y3",
+      "statement": "At least 3 of 4 yeast comparisons have P(gain>0) >= 0.95",
+      "observed": 1.0,
+      "threshold": 3.0,
+      "passed": false
+    },
+    {
+      "gate": "Q1",
+      "statement": "Quasar joint selector median published-delay error is no worse than both single selectors",
+      "observed": 2.4424906541753444e-15,
+      "threshold": 0.0,
+      "passed": true
+    },
+    {
+      "gate": "Q2",
+      "statement": "Quasar joint selector median holdout gain is no worse than both single selectors",
+      "observed": 0.0,
+      "threshold": 0.0,
+      "passed": true
+    },
+    {
+      "gate": "I1",
+      "statement": "At least half of quasar branches have |Spearman| < 0.95",
+      "observed": 2.0,
+      "threshold": 4.0,
+      "passed": false
+    }
+  ],
+  "calibration_empirical_observations": 0,
+  "excluded_fly_transfer": "0/2 holdout flies",
+  "claim_boundary": "Tests whether an explicit within-medium state\u2013change relation adds information beyond its children and their additive union. It does not prove that Time is R_AB or pool raw coordinates across media."
+}

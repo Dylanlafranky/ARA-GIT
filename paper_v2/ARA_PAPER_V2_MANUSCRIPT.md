@@ -5,6 +5,8 @@
 Independent researcher  
 **Version:** Working manuscript for Version 2  
 **Date:** August 2026  
+**Working revision:** 19 September 2026 — perspective and application guide added
+
 **Status:** Preprint draft — final figure selection and external review remain pending
 
 ---
@@ -223,6 +225,31 @@ This seam crossing is not the same operation as the static chart reversal $x\map
 The term *singularity* is therefore identity-relative in ARA. It does not automatically mean an infinite curvature, divergent field or breakdown of an established physical equation. Domain-specific singularity claims must be tested in that domain.
 
 Fractal projection also separates parent and child meanings. A child can reach one of its own endpoints and contribute to a parent ridge without turning the parent's `1.0` coordinate into a same-rung endpoint. Likewise, physical resonance death—the complete dominance of one connection-like phase with no internally available reopening flow—is retained as a conditional hypothesis, not inferred from the normalized endpoint alone.
+
+### 3.6 One geometry, multiple perspectives and applications
+
+Within ARA's recursive model, the same geometric roles recur inside an identity, between neighbouring identities and across parent/child scales. Consequently, the **relational address of a measurement is part of its meaning**. A pole, ridge or phase label cannot be interpreted independently of the identity, rung, boundary, orientation, observable and observation window that produced it. The measuring instrument also participates in a relation with the measured identity; its boundary and resolution determine which of that identity's relations are accessible.
+
+“A different angle” can therefore mean several distinct operations: rotating a cut through the same identity, reversing its orientation, selecting another observable, moving to a child or parent, or following the identity over a longer history. A geometric rotation and a change of measurement instrument are not automatically the same mathematical transformation. Each application must show the connection between its readings.
+
+| View or application | What is being read | What must accompany the reading |
+|---|---|---|
+| Phase allocation at one cut | Relative expression of the declared A/B pair | Pole observables, normalization and native magnitude |
+| Traversal along a route | Progress of a named lineage from its source toward its terminal pole | Direction, reference point and relation to the allocation coordinate |
+| TE-ARA account | Participation in the complete selected identity | Boundary, named contributions and the common budget being partitioned |
+| Child viewed from its parent | A selected child expression in parent units | Child identity, parent identity, scale conversion and whether the value is a coordinate or a fraction |
+| Perpendicular state cuts | Two different aspects of the current relation | Both axis definitions and the rule connecting them to the same parent |
+| Ordered-history cut | How the continuing identity reached its current state | Identity tracking, sampling, metric and the retained route or closure history |
+
+For example, the allocation convention developed in Section 4.2 is $t_A=2-x$, $t_B=x$. Under that convention, $x=1.5$ means A allocation $0.5$ and B allocation $1.5$. If the same position is also used to mark an A lineage's progress from `0` toward `2`, that progress increases while the complementary A allocation decreases. Progress and remaining allocation are different readings. This bookkeeping example explains how apparently opposite descriptions can coexist; it does not establish that any particular physical lineage follows that update. A passage using “A-leading” must identify which reading it means.
+
+Changing rung requires the same care. Under the directional conversion in Section 5.2, a child endpoint $x_c=2$ gives the selected parent-facing contribution $c_{B\mid p}=1$. That `1` is a contribution in the parent account. It does not, by itself, say that the whole parent's coordinate is at its `1.0` ridge. The remaining parent relations must also be measured. Likewise, a multiplier of `0.5`, a projected coordinate of `0.5` and half of a total-`2` parent budget are not interchangeable quantities.
+
+Different scientific applications also give the same landmark different operational meanings. In the Gauss example, `1.0` means equal inward and outward flux magnitudes through a boundary. In the oscillator energy example, it means equal kinetic and potential energy. In the pendulum position cut, it marks the declared hanging-rest angle, through which the arm may be moving. These are distinct measurements of a shared relational form; none permits stillness or physical cancellation to be inferred from the number alone. Sections 9 and 10 state the corresponding instruments and evidence.
+
+A current position also does not generally determine whether the identity is approaching, remaining near or leaving that position. Ordered history and additional cuts may resolve those alternatives. The later [state/history interface calibration](../analysis/irrationality_path_calibration/T349_STATE_HISTORY_DI_ARA_INTERFACE_REPORT_2026-08-11.md) explicitly separates a contraction/expansion and orientation reading from an address/history/closure reading. Its synthetic calibration supports distinguishing the instruments; it does not establish a universal physical parent relationship between them.
+
+The practical rule is to retain the identity being followed and publish the transformation whenever the view changes. Differences between correctly declared cuts can be informative expressions of the proposed fractal geometry. Readings asserted to describe the same observable at the same address must still agree within their stated uncertainty. Explaining the perspectives makes both valid differences and actual inconsistencies visible.
 
 ## 4. TE-ARA, activity and contextual participation
 

@@ -1,0 +1,239 @@
+{
+  "test": "T468",
+  "status": "PASS",
+  "checks_passed": 20,
+  "checks_total": 20,
+  "checks": [
+    {
+      "check": "15 unique matched stages",
+      "passed": true,
+      "severity": "critical",
+      "evidence": {
+        "rows": 15,
+        "unique": 15
+      }
+    },
+    {
+      "check": "development/holdout split is 10/5",
+      "passed": true,
+      "severity": "critical",
+      "evidence": {
+        "development": 10,
+        "holdout": 5
+      }
+    },
+    {
+      "check": "primary threshold is 2 mm",
+      "passed": true,
+      "severity": "high",
+      "evidence": [
+        2.0
+      ]
+    },
+    {
+      "check": "boundary grain is unique stage-sector",
+      "passed": true,
+      "severity": "critical",
+      "evidence": {
+        "rows": 274,
+        "duplicate_keys": 0
+      }
+    },
+    {
+      "check": "boundary values are finite and positive",
+      "passed": true,
+      "severity": "critical",
+      "evidence": {
+        "min_m": 0.0943686951802309,
+        "max_m": 1.8072492666628528
+      }
+    },
+    {
+      "check": "harmonic fits cannot be underdetermined",
+      "passed": true,
+      "severity": "critical",
+      "evidence": {
+        "resolved_below_minimum": 0,
+        "unresolved_with_score": 0
+      }
+    },
+    {
+      "check": "resolved fit counts match result",
+      "passed": true,
+      "severity": "high",
+      "evidence": {
+        "order2": 9,
+        "order5": 5
+      }
+    },
+    {
+      "check": "rank correlations recompute",
+      "passed": true,
+      "severity": "critical",
+      "evidence": {
+        "radius": 0.6214285714285712,
+        "area": 0.7107142857142856
+      }
+    },
+    {
+      "check": "chronology permutation p recomputes",
+      "passed": true,
+      "severity": "critical",
+      "evidence": {
+        "recomputed": 0.03479304139172166,
+        "stored": 0.03479304139172166,
+        "draws": 5000
+      }
+    },
+    {
+      "check": "rotation permutation p recomputes",
+      "passed": true,
+      "severity": "critical",
+      "evidence": {
+        "recomputed": 0.04598467177607464,
+        "stored": 0.04598467177607464,
+        "draws": 3000
+      }
+    },
+    {
+      "check": "adjacent evidence uses at least 12 common sectors",
+      "passed": true,
+      "severity": "high",
+      "evidence": {
+        "eligible_transitions": 5,
+        "minimum_common": 14
+      }
+    },
+    {
+      "check": "eligible adjacent median recomputes",
+      "passed": true,
+      "severity": "high",
+      "evidence": {
+        "recomputed": 0.7307692307692307
+      }
+    },
+    {
+      "check": "best envelope model and improvement recompute",
+      "passed": true,
+      "severity": "critical",
+      "evidence": {
+        "best": "physical-time linear",
+        "improvement": 0.26250151142924405,
+        "baseline_rmse_m": 0.5608548429521641
+      }
+    },
+    {
+      "check": "all envelope models score five complete holdouts",
+      "passed": true,
+      "severity": "high",
+      "evidence": [
+        {
+          "model": "physical-time linear",
+          "holdout_rmse_m": 0.4136295989848098
+        },
+        {
+          "model": "logarithmic growth",
+          "holdout_rmse_m": 0.4140276564052496
+        },
+        {
+          "model": "square-root growth",
+          "holdout_rmse_m": 0.5023120035134344
+        },
+        {
+          "model": "saturating growth",
+          "holdout_rmse_m": 0.5251726912882634
+        },
+        {
+          "model": "no-growth baseline",
+          "holdout_rmse_m": 0.5608548429521641
+        }
+      ]
+    },
+    {
+      "check": "three frozen thresholds reported",
+      "passed": true,
+      "severity": "high",
+      "evidence": [
+        {
+          "threshold_mm": 1.0,
+          "radius_time_spearman": 0.0571428571428571,
+          "area_time_spearman": 0.4642857142857142,
+          "all_pairs_dominance": 0.5396760740961399,
+          "median_order2_nrmse": 0.1682821009674115,
+          "median_coverage_fraction": 0.3611111111111111
+        },
+        {
+          "threshold_mm": 2.0,
+          "radius_time_spearman": 0.6214285714285712,
+          "area_time_spearman": 0.7107142857142856,
+          "all_pairs_dominance": 0.6401121771681115,
+          "median_order2_nrmse": 0.1142005334721019,
+          "median_coverage_fraction": 0.2638888888888889
+        },
+        {
+          "threshold_mm": 5.0,
+          "radius_time_spearman": 0.7464285714285712,
+          "area_time_spearman": 0.6678571428571428,
+          "all_pairs_dominance": 0.7357832363714717,
+          "median_order2_nrmse": 0.0742208003053002,
+          "median_coverage_fraction": 0.1527777777777778
+        }
+      ]
+    },
+    {
+      "check": "primary sensitivity row matches headline",
+      "passed": true,
+      "severity": "high",
+      "evidence": {
+        "threshold_mm": 2.0,
+        "radius_time_spearman": 0.6214285714285712,
+        "area_time_spearman": 0.7107142857142856,
+        "all_pairs_dominance": 0.6401121771681115,
+        "median_order2_nrmse": 0.1142005334721019,
+        "median_coverage_fraction": 0.2638888888888889
+      }
+    },
+    {
+      "check": "parent control headline matches",
+      "passed": true,
+      "severity": "high",
+      "evidence": {
+        "anchor": "fixed parent (0,0)",
+        "median_circle_nrmse": 0.2030714255850952,
+        "cross_stage_coherence": 0.4602508102450247,
+        "all_pairs_dominance": 0.6401121771681115,
+        "median_coverage_fraction": 0.2537037037037037
+      }
+    },
+    {
+      "check": "coverage limitation remains visible",
+      "passed": true,
+      "severity": "high",
+      "evidence": {
+        "median_coverage": 0.2638888888888889,
+        "headline_support": false
+      }
+    },
+    {
+      "check": "cycle-level claim remains prohibited",
+      "passed": true,
+      "severity": "critical",
+      "evidence": {
+        "claim": false
+      }
+    },
+    {
+      "check": "source-QA harmonic amendment recorded",
+      "passed": true,
+      "severity": "high",
+      "evidence": "FROZEN_PROTOCOL.md contains the pre-report fit sufficiency amendment"
+    }
+  ],
+  "assessment": "Share with caveats",
+  "required_caveats": [
+    "The 15 DEMs are separate matched experiments, not repeat scans of one bed.",
+    "The fixed-parent boundary is a narrow angular wedge in many stages, not a complete observed circle.",
+    "The maturity ordering is threshold-sensitive at the shallow 1 mm boundary.",
+    "The order-five comparison is resolved for only five stages and remains descriptive."
+  ]
+}

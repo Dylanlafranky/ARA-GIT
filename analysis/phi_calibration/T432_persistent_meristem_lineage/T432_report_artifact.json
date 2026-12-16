@@ -1,0 +1,1231 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "T432 \u2014 Whole-Identity Meristem Generator",
+    "description": "Frozen ARA test of persistent meristem child lineages and exact Phi against named competitors.",
+    "generatedAt": "2026-08-25T03:59:24.921914+00:00",
+    "sources": [
+      {
+        "id": "src_zenodo",
+        "label": "Zenodo 3737795 \u2014 qDII-CLV3-PIN1-PI CZI series",
+        "href": "https://zenodo.org/records/3737795",
+        "query": {
+          "description": "Sixteen checksum-verified CZI volumes from four meristem identities at 0, 5, 10 and 14 hours.",
+          "filters": [
+            "qDII-CLV3-PIN1-PI files only",
+            "E35 development; E37 untouched transfer"
+          ],
+          "tables_used": [
+            "qDII-CLV3-PIN1-PI CZI volumes"
+          ]
+        }
+      },
+      {
+        "id": "src_study",
+        "label": "eLife source study \u2014 plant morphogenesis and primordium initiation",
+        "href": "https://elifesciences.org/articles/55832",
+        "query": {
+          "description": "Primary study associated with the imaging archive."
+        }
+      },
+      {
+        "id": "src_analysis",
+        "label": "T432 frozen protocol, extracted lineages, candidate scores and null controls",
+        "query": {
+          "engine": "Python",
+          "language": "python",
+          "sql": "from __future__ import annotations\n\nimport json\nfrom datetime import datetime, timezone\nfrom pathlib import Path\n\nimport pandas as pd\n\n\nROOT = Path(__file__).resolve().parent\n\n\ndef clean_records(frame: pd.DataFrame) -> list[dict]:\n    return json.loads(frame.where(pd.notna(frame), None).to_json(orient=\"records\"))\n\n\ndef main() -> None:\n    generated = datetime.now(timezone.utc).isoformat()\n    report_builder_code = Path(__file__).read_text(encoding=\"utf-8\")\n    scores = pd.read_csv(ROOT / \"T432_HOLDOUT_CANDIDATE_SCORES.csv\")\n    persistent = scores[scores.target_type == \"persistent\"].copy()\n    persistent[\"candidate_label\"] = persistent.candidate.replace({\n        \"sqrt2_minus_1\": \"sqrt(2)-1\",\n        \"exact_phi\": \"exact Phi\",\n        \"fibonacci_8_21\": \"Fibonacci 8/21\",\n        \"three_eighths\": \"3/8\",\n        \"one_over_e\": \"1/e\",\n        \"nearest_available_space\": \"nearest space\",\n        \"development_fitted\": \"E35 fitted 114.15 deg\",\n        \"half_turn\": \"half turn\",\n        \"quarter_turn\": \"quarter turn\",\n    })\n    rank14 = persistent[persistent.target_hour == 14][[\n        \"candidate\", \"candidate_label\", \"identity_balanced_score\", \"identity_balanced_angular_mae_deg\",\n        \"identity_balanced_radial_mae\", \"point_count\", \"rank\",\n    ]].sort_values(\"identity_balanced_score\")\n    rank14 = rank14.rename(columns={\"identity_balanced_score\": \"error_parent_radii\", \"identity_balanced_angular_mae_deg\": \"angular_mae_deg\", \"identity_balanced_radial_mae\": \"radial_mae_parent\"})\n\n    time_compare = persistent[[\"candidate\", \"candidate_label\", \"target_hour\", \"identity_balanced_score\", \"rank\", \"point_count\"]].copy()\n    time_compare = time_compare.rename(columns={\"identity_balanced_score\": \"error_parent_radii\"})\n    time_compare[\"target_label\"] = time_compare.target_hour.astype(str) + \" h\"\n\n    per_identity = pd.read_csv(ROOT / \"T432_HOLDOUT_PER_IDENTITY_SCORES.csv\")\n    keep = [\"sqrt2_minus_1\", \"exact_phi\", \"fibonacci_8_21\", \"three_eighths\", \"development_fitted\", \"quarter_turn\"]\n    per_identity = per_identity[per_identity.candidate.isin(keep)].copy()\n    per_identity[\"candidate_label\"] = per_identity.candidate.replace({\n        \"sqrt2_minus_1\": \"sqrt(2)-1\", \"exact_phi\": \"exact Phi\", \"fibonacci_8_21\": \"Fibonacci 8/21\",\n        \"three_eighths\": \"3/8\", \"development_fitted\": \"E35 fitted 114.15 deg\", \"quarter_turn\": \"quarter turn\",\n    })\n\n    controls = pd.read_csv(ROOT / \"T432_HOLDOUT_MECHANISM_CONTROLS.csv\")\n    pin = pd.read_csv(ROOT / \"T432_HOLDOUT_PIN1_TIME_SHUFFLE_CONTROL.csv\")\n    pin = pin.rename(columns={\"empirical_p_time_shuffle_as_good_or_better\": \"empirical_p_null_as_good_or_better\"})\n    pin[\"control\"] = \"PIN1 time shuffled\"\n    pin = pin[[\"candidate\", \"control\", \"empirical_p_null_as_good_or_better\"]]\n    control_plot = pd.concat([\n        controls[[\"candidate\", \"control\", \"empirical_p_null_as_good_or_better\"]], pin\n    ], ignore_index=True)\n    control_plot[\"candidate_label\"] = control_plot.candidate.replace({\"sqrt2_minus_1\": \"sqrt(2)-1\", \"exact_phi\": \"exact Phi\"})\n    control_plot[\"control_label\"] = control_plot.control.replace({\n        \"random_increment\": \"random increment\",\n        \"shuffled_persistent_ids\": \"shuffled lineage IDs\",\n        \"destroyed_phase_continuity\": \"destroyed phase\",\n        \"child_order_shuffled\": \"shuffled child order\",\n    })\n\n    new_child = pd.read_csv(ROOT / \"T432_HOLDOUT_CLEAR_NEW_CHILD_SCORES.csv\")\n    new_child = new_child[new_child.target_hour == 14].copy()\n    new_child[\"candidate_label\"] = new_child.candidate.replace({\n        \"nearest_available_space\": \"nearest space\", \"one_over_e\": \"1/e\", \"three_eighths\": \"3/8\",\n        \"fibonacci_8_21\": \"Fibonacci 8/21\", \"exact_phi\": \"exact Phi\", \"sqrt2_minus_1\": \"sqrt(2)-1\",\n        \"development_fitted\": \"E35 fitted 114.15 deg\", \"half_turn\": \"half turn\", \"quarter_turn\": \"quarter turn\",\n    })\n\n    qa_json = json.loads((ROOT / \"T432_HOLDOUT_PERSISTENT_PEAK_QA.json\").read_text(encoding=\"utf-8\"))\n    qa_rows = []\n    for identity, values in qa_json[\"identities\"].items():\n        qa_rows.append({\n            \"identity\": identity,\n            \"persistent_at_14\": values[\"persistent_at_14\"],\n            \"unambiguous_fraction\": values[\"unambiguous_fraction_scored_14\"],\n            \"parent_radius_min_px\": values[\"parent_radius_min_px\"],\n            \"parent_radius_max_px\": values[\"parent_radius_max_px\"],\n            \"boundary_at_search_ceiling\": values[\"parent_radius_max_px\"] >= 359,\n        })\n    qa = pd.DataFrame(qa_rows)\n\n    development = pd.read_csv(ROOT / \"T432_DEVELOPMENT_CANDIDATE_SCORES.csv\")\n    dev14 = development[(development.target_type == \"persistent\") & (development.target_hour == 14)].copy()\n    dev14 = dev14[[\"candidate\", \"identity_balanced_score\", \"rank\"]].rename(columns={\"identity_balanced_score\": \"error_parent_radii\"})\n    dev14[\"cohort\"] = \"E35 development\"\n    hold14 = rank14[[\"candidate\", \"error_parent_radii\", \"rank\"]].copy()\n    hold14[\"cohort\"] = \"E37 untouched\"\n    dev_holdout = pd.concat([dev14, hold14], ignore_index=True)\n    dev_holdout[\"candidate_label\"] = dev_holdout.candidate.replace(dict(zip(rank14.candidate, rank14.candidate_label)))\n\n    sources = [\n        {\n            \"id\": \"src_zenodo\",\n            \"label\": \"Zenodo 3737795 \u2014 qDII-CLV3-PIN1-PI CZI series\",\n            \"href\": \"https://zenodo.org/records/3737795\",\n            \"query\": {\n                \"description\": \"Sixteen checksum-verified CZI volumes from four meristem identities at 0, 5, 10 and 14 hours.\",\n                \"filters\": [\"qDII-CLV3-PIN1-PI files only\", \"E35 development; E37 untouched transfer\"],\n                \"tables_used\": [\"qDII-CLV3-PIN1-PI CZI volumes\"],\n            },\n        },\n        {\n            \"id\": \"src_study\",\n            \"label\": \"eLife source study \u2014 plant morphogenesis and primordium initiation\",\n            \"href\": \"https://elifesciences.org/articles/55832\",\n            \"query\": {\"description\": \"Primary study associated with the imaging archive.\"},\n        },\n        {\n            \"id\": \"src_analysis\",\n            \"label\": \"T432 frozen protocol, extracted lineages, candidate scores and null controls\",\n            \"query\": {\n                \"engine\": \"Python\",\n                \"language\": \"python\",\n                \"sql\": report_builder_code,\n                \"description\": \"Candidate-blind PI registration, PIN1-supported persistent lineage tracking, frozen generator scoring and 2,000-draw mechanism controls.\",\n                \"filters\": [\"ambiguous lineages excluded from primary scoring\", \"14 h primary target\", \"persistent identities balanced equally\"],\n                \"metric_definitions\": [\n                    \"Persistent score = mean Cartesian prediction error in parent-radius units, averaged within identity then across identities.\",\n                    \"New-child score = angular MAE because no causal early radial trajectory exists for a child first seen after 5 h.\",\n                    \"Empirical p = (1 + null draws scoring as well as or better than observed) / 2001.\",\n                ],\n                \"tables_used\": [\n                    \"T432_HOLDOUT_CANDIDATE_SCORES.csv\", \"T432_HOLDOUT_PREDICTED_POINTS.csv\",\n                    \"T432_HOLDOUT_MECHANISM_CONTROLS.csv\", \"T432_HOLDOUT_PIN1_TIME_SHUFFLE_CONTROL.csv\",\n                    \"T432_HOLDOUT_PERSISTENT_PEAK_QA.json\",\n                ],\n            },\n        },\n    ]\n\n    blocks = [\n        {\"id\": \"title\", \"type\": \"markdown\", \"body\": \"# T432 \u2014 Whole-Identity Meristem Generator\"},\n        {\"id\": \"summary\", \"type\": \"markdown\", \"sourceId\": \"src_analysis\", \"body\": \"## Technical summary\\n\\n**Exact Phi is not supported as the unique whole-identity generator in this test.** On the untouched E37 identities, `sqrt(2)-1` ranked first at both 10 h and 14 h; exact Phi ranked second. Exact Phi also failed the random-increment control (`p = 0.129`) and ranked fifth for the one clear new-child sector.\\n\\n**The stronger surviving result is ordered temporal structure, not a universal Phi constant.** Both leading irrational candidates beat shuffled lineage, destroyed-phase, shuffled-order and PIN1-time controls; reversing time changed the ranking. In ARA language, the complete parent retains an ordered child relation through time, but this dataset does not identify Phi as the sole handover spacing.\\n\\n**Verdict: structured but not Phi-specific, with an instrument limitation.** All 11 persistent holdout lineages were unambiguous, but the frozen E37 parent-radius detector reached its 359-pixel search ceiling in every frame. Angular results are usable; absolute radial and Cartesian scale should be treated as limited.\"},\n        {\"id\": \"finding_rank\", \"type\": \"markdown\", \"sourceId\": \"src_analysis\", \"body\": \"## The untouched transfer favours `sqrt(2)-1`, with Phi close but not first\\n\\nAt 14 h, `sqrt(2)-1` produced the lowest identity-balanced error at **0.478 parent radii**. Exact Phi followed at **0.528**, then Fibonacci 8/21 at **0.533**. Lower is better. The 10 h ordering was the same for the top three, so this is not a single-slice reversal.\"},\n        {\"id\": \"rank_chart_block\", \"type\": \"chart\", \"chartId\": \"rank14\"},\n        {\"id\": \"time_stability\", \"type\": \"markdown\", \"sourceId\": \"src_analysis\", \"body\": \"## Rank stability is real, but the fitted development rule does not transfer\\n\\nThe E35-fitted increment was **114.15 degrees** and ranked first on E35, yet only seventh on untouched E37 at both target times. That failure is scientifically useful: it rejects a broad fitted recurrence as a transferable explanation. Exact Phi transfers better than that fitted rule, but still loses to `sqrt(2)-1`.\"},\n        {\"id\": \"time_chart_block\", \"type\": \"chart\", \"chartId\": \"time_compare\"},\n        {\"id\": \"identity_split\", \"type\": \"markdown\", \"sourceId\": \"src_analysis\", \"body\": \"## The winner changes by biological identity\\n\\nE37-SAM5 is nearly tied among Phi, Fibonacci 8/21 and 3/8, while E37-SAM7 clearly favours `sqrt(2)-1`. The aggregate winner is therefore not a universal constant recovered independently in both identities. This directly fails the frozen requirement that exact Phi beat every competitor within each holdout identity.\"},\n        {\"id\": \"identity_chart_block\", \"type\": \"chart\", \"chartId\": \"identity14\"},\n        {\"id\": \"controls\", \"type\": \"markdown\", \"sourceId\": \"src_analysis\", \"body\": \"## Ordered lineage and phase matter more than the exact Phi label\\n\\nValues below **0.05** mean the native score beat that mechanism-breaking null. Exact Phi passes the lineage, phase, order and PIN1-time controls, but not the arbitrary-increment control. `sqrt(2)-1` passes all five. This supports a repeatable non-closing child sequence while weakening a Phi-specific interpretation.\"},\n        {\"id\": \"control_chart_block\", \"type\": \"chart\", \"chartId\": \"controls\"},\n        {\"id\": \"new_child\", \"type\": \"markdown\", \"sourceId\": \"src_analysis\", \"body\": \"## The only clear new child favours available space, not Phi\\n\\nOnly one newly appearing child persisted across 10 h and 14 h, so this target is underpowered. Its sector was closest to nearest-available-space (**3.4 degrees** error at 14 h); exact Phi was fifth (**24.9 degrees**). This is compatible with a distinction between preserving an established parent pattern and choosing the next open handover sector, but one event cannot establish that mechanism.\"},\n        {\"id\": \"new_child_chart_block\", \"type\": \"chart\", \"chartId\": \"new_child\"},\n        {\"id\": \"scope\", \"type\": \"markdown\", \"body\": \"## What was measured\\n\\n**Who:** four complete Arabidopsis shoot-apical meristems; E35-SAM4/SAM6 developed the instrument and E37-SAM5/SAM7 were untouched identity holdouts.\\n\\n**What:** one parent boundary plus persistent child/primordium identities, expressed as radial position and ordered angle around the same parent.\\n\\n**When:** 0 and 5 h set phase, handedness and radial motion; 10 h was validation and 14 h the primary future target.\\n\\n**Where:** PI supplied registration and lineage continuity, PIN1 supplied connection/orientation structure, and CLV3 crosschecked the parent centre.\\n\\n**Why:** T431 reconstructed anonymous children per frame; T432 tested whether a frozen asymmetric sequence preserves and predicts the complete identity through time.\\n\\n**How:** candidate-blind extraction and persistent matching were followed by exact Phi and eight frozen comparators.\"},\n        {\"id\": \"qa_intro\", \"type\": \"markdown\", \"sourceId\": \"src_analysis\", \"body\": \"## Lineage gates pass; the radial boundary is capped\\n\\nBoth E37 identities retained at least five persistent children through 14 h, and every scored lineage was unambiguous. The boundary radius, however, hit the detector's upper search edge in all holdout frames. Candidate ranking is driven mostly by angular error and remains stable under a 5-pixel centre perturbation, but the reported parent-radius magnitude is not a clean physical scale estimate.\"},\n        {\"id\": \"qa_table_block\", \"type\": \"table\", \"tableId\": \"qa\"},\n        {\"id\": \"method\", \"type\": \"markdown\", \"sourceId\": \"src_analysis\", \"body\": \"## Frozen design and validation\\n\\nThe protocol was hashed before target inspection. E35 alone set centre restrictions, parent/annulus detector thresholds, PI registration, lineage-link tolerances, ambiguity handling and the fitted comparator. E37 raw files were downloaded and checksum-verified but not extracted or opened until the extraction amendment was frozen.\\n\\nPrimary identity mapping used persistent lineage IDs; anonymous matching was not used for the headline. Null controls used seed `43220260825` and 2,000 draws. The PIN1-time control evaluated every one of the 24 channel-time permutations per identity before sampling the joint null.\"},\n        {\"id\": \"limitations\", \"type\": \"markdown\", \"body\": \"## Limitations that change the conclusion\\n\\n- Four frames are one short of the preferred six-frame chain.\\n- Only two development and two holdout identities are available.\\n- Same-time birth order is inferred radially, not observed continuously at initiation.\\n- The E37 parent-radius detector saturates at the frozen search ceiling, limiting radial/Cartesian interpretation.\\n- One clear new child is not enough for a stable handover-sector claim.\\n- The development and holdout winner differ, so no constant is field-ready from this test.\"},\n        {\"id\": \"next\", \"type\": \"markdown\", \"body\": \"## Recommended next test\\n\\nUse a longer meristem time series with at least six slices and directly annotated primordium initiation order, while keeping the candidate list and scoring frozen. Measure two targets separately: (1) persistence of the established whole-parent arrangement and (2) the sector of each genuinely new child. That would distinguish a stable non-closing storage geometry from a nearest-space handover rule without forcing them to be the same ARA cut.\"},\n        {\"id\": \"questions\", \"type\": \"markdown\", \"body\": \"## Further questions\\n\\n- Does `sqrt(2)-1` remain first when parent boundaries are segmented without a search ceiling?\\n- Is nearest-space consistently better for new-child insertion while irrational candidates better preserve existing lineages?\\n- Does direct birth timing remove the E35/E37 disagreement produced by radial tie-breaking?\\n- Which result replicates in an independent plant species or imaging laboratory?\"},\n    ]\n\n    artifact = {\n        \"surface\": \"report\",\n        \"manifest\": {\n            \"version\": 1,\n            \"surface\": \"report\",\n            \"title\": \"T432 \u2014 Whole-Identity Meristem Generator\",\n            \"description\": \"Frozen ARA test of persistent meristem child lineages and exact Phi against named competitors.\",\n            \"generatedAt\": generated,\n            \"sources\": sources,\n            \"blocks\": blocks,\n            \"charts\": [\n                {\n                    \"id\": \"rank14\", \"title\": \"Candidate error on the untouched 14 h holdout\", \"subtitle\": \"E37-SAM5 and E37-SAM7; 11 persistent children; lower error is better\", \"showDescription\": True,\n                    \"question\": \"Which frozen generator best predicts the 14 h whole-parent layout?\", \"rationale\": \"A sorted horizontal bar makes the candidate ranking and near-ties directly comparable.\",\n                    \"intent\": \"comparison\", \"type\": \"horizontalBar\", \"dataset\": \"rank14\", \"sourceId\": \"src_analysis\", \"layout\": \"full\",\n                    \"encodings\": {\"x\": {\"field\": \"candidate_label\", \"type\": \"nominal\", \"label\": \"Candidate\"}, \"y\": {\"field\": \"error_parent_radii\", \"type\": \"quantitative\", \"label\": \"Mean Cartesian error\", \"unit\": \"parent radii\"}, \"tooltip\": [{\"field\": \"rank\", \"label\": \"Rank\"}, {\"field\": \"angular_mae_deg\", \"label\": \"Angular MAE\", \"unit\": \"degrees\"}, {\"field\": \"point_count\", \"label\": \"Children\"}]},\n                    \"valueFormat\": \"number\", \"palette\": {\"kind\": \"categorical\", \"name\": \"blue\"}, \"settings\": {\"orientation\": \"horizontal\", \"sort\": \"ascending\", \"showValues\": True}, \"surface\": {\"surface\": \"explorer\", \"viewMode\": \"both\"},\n                },\n                {\n                    \"id\": \"time_compare\", \"title\": \"Candidate errors at 10 h and 14 h\", \"subtitle\": \"Untouched E37 persistent children; grouped target-time comparison\", \"showDescription\": True,\n                    \"question\": \"Does candidate ordering persist across both future slices?\", \"rationale\": \"Grouped bars are more honest than a two-point trend line.\",\n                    \"intent\": \"comparison\", \"type\": \"bar\", \"dataset\": \"time_compare\", \"sourceId\": \"src_analysis\", \"layout\": \"full\",\n                    \"encodings\": {\"x\": {\"field\": \"candidate_label\", \"type\": \"nominal\", \"label\": \"Candidate\"}, \"y\": {\"field\": \"error_parent_radii\", \"type\": \"quantitative\", \"label\": \"Mean Cartesian error\", \"unit\": \"parent radii\"}, \"color\": {\"field\": \"target_label\", \"type\": \"nominal\", \"label\": \"Target time\"}, \"tooltip\": [{\"field\": \"rank\", \"label\": \"Rank\"}, {\"field\": \"point_count\", \"label\": \"Children\"}]},\n                    \"valueFormat\": \"number\", \"palette\": {\"kind\": \"categorical\", \"name\": \"blue-orange\"}, \"legend\": {\"position\": \"bottom\", \"title\": \"Target time\"}, \"settings\": {\"groupMode\": \"grouped\"}, \"surface\": {\"surface\": \"explorer\", \"viewMode\": \"both\"},\n                },\n                {\n                    \"id\": \"identity14\", \"title\": \"Candidate error within each E37 identity\", \"subtitle\": \"14 h persistent-child score; selected candidates shown\", \"showDescription\": True,\n                    \"question\": \"Does one generator win separately in both biological identities?\", \"rationale\": \"Grouped bars expose the identity-level disagreement hidden by the aggregate.\",\n                    \"intent\": \"comparison\", \"type\": \"bar\", \"dataset\": \"per_identity\", \"sourceId\": \"src_analysis\", \"layout\": \"full\",\n                    \"encodings\": {\"x\": {\"field\": \"candidate_label\", \"type\": \"nominal\", \"label\": \"Candidate\"}, \"y\": {\"field\": \"mean_cartesian_error_parent\", \"type\": \"quantitative\", \"label\": \"Mean error\", \"unit\": \"parent radii\"}, \"color\": {\"field\": \"identity\", \"type\": \"nominal\", \"label\": \"Identity\"}},\n                    \"valueFormat\": \"number\", \"palette\": {\"kind\": \"categorical\", \"name\": \"blue-orange\"}, \"legend\": {\"position\": \"bottom\", \"title\": \"Identity\"}, \"settings\": {\"groupMode\": \"grouped\"}, \"surface\": {\"surface\": \"explorer\", \"viewMode\": \"both\"},\n                },\n                {\n                    \"id\": \"controls\", \"title\": \"Empirical p-values for mechanism-breaking controls\", \"subtitle\": \"2,000 draws per stochastic control; values below 0.05 pass\", \"showDescription\": True,\n                    \"question\": \"Do the leading candidates beat destroyed lineage, phase, order and channel-time structure?\", \"rationale\": \"Grouped bars against a fixed 0.05 reference show which gates pass.\",\n                    \"intent\": \"comparison\", \"type\": \"bar\", \"dataset\": \"controls\", \"sourceId\": \"src_analysis\", \"layout\": \"full\",\n                    \"encodings\": {\"x\": {\"field\": \"control_label\", \"type\": \"nominal\", \"label\": \"Control\"}, \"y\": {\"field\": \"empirical_p_null_as_good_or_better\", \"type\": \"quantitative\", \"label\": \"Empirical p\"}, \"color\": {\"field\": \"candidate_label\", \"type\": \"nominal\", \"label\": \"Candidate\"}},\n                    \"referenceLines\": [{\"axis\": \"y\", \"value\": 0.05, \"label\": \"frozen gate 0.05\", \"color\": \"neutral\", \"lineStyle\": \"dashed\"}], \"valueFormat\": \"number\", \"palette\": {\"kind\": \"categorical\", \"name\": \"blue-orange\"}, \"legend\": {\"position\": \"bottom\", \"title\": \"Candidate\"}, \"settings\": {\"groupMode\": \"grouped\"}, \"surface\": {\"surface\": \"explorer\", \"viewMode\": \"both\"},\n                },\n                {\n                    \"id\": \"new_child\", \"title\": \"Angular error for the one clear new child\", \"subtitle\": \"E37-SAM7 at 14 h; lower degrees are better; n = 1\", \"showDescription\": True,\n                    \"question\": \"Which frozen rule best predicts the new-child sector?\", \"rationale\": \"A sorted bar is appropriate for a single underpowered but exact comparison.\",\n                    \"intent\": \"comparison\", \"type\": \"horizontalBar\", \"dataset\": \"new_child\", \"sourceId\": \"src_analysis\", \"layout\": \"full\",\n                    \"encodings\": {\"x\": {\"field\": \"candidate_label\", \"type\": \"nominal\", \"label\": \"Candidate\"}, \"y\": {\"field\": \"identity_balanced_angular_mae_deg\", \"type\": \"quantitative\", \"label\": \"Angular error\", \"unit\": \"degrees\"}},\n                    \"valueFormat\": \"number\", \"palette\": {\"kind\": \"categorical\", \"name\": \"yellow\"}, \"settings\": {\"orientation\": \"horizontal\", \"sort\": \"ascending\", \"showValues\": True}, \"surface\": {\"surface\": \"explorer\", \"viewMode\": \"both\"},\n                },\n            ],\n            \"tables\": [\n                {\n                    \"id\": \"qa\", \"title\": \"Holdout lineage and boundary quality\", \"subtitle\": \"14 h persistence and entire-lineage ambiguity checks by identity\", \"showDescription\": True,\n                    \"dataset\": \"qa\", \"sourceId\": \"src_analysis\", \"layout\": \"full\", \"density\": \"spacious\",\n                    \"defaultSort\": {\"field\": \"identity\", \"direction\": \"asc\"},\n                    \"columns\": [\n                        {\"field\": \"identity\", \"label\": \"Identity\", \"type\": \"text\"},\n                        {\"field\": \"persistent_at_14\", \"label\": \"Persistent children\", \"format\": \"number\"},\n                        {\"field\": \"unambiguous_fraction\", \"label\": \"Unambiguous share\", \"format\": \"percent\"},\n                        {\"field\": \"parent_radius_min_px\", \"label\": \"Min parent radius\", \"format\": \"number\"},\n                        {\"field\": \"parent_radius_max_px\", \"label\": \"Max parent radius\", \"format\": \"number\"},\n                        {\"field\": \"boundary_at_search_ceiling\", \"label\": \"At search ceiling\", \"type\": \"text\"},\n                    ],\n                }\n            ],\n        },\n        \"snapshot\": {\n            \"version\": 1,\n            \"generatedAt\": generated,\n            \"status\": \"ready\",\n            \"datasets\": {\n                \"rank14\": clean_records(rank14),\n                \"time_compare\": clean_records(time_compare),\n                \"per_identity\": clean_records(per_identity),\n                \"controls\": clean_records(control_plot),\n                \"new_child\": clean_records(new_child),\n                \"qa\": clean_records(qa),\n                \"development_vs_holdout\": clean_records(dev_holdout),\n            },\n        },\n        \"sources\": sources,\n    }\n    # Portable report validation requires the exact chart/table selection SQL\n    # directly on every native evidence object. These DuckDB queries reproduce\n    # the reviewed snapshot rows from the durable T432 result files.\n    evidence_sql = {\n        \"rank14\": (\n            \"SELECT candidate, identity_balanced_score AS error_parent_radii, \"\n            \"identity_balanced_angular_mae_deg AS angular_mae_deg, \"\n            \"identity_balanced_radial_mae AS radial_mae_parent, point_count, rank \"\n            \"FROM read_csv_auto('T432_HOLDOUT_CANDIDATE_SCORES.csv') \"\n            \"WHERE target_type = 'persistent' AND target_hour = 14 \"\n            \"ORDER BY error_parent_radii ASC\"\n        ),\n        \"time_compare\": (\n            \"SELECT candidate, target_hour, identity_balanced_score AS error_parent_radii, rank, point_count \"\n            \"FROM read_csv_auto('T432_HOLDOUT_CANDIDATE_SCORES.csv') \"\n            \"WHERE target_type = 'persistent' AND target_hour IN (10, 14)\"\n        ),\n        \"identity14\": (\n            \"SELECT identity, candidate, mean_cartesian_error_parent, angular_mae_deg, radial_mae_parent \"\n            \"FROM read_csv_auto('T432_HOLDOUT_PER_IDENTITY_SCORES.csv') \"\n            \"WHERE candidate IN ('sqrt2_minus_1','exact_phi','fibonacci_8_21','three_eighths','development_fitted','quarter_turn')\"\n        ),\n        \"controls\": (\n            \"SELECT candidate, control, empirical_p_null_as_good_or_better \"\n            \"FROM read_csv_auto('T432_HOLDOUT_MECHANISM_CONTROLS.csv') \"\n            \"UNION ALL SELECT candidate, 'PIN1 time shuffled' AS control, \"\n            \"empirical_p_time_shuffle_as_good_or_better AS empirical_p_null_as_good_or_better \"\n            \"FROM read_csv_auto('T432_HOLDOUT_PIN1_TIME_SHUFFLE_CONTROL.csv')\"\n        ),\n        \"new_child\": (\n            \"SELECT candidate, identity_balanced_angular_mae_deg, rank, point_count \"\n            \"FROM read_csv_auto('T432_HOLDOUT_CLEAR_NEW_CHILD_SCORES.csv') \"\n            \"WHERE target_hour = 14 ORDER BY identity_balanced_angular_mae_deg ASC\"\n        ),\n        \"qa\": (\n            \"SELECT identity, persistent_at_14, unambiguous_fraction_scored_14 AS unambiguous_fraction, \"\n            \"parent_radius_min_px, parent_radius_max_px, parent_radius_max_px >= 359 AS boundary_at_search_ceiling \"\n            \"FROM read_json_auto('T432_HOLDOUT_PERSISTENT_PEAK_QA.json')\"\n        ),\n    }\n    evidence_tables = {\n        \"rank14\": [\"T432_HOLDOUT_CANDIDATE_SCORES.csv\"],\n        \"time_compare\": [\"T432_HOLDOUT_CANDIDATE_SCORES.csv\"],\n        \"identity14\": [\"T432_HOLDOUT_PER_IDENTITY_SCORES.csv\"],\n        \"controls\": [\"T432_HOLDOUT_MECHANISM_CONTROLS.csv\", \"T432_HOLDOUT_PIN1_TIME_SHUFFLE_CONTROL.csv\"],\n        \"new_child\": [\"T432_HOLDOUT_CLEAR_NEW_CHILD_SCORES.csv\"],\n        \"qa\": [\"T432_HOLDOUT_PERSISTENT_PEAK_QA.json\"],\n    }\n    for evidence in artifact[\"manifest\"][\"charts\"] + artifact[\"manifest\"][\"tables\"]:\n        evidence[\"source\"] = {\n            \"query\": {\n                \"sql\": evidence_sql[evidence[\"id\"]],\n                \"description\": f\"Select the reviewed rows used by the {evidence['id']} evidence block.\",\n                \"engine\": \"DuckDB\",\n                \"language\": \"sql\",\n            },\n            \"tables\": evidence_tables[evidence[\"id\"]],\n        }\n    output = ROOT / \"T432_report_artifact.json\"\n    output.write_text(json.dumps(artifact, indent=2, allow_nan=False), encoding=\"utf-8\")\n    print(output)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+          "description": "Candidate-blind PI registration, PIN1-supported persistent lineage tracking, frozen generator scoring and 2,000-draw mechanism controls.",
+          "filters": [
+            "ambiguous lineages excluded from primary scoring",
+            "14 h primary target",
+            "persistent identities balanced equally"
+          ],
+          "metric_definitions": [
+            "Persistent score = mean Cartesian prediction error in parent-radius units, averaged within identity then across identities.",
+            "New-child score = angular MAE because no causal early radial trajectory exists for a child first seen after 5 h.",
+            "Empirical p = (1 + null draws scoring as well as or better than observed) / 2001."
+          ],
+          "tables_used": [
+            "T432_HOLDOUT_CANDIDATE_SCORES.csv",
+            "T432_HOLDOUT_PREDICTED_POINTS.csv",
+            "T432_HOLDOUT_MECHANISM_CONTROLS.csv",
+            "T432_HOLDOUT_PIN1_TIME_SHUFFLE_CONTROL.csv",
+            "T432_HOLDOUT_PERSISTENT_PEAK_QA.json"
+          ]
+        }
+      }
+    ],
+    "blocks": [
+      {
+        "id": "title",
+        "type": "markdown",
+        "body": "# T432 \u2014 Whole-Identity Meristem Generator"
+      },
+      {
+        "id": "summary",
+        "type": "markdown",
+        "sourceId": "src_analysis",
+        "body": "## Technical summary\n\n**Exact Phi is not supported as the unique whole-identity generator in this test.** On the untouched E37 identities, `sqrt(2)-1` ranked first at both 10 h and 14 h; exact Phi ranked second. Exact Phi also failed the random-increment control (`p = 0.129`) and ranked fifth for the one clear new-child sector.\n\n**The stronger surviving result is ordered temporal structure, not a universal Phi constant.** Both leading irrational candidates beat shuffled lineage, destroyed-phase, shuffled-order and PIN1-time controls; reversing time changed the ranking. In ARA language, the complete parent retains an ordered child relation through time, but this dataset does not identify Phi as the sole handover spacing.\n\n**Verdict: structured but not Phi-specific, with an instrument limitation.** All 11 persistent holdout lineages were unambiguous, but the frozen E37 parent-radius detector reached its 359-pixel search ceiling in every frame. Angular results are usable; absolute radial and Cartesian scale should be treated as limited."
+      },
+      {
+        "id": "finding_rank",
+        "type": "markdown",
+        "sourceId": "src_analysis",
+        "body": "## The untouched transfer favours `sqrt(2)-1`, with Phi close but not first\n\nAt 14 h, `sqrt(2)-1` produced the lowest identity-balanced error at **0.478 parent radii**. Exact Phi followed at **0.528**, then Fibonacci 8/21 at **0.533**. Lower is better. The 10 h ordering was the same for the top three, so this is not a single-slice reversal."
+      },
+      {
+        "id": "rank_chart_block",
+        "type": "chart",
+        "chartId": "rank14"
+      },
+      {
+        "id": "time_stability",
+        "type": "markdown",
+        "sourceId": "src_analysis",
+        "body": "## Rank stability is real, but the fitted development rule does not transfer\n\nThe E35-fitted increment was **114.15 degrees** and ranked first on E35, yet only seventh on untouched E37 at both target times. That failure is scientifically useful: it rejects a broad fitted recurrence as a transferable explanation. Exact Phi transfers better than that fitted rule, but still loses to `sqrt(2)-1`."
+      },
+      {
+        "id": "time_chart_block",
+        "type": "chart",
+        "chartId": "time_compare"
+      },
+      {
+        "id": "identity_split",
+        "type": "markdown",
+        "sourceId": "src_analysis",
+        "body": "## The winner changes by biological identity\n\nE37-SAM5 is nearly tied among Phi, Fibonacci 8/21 and 3/8, while E37-SAM7 clearly favours `sqrt(2)-1`. The aggregate winner is therefore not a universal constant recovered independently in both identities. This directly fails the frozen requirement that exact Phi beat every competitor within each holdout identity."
+      },
+      {
+        "id": "identity_chart_block",
+        "type": "chart",
+        "chartId": "identity14"
+      },
+      {
+        "id": "controls",
+        "type": "markdown",
+        "sourceId": "src_analysis",
+        "body": "## Ordered lineage and phase matter more than the exact Phi label\n\nValues below **0.05** mean the native score beat that mechanism-breaking null. Exact Phi passes the lineage, phase, order and PIN1-time controls, but not the arbitrary-increment control. `sqrt(2)-1` passes all five. This supports a repeatable non-closing child sequence while weakening a Phi-specific interpretation."
+      },
+      {
+        "id": "control_chart_block",
+        "type": "chart",
+        "chartId": "controls"
+      },
+      {
+        "id": "new_child",
+        "type": "markdown",
+        "sourceId": "src_analysis",
+        "body": "## The only clear new child favours available space, not Phi\n\nOnly one newly appearing child persisted across 10 h and 14 h, so this target is underpowered. Its sector was closest to nearest-available-space (**3.4 degrees** error at 14 h); exact Phi was fifth (**24.9 degrees**). This is compatible with a distinction between preserving an established parent pattern and choosing the next open handover sector, but one event cannot establish that mechanism."
+      },
+      {
+        "id": "new_child_chart_block",
+        "type": "chart",
+        "chartId": "new_child"
+      },
+      {
+        "id": "scope",
+        "type": "markdown",
+        "body": "## What was measured\n\n**Who:** four complete Arabidopsis shoot-apical meristems; E35-SAM4/SAM6 developed the instrument and E37-SAM5/SAM7 were untouched identity holdouts.\n\n**What:** one parent boundary plus persistent child/primordium identities, expressed as radial position and ordered angle around the same parent.\n\n**When:** 0 and 5 h set phase, handedness and radial motion; 10 h was validation and 14 h the primary future target.\n\n**Where:** PI supplied registration and lineage continuity, PIN1 supplied connection/orientation structure, and CLV3 crosschecked the parent centre.\n\n**Why:** T431 reconstructed anonymous children per frame; T432 tested whether a frozen asymmetric sequence preserves and predicts the complete identity through time.\n\n**How:** candidate-blind extraction and persistent matching were followed by exact Phi and eight frozen comparators."
+      },
+      {
+        "id": "qa_intro",
+        "type": "markdown",
+        "sourceId": "src_analysis",
+        "body": "## Lineage gates pass; the radial boundary is capped\n\nBoth E37 identities retained at least five persistent children through 14 h, and every scored lineage was unambiguous. The boundary radius, however, hit the detector's upper search edge in all holdout frames. Candidate ranking is driven mostly by angular error and remains stable under a 5-pixel centre perturbation, but the reported parent-radius magnitude is not a clean physical scale estimate."
+      },
+      {
+        "id": "qa_table_block",
+        "type": "table",
+        "tableId": "qa"
+      },
+      {
+        "id": "method",
+        "type": "markdown",
+        "sourceId": "src_analysis",
+        "body": "## Frozen design and validation\n\nThe protocol was hashed before target inspection. E35 alone set centre restrictions, parent/annulus detector thresholds, PI registration, lineage-link tolerances, ambiguity handling and the fitted comparator. E37 raw files were downloaded and checksum-verified but not extracted or opened until the extraction amendment was frozen.\n\nPrimary identity mapping used persistent lineage IDs; anonymous matching was not used for the headline. Null controls used seed `43220260825` and 2,000 draws. The PIN1-time control evaluated every one of the 24 channel-time permutations per identity before sampling the joint null."
+      },
+      {
+        "id": "limitations",
+        "type": "markdown",
+        "body": "## Limitations that change the conclusion\n\n- Four frames are one short of the preferred six-frame chain.\n- Only two development and two holdout identities are available.\n- Same-time birth order is inferred radially, not observed continuously at initiation.\n- The E37 parent-radius detector saturates at the frozen search ceiling, limiting radial/Cartesian interpretation.\n- One clear new child is not enough for a stable handover-sector claim.\n- The development and holdout winner differ, so no constant is field-ready from this test."
+      },
+      {
+        "id": "next",
+        "type": "markdown",
+        "body": "## Recommended next test\n\nUse a longer meristem time series with at least six slices and directly annotated primordium initiation order, while keeping the candidate list and scoring frozen. Measure two targets separately: (1) persistence of the established whole-parent arrangement and (2) the sector of each genuinely new child. That would distinguish a stable non-closing storage geometry from a nearest-space handover rule without forcing them to be the same ARA cut."
+      },
+      {
+        "id": "questions",
+        "type": "markdown",
+        "body": "## Further questions\n\n- Does `sqrt(2)-1` remain first when parent boundaries are segmented without a search ceiling?\n- Is nearest-space consistently better for new-child insertion while irrational candidates better preserve existing lineages?\n- Does direct birth timing remove the E35/E37 disagreement produced by radial tie-breaking?\n- Which result replicates in an independent plant species or imaging laboratory?"
+      }
+    ],
+    "charts": [
+      {
+        "id": "rank14",
+        "title": "Candidate error on the untouched 14 h holdout",
+        "subtitle": "E37-SAM5 and E37-SAM7; 11 persistent children; lower error is better",
+        "showDescription": true,
+        "question": "Which frozen generator best predicts the 14 h whole-parent layout?",
+        "rationale": "A sorted horizontal bar makes the candidate ranking and near-ties directly comparable.",
+        "intent": "comparison",
+        "type": "horizontalBar",
+        "dataset": "rank14",
+        "sourceId": "src_analysis",
+        "layout": "full",
+        "encodings": {
+          "x": {
+            "field": "candidate_label",
+            "type": "nominal",
+            "label": "Candidate"
+          },
+          "y": {
+            "field": "error_parent_radii",
+            "type": "quantitative",
+            "label": "Mean Cartesian error",
+            "unit": "parent radii"
+          },
+          "tooltip": [
+            {
+              "field": "rank",
+              "label": "Rank"
+            },
+            {
+              "field": "angular_mae_deg",
+              "label": "Angular MAE",
+              "unit": "degrees"
+            },
+            {
+              "field": "point_count",
+              "label": "Children"
+            }
+          ]
+        },
+        "valueFormat": "number",
+        "palette": {
+          "kind": "categorical",
+          "name": "blue"
+        },
+        "settings": {
+          "orientation": "horizontal",
+          "sort": "ascending",
+          "showValues": true
+        },
+        "surface": {
+          "surface": "explorer",
+          "viewMode": "both"
+        },
+        "source": {
+          "query": {
+            "sql": "SELECT candidate, identity_balanced_score AS error_parent_radii, identity_balanced_angular_mae_deg AS angular_mae_deg, identity_balanced_radial_mae AS radial_mae_parent, point_count, rank FROM read_csv_auto('T432_HOLDOUT_CANDIDATE_SCORES.csv') WHERE target_type = 'persistent' AND target_hour = 14 ORDER BY error_parent_radii ASC",
+            "description": "Select the reviewed rows used by the rank14 evidence block.",
+            "engine": "DuckDB",
+            "language": "sql"
+          },
+          "tables": [
+            "T432_HOLDOUT_CANDIDATE_SCORES.csv"
+          ]
+        }
+      },
+      {
+        "id": "time_compare",
+        "title": "Candidate errors at 10 h and 14 h",
+        "subtitle": "Untouched E37 persistent children; grouped target-time comparison",
+        "showDescription": true,
+        "question": "Does candidate ordering persist across both future slices?",
+        "rationale": "Grouped bars are more honest than a two-point trend line.",
+        "intent": "comparison",
+        "type": "bar",
+        "dataset": "time_compare",
+        "sourceId": "src_analysis",
+        "layout": "full",
+        "encodings": {
+          "x": {
+            "field": "candidate_label",
+            "type": "nominal",
+            "label": "Candidate"
+          },
+          "y": {
+            "field": "error_parent_radii",
+            "type": "quantitative",
+            "label": "Mean Cartesian error",
+            "unit": "parent radii"
+          },
+          "color": {
+            "field": "target_label",
+            "type": "nominal",
+            "label": "Target time"
+          },
+          "tooltip": [
+            {
+              "field": "rank",
+              "label": "Rank"
+            },
+            {
+              "field": "point_count",
+              "label": "Children"
+            }
+          ]
+        },
+        "valueFormat": "number",
+        "palette": {
+          "kind": "categorical",
+          "name": "blue-orange"
+        },
+        "legend": {
+          "position": "bottom",
+          "title": "Target time"
+        },
+        "settings": {
+          "groupMode": "grouped"
+        },
+        "surface": {
+          "surface": "explorer",
+          "viewMode": "both"
+        },
+        "source": {
+          "query": {
+            "sql": "SELECT candidate, target_hour, identity_balanced_score AS error_parent_radii, rank, point_count FROM read_csv_auto('T432_HOLDOUT_CANDIDATE_SCORES.csv') WHERE target_type = 'persistent' AND target_hour IN (10, 14)",
+            "description": "Select the reviewed rows used by the time_compare evidence block.",
+            "engine": "DuckDB",
+            "language": "sql"
+          },
+          "tables": [
+            "T432_HOLDOUT_CANDIDATE_SCORES.csv"
+          ]
+        }
+      },
+      {
+        "id": "identity14",
+        "title": "Candidate error within each E37 identity",
+        "subtitle": "14 h persistent-child score; selected candidates shown",
+        "showDescription": true,
+        "question": "Does one generator win separately in both biological identities?",
+        "rationale": "Grouped bars expose the identity-level disagreement hidden by the aggregate.",
+        "intent": "comparison",
+        "type": "bar",
+        "dataset": "per_identity",
+        "sourceId": "src_analysis",
+        "layout": "full",
+        "encodings": {
+          "x": {
+            "field": "candidate_label",
+            "type": "nominal",
+            "label": "Candidate"
+          },
+          "y": {
+            "field": "mean_cartesian_error_parent",
+            "type": "quantitative",
+            "label": "Mean error",
+            "unit": "parent radii"
+          },
+          "color": {
+            "field": "identity",
+            "type": "nominal",
+            "label": "Identity"
+          }
+        },
+        "valueFormat": "number",
+        "palette": {
+          "kind": "categorical",
+          "name": "blue-orange"
+        },
+        "legend": {
+          "position": "bottom",
+          "title": "Identity"
+        },
+        "settings": {
+          "groupMode": "grouped"
+        },
+        "surface": {
+          "surface": "explorer",
+          "viewMode": "both"
+        },
+        "source": {
+          "query": {
+            "sql": "SELECT identity, candidate, mean_cartesian_error_parent, angular_mae_deg, radial_mae_parent FROM read_csv_auto('T432_HOLDOUT_PER_IDENTITY_SCORES.csv') WHERE candidate IN ('sqrt2_minus_1','exact_phi','fibonacci_8_21','three_eighths','development_fitted','quarter_turn')",
+            "description": "Select the reviewed rows used by the identity14 evidence block.",
+            "engine": "DuckDB",
+            "language": "sql"
+          },
+          "tables": [
+            "T432_HOLDOUT_PER_IDENTITY_SCORES.csv"
+          ]
+        }
+      },
+      {
+        "id": "controls",
+        "title": "Empirical p-values for mechanism-breaking controls",
+        "subtitle": "2,000 draws per stochastic control; values below 0.05 pass",
+        "showDescription": true,
+        "question": "Do the leading candidates beat destroyed lineage, phase, order and channel-time structure?",
+        "rationale": "Grouped bars against a fixed 0.05 reference show which gates pass.",
+        "intent": "comparison",
+        "type": "bar",
+        "dataset": "controls",
+        "sourceId": "src_analysis",
+        "layout": "full",
+        "encodings": {
+          "x": {
+            "field": "control_label",
+            "type": "nominal",
+            "label": "Control"
+          },
+          "y": {
+            "field": "empirical_p_null_as_good_or_better",
+            "type": "quantitative",
+            "label": "Empirical p"
+          },
+          "color": {
+            "field": "candidate_label",
+            "type": "nominal",
+            "label": "Candidate"
+          }
+        },
+        "referenceLines": [
+          {
+            "axis": "y",
+            "value": 0.05,
+            "label": "frozen gate 0.05",
+            "color": "neutral",
+            "lineStyle": "dashed"
+          }
+        ],
+        "valueFormat": "number",
+        "palette": {
+          "kind": "categorical",
+          "name": "blue-orange"
+        },
+        "legend": {
+          "position": "bottom",
+          "title": "Candidate"
+        },
+        "settings": {
+          "groupMode": "grouped"
+        },
+        "surface": {
+          "surface": "explorer",
+          "viewMode": "both"
+        },
+        "source": {
+          "query": {
+            "sql": "SELECT candidate, control, empirical_p_null_as_good_or_better FROM read_csv_auto('T432_HOLDOUT_MECHANISM_CONTROLS.csv') UNION ALL SELECT candidate, 'PIN1 time shuffled' AS control, empirical_p_time_shuffle_as_good_or_better AS empirical_p_null_as_good_or_better FROM read_csv_auto('T432_HOLDOUT_PIN1_TIME_SHUFFLE_CONTROL.csv')",
+            "description": "Select the reviewed rows used by the controls evidence block.",
+            "engine": "DuckDB",
+            "language": "sql"
+          },
+          "tables": [
+            "T432_HOLDOUT_MECHANISM_CONTROLS.csv",
+            "T432_HOLDOUT_PIN1_TIME_SHUFFLE_CONTROL.csv"
+          ]
+        }
+      },
+      {
+        "id": "new_child",
+        "title": "Angular error for the one clear new child",
+        "subtitle": "E37-SAM7 at 14 h; lower degrees are better; n = 1",
+        "showDescription": true,
+        "question": "Which frozen rule best predicts the new-child sector?",
+        "rationale": "A sorted bar is appropriate for a single underpowered but exact comparison.",
+        "intent": "comparison",
+        "type": "horizontalBar",
+        "dataset": "new_child",
+        "sourceId": "src_analysis",
+        "layout": "full",
+        "encodings": {
+          "x": {
+            "field": "candidate_label",
+            "type": "nominal",
+            "label": "Candidate"
+          },
+          "y": {
+            "field": "identity_balanced_angular_mae_deg",
+            "type": "quantitative",
+            "label": "Angular error",
+            "unit": "degrees"
+          }
+        },
+        "valueFormat": "number",
+        "palette": {
+          "kind": "categorical",
+          "name": "yellow"
+        },
+        "settings": {
+          "orientation": "horizontal",
+          "sort": "ascending",
+          "showValues": true
+        },
+        "surface": {
+          "surface": "explorer",
+          "viewMode": "both"
+        },
+        "source": {
+          "query": {
+            "sql": "SELECT candidate, identity_balanced_angular_mae_deg, rank, point_count FROM read_csv_auto('T432_HOLDOUT_CLEAR_NEW_CHILD_SCORES.csv') WHERE target_hour = 14 ORDER BY identity_balanced_angular_mae_deg ASC",
+            "description": "Select the reviewed rows used by the new_child evidence block.",
+            "engine": "DuckDB",
+            "language": "sql"
+          },
+          "tables": [
+            "T432_HOLDOUT_CLEAR_NEW_CHILD_SCORES.csv"
+          ]
+        }
+      }
+    ],
+    "tables": [
+      {
+        "id": "qa",
+        "title": "Holdout lineage and boundary quality",
+        "subtitle": "14 h persistence and entire-lineage ambiguity checks by identity",
+        "showDescription": true,
+        "dataset": "qa",
+        "sourceId": "src_analysis",
+        "layout": "full",
+        "density": "spacious",
+        "defaultSort": {
+          "field": "identity",
+          "direction": "asc"
+        },
+        "columns": [
+          {
+            "field": "identity",
+            "label": "Identity",
+            "type": "text"
+          },
+          {
+            "field": "persistent_at_14",
+            "label": "Persistent children",
+            "format": "number"
+          },
+          {
+            "field": "unambiguous_fraction",
+            "label": "Unambiguous share",
+            "format": "percent"
+          },
+          {
+            "field": "parent_radius_min_px",
+            "label": "Min parent radius",
+            "format": "number"
+          },
+          {
+            "field": "parent_radius_max_px",
+            "label": "Max parent radius",
+            "format": "number"
+          },
+          {
+            "field": "boundary_at_search_ceiling",
+            "label": "At search ceiling",
+            "type": "text"
+          }
+        ],
+        "source": {
+          "query": {
+            "sql": "SELECT identity, persistent_at_14, unambiguous_fraction_scored_14 AS unambiguous_fraction, parent_radius_min_px, parent_radius_max_px, parent_radius_max_px >= 359 AS boundary_at_search_ceiling FROM read_json_auto('T432_HOLDOUT_PERSISTENT_PEAK_QA.json')",
+            "description": "Select the reviewed rows used by the qa evidence block.",
+            "engine": "DuckDB",
+            "language": "sql"
+          },
+          "tables": [
+            "T432_HOLDOUT_PERSISTENT_PEAK_QA.json"
+          ]
+        }
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-08-25T03:59:24.921914+00:00",
+    "status": "ready",
+    "datasets": {
+      "rank14": [
+        {
+          "candidate": "sqrt2_minus_1",
+          "candidate_label": "sqrt(2)-1",
+          "error_parent_radii": 0.4777891882,
+          "angular_mae_deg": 23.0139000051,
+          "radial_mae_parent": 0.0640719764,
+          "point_count": 11,
+          "rank": 1.0
+        },
+        {
+          "candidate": "exact_phi",
+          "candidate_label": "exact Phi",
+          "error_parent_radii": 0.5283540417,
+          "angular_mae_deg": 26.3692821355,
+          "radial_mae_parent": 0.0640719764,
+          "point_count": 11,
+          "rank": 2.0
+        },
+        {
+          "candidate": "fibonacci_8_21",
+          "candidate_label": "Fibonacci 8/21",
+          "error_parent_radii": 0.5333033427,
+          "angular_mae_deg": 26.6430017005,
+          "radial_mae_parent": 0.0640719764,
+          "point_count": 11,
+          "rank": 3.0
+        },
+        {
+          "candidate": "three_eighths",
+          "candidate_label": "3/8",
+          "error_parent_radii": 0.5642091594,
+          "angular_mae_deg": 28.2505195758,
+          "radial_mae_parent": 0.0640719764,
+          "point_count": 11,
+          "rank": 4.0
+        },
+        {
+          "candidate": "one_over_e",
+          "candidate_label": "1/e",
+          "error_parent_radii": 0.6144431266,
+          "angular_mae_deg": 31.0786860106,
+          "radial_mae_parent": 0.0640719764,
+          "point_count": 11,
+          "rank": 5.0
+        },
+        {
+          "candidate": "nearest_available_space",
+          "candidate_label": "nearest space",
+          "error_parent_radii": 0.7236221165,
+          "angular_mae_deg": 37.1948723405,
+          "radial_mae_parent": 0.0640719764,
+          "point_count": 11,
+          "rank": 6.0
+        },
+        {
+          "candidate": "development_fitted",
+          "candidate_label": "E35 fitted 114.15 deg",
+          "error_parent_radii": 0.925081023,
+          "angular_mae_deg": 51.4275375534,
+          "radial_mae_parent": 0.0640719764,
+          "point_count": 11,
+          "rank": 7.0
+        },
+        {
+          "candidate": "half_turn",
+          "candidate_label": "half turn",
+          "error_parent_radii": 1.0196162604,
+          "angular_mae_deg": 52.1843582018,
+          "radial_mae_parent": 0.0640719764,
+          "point_count": 11,
+          "rank": 8.0
+        },
+        {
+          "candidate": "quarter_turn",
+          "candidate_label": "quarter turn",
+          "error_parent_radii": 1.1145885226,
+          "angular_mae_deg": 60.2131895202,
+          "radial_mae_parent": 0.0640719764,
+          "point_count": 11,
+          "rank": 9.0
+        }
+      ],
+      "time_compare": [
+        {
+          "candidate": "sqrt2_minus_1",
+          "candidate_label": "sqrt(2)-1",
+          "target_hour": 10,
+          "error_parent_radii": 0.4644200135,
+          "rank": 1.0,
+          "point_count": 11,
+          "target_label": "10 h"
+        },
+        {
+          "candidate": "exact_phi",
+          "candidate_label": "exact Phi",
+          "target_hour": 10,
+          "error_parent_radii": 0.5352383768,
+          "rank": 2.0,
+          "point_count": 11,
+          "target_label": "10 h"
+        },
+        {
+          "candidate": "fibonacci_8_21",
+          "candidate_label": "Fibonacci 8/21",
+          "target_hour": 10,
+          "error_parent_radii": 0.5398473789,
+          "rank": 3.0,
+          "point_count": 11,
+          "target_label": "10 h"
+        },
+        {
+          "candidate": "three_eighths",
+          "candidate_label": "3/8",
+          "target_hour": 10,
+          "error_parent_radii": 0.570908482,
+          "rank": 4.0,
+          "point_count": 11,
+          "target_label": "10 h"
+        },
+        {
+          "candidate": "one_over_e",
+          "candidate_label": "1/e",
+          "target_hour": 10,
+          "error_parent_radii": 0.6209720527,
+          "rank": 5.0,
+          "point_count": 11,
+          "target_label": "10 h"
+        },
+        {
+          "candidate": "nearest_available_space",
+          "candidate_label": "nearest space",
+          "target_hour": 10,
+          "error_parent_radii": 0.6969671536,
+          "rank": 6.0,
+          "point_count": 11,
+          "target_label": "10 h"
+        },
+        {
+          "candidate": "development_fitted",
+          "candidate_label": "E35 fitted 114.15 deg",
+          "target_hour": 10,
+          "error_parent_radii": 0.9078948622,
+          "rank": 7.0,
+          "point_count": 11,
+          "target_label": "10 h"
+        },
+        {
+          "candidate": "half_turn",
+          "candidate_label": "half turn",
+          "target_hour": 10,
+          "error_parent_radii": 0.9914196736,
+          "rank": 8.0,
+          "point_count": 11,
+          "target_label": "10 h"
+        },
+        {
+          "candidate": "quarter_turn",
+          "candidate_label": "quarter turn",
+          "target_hour": 10,
+          "error_parent_radii": 1.0582109877,
+          "rank": 9.0,
+          "point_count": 11,
+          "target_label": "10 h"
+        },
+        {
+          "candidate": "sqrt2_minus_1",
+          "candidate_label": "sqrt(2)-1",
+          "target_hour": 14,
+          "error_parent_radii": 0.4777891882,
+          "rank": 1.0,
+          "point_count": 11,
+          "target_label": "14 h"
+        },
+        {
+          "candidate": "exact_phi",
+          "candidate_label": "exact Phi",
+          "target_hour": 14,
+          "error_parent_radii": 0.5283540417,
+          "rank": 2.0,
+          "point_count": 11,
+          "target_label": "14 h"
+        },
+        {
+          "candidate": "fibonacci_8_21",
+          "candidate_label": "Fibonacci 8/21",
+          "target_hour": 14,
+          "error_parent_radii": 0.5333033427,
+          "rank": 3.0,
+          "point_count": 11,
+          "target_label": "14 h"
+        },
+        {
+          "candidate": "three_eighths",
+          "candidate_label": "3/8",
+          "target_hour": 14,
+          "error_parent_radii": 0.5642091594,
+          "rank": 4.0,
+          "point_count": 11,
+          "target_label": "14 h"
+        },
+        {
+          "candidate": "one_over_e",
+          "candidate_label": "1/e",
+          "target_hour": 14,
+          "error_parent_radii": 0.6144431266,
+          "rank": 5.0,
+          "point_count": 11,
+          "target_label": "14 h"
+        },
+        {
+          "candidate": "nearest_available_space",
+          "candidate_label": "nearest space",
+          "target_hour": 14,
+          "error_parent_radii": 0.7236221165,
+          "rank": 6.0,
+          "point_count": 11,
+          "target_label": "14 h"
+        },
+        {
+          "candidate": "development_fitted",
+          "candidate_label": "E35 fitted 114.15 deg",
+          "target_hour": 14,
+          "error_parent_radii": 0.925081023,
+          "rank": 7.0,
+          "point_count": 11,
+          "target_label": "14 h"
+        },
+        {
+          "candidate": "half_turn",
+          "candidate_label": "half turn",
+          "target_hour": 14,
+          "error_parent_radii": 1.0196162604,
+          "rank": 8.0,
+          "point_count": 11,
+          "target_label": "14 h"
+        },
+        {
+          "candidate": "quarter_turn",
+          "candidate_label": "quarter turn",
+          "target_hour": 14,
+          "error_parent_radii": 1.1145885226,
+          "rank": 9.0,
+          "point_count": 11,
+          "target_label": "14 h"
+        }
+      ],
+      "per_identity": [
+        {
+          "candidate": "exact_phi",
+          "identity": "E37-LD-SAM5",
+          "target_hour": 14,
+          "mean_cartesian_error_parent": 0.2100754435,
+          "candidate_label": "exact Phi"
+        },
+        {
+          "candidate": "exact_phi",
+          "identity": "E37-LD-SAM7",
+          "target_hour": 14,
+          "mean_cartesian_error_parent": 0.8466326398,
+          "candidate_label": "exact Phi"
+        },
+        {
+          "candidate": "three_eighths",
+          "identity": "E37-LD-SAM5",
+          "target_hour": 14,
+          "mean_cartesian_error_parent": 0.2136923121,
+          "candidate_label": "3/8"
+        },
+        {
+          "candidate": "three_eighths",
+          "identity": "E37-LD-SAM7",
+          "target_hour": 14,
+          "mean_cartesian_error_parent": 0.9147260066,
+          "candidate_label": "3/8"
+        },
+        {
+          "candidate": "fibonacci_8_21",
+          "identity": "E37-LD-SAM5",
+          "target_hour": 14,
+          "mean_cartesian_error_parent": 0.210037929,
+          "candidate_label": "Fibonacci 8/21"
+        },
+        {
+          "candidate": "fibonacci_8_21",
+          "identity": "E37-LD-SAM7",
+          "target_hour": 14,
+          "mean_cartesian_error_parent": 0.8565687564,
+          "candidate_label": "Fibonacci 8/21"
+        },
+        {
+          "candidate": "sqrt2_minus_1",
+          "identity": "E37-LD-SAM5",
+          "target_hour": 14,
+          "mean_cartesian_error_parent": 0.3999966716,
+          "candidate_label": "sqrt(2)-1"
+        },
+        {
+          "candidate": "sqrt2_minus_1",
+          "identity": "E37-LD-SAM7",
+          "target_hour": 14,
+          "mean_cartesian_error_parent": 0.5555817049,
+          "candidate_label": "sqrt(2)-1"
+        },
+        {
+          "candidate": "quarter_turn",
+          "identity": "E37-LD-SAM5",
+          "target_hour": 14,
+          "mean_cartesian_error_parent": 1.1502288635,
+          "candidate_label": "quarter turn"
+        },
+        {
+          "candidate": "quarter_turn",
+          "identity": "E37-LD-SAM7",
+          "target_hour": 14,
+          "mean_cartesian_error_parent": 1.0789481816,
+          "candidate_label": "quarter turn"
+        },
+        {
+          "candidate": "development_fitted",
+          "identity": "E37-LD-SAM5",
+          "target_hour": 14,
+          "mean_cartesian_error_parent": 0.6421989302,
+          "candidate_label": "E35 fitted 114.15 deg"
+        },
+        {
+          "candidate": "development_fitted",
+          "identity": "E37-LD-SAM7",
+          "target_hour": 14,
+          "mean_cartesian_error_parent": 1.2079631159,
+          "candidate_label": "E35 fitted 114.15 deg"
+        }
+      ],
+      "controls": [
+        {
+          "candidate": "exact_phi",
+          "control": "random_increment",
+          "empirical_p_null_as_good_or_better": 0.1294352824,
+          "candidate_label": "exact Phi",
+          "control_label": "random increment"
+        },
+        {
+          "candidate": "exact_phi",
+          "control": "shuffled_persistent_ids",
+          "empirical_p_null_as_good_or_better": 0.0009995002,
+          "candidate_label": "exact Phi",
+          "control_label": "shuffled lineage IDs"
+        },
+        {
+          "candidate": "exact_phi",
+          "control": "destroyed_phase_continuity",
+          "empirical_p_null_as_good_or_better": 0.0064967516,
+          "candidate_label": "exact Phi",
+          "control_label": "destroyed phase"
+        },
+        {
+          "candidate": "exact_phi",
+          "control": "child_order_shuffled",
+          "empirical_p_null_as_good_or_better": 0.0229885057,
+          "candidate_label": "exact Phi",
+          "control_label": "shuffled child order"
+        },
+        {
+          "candidate": "sqrt2_minus_1",
+          "control": "random_increment",
+          "empirical_p_null_as_good_or_better": 0.0429785107,
+          "candidate_label": "sqrt(2)-1",
+          "control_label": "random increment"
+        },
+        {
+          "candidate": "sqrt2_minus_1",
+          "control": "shuffled_persistent_ids",
+          "empirical_p_null_as_good_or_better": 0.0004997501,
+          "candidate_label": "sqrt(2)-1",
+          "control_label": "shuffled lineage IDs"
+        },
+        {
+          "candidate": "sqrt2_minus_1",
+          "control": "destroyed_phase_continuity",
+          "empirical_p_null_as_good_or_better": 0.0034982509,
+          "candidate_label": "sqrt(2)-1",
+          "control_label": "destroyed phase"
+        },
+        {
+          "candidate": "sqrt2_minus_1",
+          "control": "child_order_shuffled",
+          "empirical_p_null_as_good_or_better": 0.0114942529,
+          "candidate_label": "sqrt(2)-1",
+          "control_label": "shuffled child order"
+        },
+        {
+          "candidate": "exact_phi",
+          "control": "PIN1 time shuffled",
+          "empirical_p_null_as_good_or_better": 0.0469765117,
+          "candidate_label": "exact Phi",
+          "control_label": "PIN1 time shuffled"
+        },
+        {
+          "candidate": "sqrt2_minus_1",
+          "control": "PIN1 time shuffled",
+          "empirical_p_null_as_good_or_better": 0.0234882559,
+          "candidate_label": "sqrt(2)-1",
+          "control_label": "PIN1 time shuffled"
+        }
+      ],
+      "new_child": [
+        {
+          "candidate": "nearest_available_space",
+          "target_hour": 14,
+          "identity_count": 1,
+          "child_count": 1,
+          "identity_balanced_angular_mae_deg": 3.4107929248,
+          "rank": 1.0,
+          "candidate_label": "nearest space"
+        },
+        {
+          "candidate": "one_over_e",
+          "target_hour": 14,
+          "identity_count": 1,
+          "child_count": 1,
+          "identity_balanced_angular_mae_deg": 9.7729708944,
+          "rank": 2.0,
+          "candidate_label": "1/e"
+        },
+        {
+          "candidate": "three_eighths",
+          "target_hour": 14,
+          "identity_count": 1,
+          "child_count": 1,
+          "identity_balanced_angular_mae_deg": 17.2879907377,
+          "rank": 3.0,
+          "candidate_label": "3/8"
+        },
+        {
+          "candidate": "fibonacci_8_21",
+          "target_hour": 14,
+          "identity_count": 1,
+          "child_count": 1,
+          "identity_balanced_angular_mae_deg": 23.7845492272,
+          "rank": 4.0,
+          "candidate_label": "Fibonacci 8/21"
+        },
+        {
+          "candidate": "exact_phi",
+          "target_hour": 14,
+          "identity_count": 1,
+          "child_count": 1,
+          "identity_balanced_angular_mae_deg": 24.9069983594,
+          "rank": 5.0,
+          "candidate_label": "exact Phi"
+        },
+        {
+          "candidate": "sqrt2_minus_1",
+          "target_hour": 14,
+          "identity_count": 1,
+          "child_count": 1,
+          "identity_balanced_angular_mae_deg": 62.2419935983,
+          "rank": 6.0,
+          "candidate_label": "sqrt(2)-1"
+        },
+        {
+          "candidate": "development_fitted",
+          "target_hour": 14,
+          "identity_count": 1,
+          "child_count": 1,
+          "identity_balanced_angular_mae_deg": 123.1511920074,
+          "rank": 7.0,
+          "candidate_label": "E35 fitted 114.15 deg"
+        },
+        {
+          "candidate": "half_turn",
+          "target_hour": 14,
+          "identity_count": 1,
+          "child_count": 1,
+          "identity_balanced_angular_mae_deg": 169.1737288344,
+          "rank": 8.0,
+          "candidate_label": "half turn"
+        },
+        {
+          "candidate": "quarter_turn",
+          "target_hour": 14,
+          "identity_count": 1,
+          "child_count": 1,
+          "identity_balanced_angular_mae_deg": 177.4555153589,
+          "rank": 9.0,
+          "candidate_label": "quarter turn"
+        }
+      ],
+      "qa": [
+        {
+          "identity": "E37-LD-SAM5",
+          "persistent_at_14": 5,
+          "unambiguous_fraction": 1.0,
+          "parent_radius_min_px": 359.0,
+          "parent_radius_max_px": 359.0,
+          "boundary_at_search_ceiling": true
+        },
+        {
+          "identity": "E37-LD-SAM7",
+          "persistent_at_14": 6,
+          "unambiguous_fraction": 1.0,
+          "parent_radius_min_px": 359.0,
+          "parent_radius_max_px": 359.0,
+          "boundary_at_search_ceiling": true
+        }
+      ],
+      "development_vs_holdout": [
+        {
+          "candidate": "development_fitted",
+          "error_parent_radii": 0.646342148,
+          "rank": 1.0,
+          "cohort": "E35 development",
+          "candidate_label": "E35 fitted 114.15 deg"
+        },
+        {
+          "candidate": "quarter_turn",
+          "error_parent_radii": 0.8235783595,
+          "rank": 2.0,
+          "cohort": "E35 development",
+          "candidate_label": "quarter turn"
+        },
+        {
+          "candidate": "nearest_available_space",
+          "error_parent_radii": 0.8531900966,
+          "rank": 3.0,
+          "cohort": "E35 development",
+          "candidate_label": "nearest space"
+        },
+        {
+          "candidate": "one_over_e",
+          "error_parent_radii": 1.0176590899,
+          "rank": 4.0,
+          "cohort": "E35 development",
+          "candidate_label": "1/e"
+        },
+        {
+          "candidate": "three_eighths",
+          "error_parent_radii": 1.0637857674,
+          "rank": 5.0,
+          "cohort": "E35 development",
+          "candidate_label": "3/8"
+        },
+        {
+          "candidate": "fibonacci_8_21",
+          "error_parent_radii": 1.0983858073,
+          "rank": 6.0,
+          "cohort": "E35 development",
+          "candidate_label": "Fibonacci 8/21"
+        },
+        {
+          "candidate": "exact_phi",
+          "error_parent_radii": 1.1038556187,
+          "rank": 7.0,
+          "cohort": "E35 development",
+          "candidate_label": "exact Phi"
+        },
+        {
+          "candidate": "sqrt2_minus_1",
+          "error_parent_radii": 1.1930778372,
+          "rank": 8.0,
+          "cohort": "E35 development",
+          "candidate_label": "sqrt(2)-1"
+        },
+        {
+          "candidate": "half_turn",
+          "error_parent_radii": 1.3782700876,
+          "rank": 9.0,
+          "cohort": "E35 development",
+          "candidate_label": "half turn"
+        },
+        {
+          "candidate": "sqrt2_minus_1",
+          "error_parent_radii": 0.4777891882,
+          "rank": 1.0,
+          "cohort": "E37 untouched",
+          "candidate_label": "sqrt(2)-1"
+        },
+        {
+          "candidate": "exact_phi",
+          "error_parent_radii": 0.5283540417,
+          "rank": 2.0,
+          "cohort": "E37 untouched",
+          "candidate_label": "exact Phi"
+        },
+        {
+          "candidate": "fibonacci_8_21",
+          "error_parent_radii": 0.5333033427,
+          "rank": 3.0,
+          "cohort": "E37 untouched",
+          "candidate_label": "Fibonacci 8/21"
+        },
+        {
+          "candidate": "three_eighths",
+          "error_parent_radii": 0.5642091594,
+          "rank": 4.0,
+          "cohort": "E37 untouched",
+          "candidate_label": "3/8"
+        },
+        {
+          "candidate": "one_over_e",
+          "error_parent_radii": 0.6144431266,
+          "rank": 5.0,
+          "cohort": "E37 untouched",
+          "candidate_label": "1/e"
+        },
+        {
+          "candidate": "nearest_available_space",
+          "error_parent_radii": 0.7236221165,
+          "rank": 6.0,
+          "cohort": "E37 untouched",
+          "candidate_label": "nearest space"
+        },
+        {
+          "candidate": "development_fitted",
+          "error_parent_radii": 0.925081023,
+          "rank": 7.0,
+          "cohort": "E37 untouched",
+          "candidate_label": "E35 fitted 114.15 deg"
+        },
+        {
+          "candidate": "half_turn",
+          "error_parent_radii": 1.0196162604,
+          "rank": 8.0,
+          "cohort": "E37 untouched",
+          "candidate_label": "half turn"
+        },
+        {
+          "candidate": "quarter_turn",
+          "error_parent_radii": 1.1145885226,
+          "rank": 9.0,
+          "cohort": "E37 untouched",
+          "candidate_label": "quarter turn"
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "src_zenodo",
+      "label": "Zenodo 3737795 \u2014 qDII-CLV3-PIN1-PI CZI series",
+      "href": "https://zenodo.org/records/3737795",
+      "query": {
+        "description": "Sixteen checksum-verified CZI volumes from four meristem identities at 0, 5, 10 and 14 hours.",
+        "filters": [
+          "qDII-CLV3-PIN1-PI files only",
+          "E35 development; E37 untouched transfer"
+        ],
+        "tables_used": [
+          "qDII-CLV3-PIN1-PI CZI volumes"
+        ]
+      }
+    },
+    {
+      "id": "src_study",
+      "label": "eLife source study \u2014 plant morphogenesis and primordium initiation",
+      "href": "https://elifesciences.org/articles/55832",
+      "query": {
+        "description": "Primary study associated with the imaging archive."
+      }
+    },
+    {
+      "id": "src_analysis",
+      "label": "T432 frozen protocol, extracted lineages, candidate scores and null controls",
+      "query": {
+        "engine": "Python",
+        "language": "python",
+        "sql": "from __future__ import annotations\n\nimport json\nfrom datetime import datetime, timezone\nfrom pathlib import Path\n\nimport pandas as pd\n\n\nROOT = Path(__file__).resolve().parent\n\n\ndef clean_records(frame: pd.DataFrame) -> list[dict]:\n    return json.loads(frame.where(pd.notna(frame), None).to_json(orient=\"records\"))\n\n\ndef main() -> None:\n    generated = datetime.now(timezone.utc).isoformat()\n    report_builder_code = Path(__file__).read_text(encoding=\"utf-8\")\n    scores = pd.read_csv(ROOT / \"T432_HOLDOUT_CANDIDATE_SCORES.csv\")\n    persistent = scores[scores.target_type == \"persistent\"].copy()\n    persistent[\"candidate_label\"] = persistent.candidate.replace({\n        \"sqrt2_minus_1\": \"sqrt(2)-1\",\n        \"exact_phi\": \"exact Phi\",\n        \"fibonacci_8_21\": \"Fibonacci 8/21\",\n        \"three_eighths\": \"3/8\",\n        \"one_over_e\": \"1/e\",\n        \"nearest_available_space\": \"nearest space\",\n        \"development_fitted\": \"E35 fitted 114.15 deg\",\n        \"half_turn\": \"half turn\",\n        \"quarter_turn\": \"quarter turn\",\n    })\n    rank14 = persistent[persistent.target_hour == 14][[\n        \"candidate\", \"candidate_label\", \"identity_balanced_score\", \"identity_balanced_angular_mae_deg\",\n        \"identity_balanced_radial_mae\", \"point_count\", \"rank\",\n    ]].sort_values(\"identity_balanced_score\")\n    rank14 = rank14.rename(columns={\"identity_balanced_score\": \"error_parent_radii\", \"identity_balanced_angular_mae_deg\": \"angular_mae_deg\", \"identity_balanced_radial_mae\": \"radial_mae_parent\"})\n\n    time_compare = persistent[[\"candidate\", \"candidate_label\", \"target_hour\", \"identity_balanced_score\", \"rank\", \"point_count\"]].copy()\n    time_compare = time_compare.rename(columns={\"identity_balanced_score\": \"error_parent_radii\"})\n    time_compare[\"target_label\"] = time_compare.target_hour.astype(str) + \" h\"\n\n    per_identity = pd.read_csv(ROOT / \"T432_HOLDOUT_PER_IDENTITY_SCORES.csv\")\n    keep = [\"sqrt2_minus_1\", \"exact_phi\", \"fibonacci_8_21\", \"three_eighths\", \"development_fitted\", \"quarter_turn\"]\n    per_identity = per_identity[per_identity.candidate.isin(keep)].copy()\n    per_identity[\"candidate_label\"] = per_identity.candidate.replace({\n        \"sqrt2_minus_1\": \"sqrt(2)-1\", \"exact_phi\": \"exact Phi\", \"fibonacci_8_21\": \"Fibonacci 8/21\",\n        \"three_eighths\": \"3/8\", \"development_fitted\": \"E35 fitted 114.15 deg\", \"quarter_turn\": \"quarter turn\",\n    })\n\n    controls = pd.read_csv(ROOT / \"T432_HOLDOUT_MECHANISM_CONTROLS.csv\")\n    pin = pd.read_csv(ROOT / \"T432_HOLDOUT_PIN1_TIME_SHUFFLE_CONTROL.csv\")\n    pin = pin.rename(columns={\"empirical_p_time_shuffle_as_good_or_better\": \"empirical_p_null_as_good_or_better\"})\n    pin[\"control\"] = \"PIN1 time shuffled\"\n    pin = pin[[\"candidate\", \"control\", \"empirical_p_null_as_good_or_better\"]]\n    control_plot = pd.concat([\n        controls[[\"candidate\", \"control\", \"empirical_p_null_as_good_or_better\"]], pin\n    ], ignore_index=True)\n    control_plot[\"candidate_label\"] = control_plot.candidate.replace({\"sqrt2_minus_1\": \"sqrt(2)-1\", \"exact_phi\": \"exact Phi\"})\n    control_plot[\"control_label\"] = control_plot.control.replace({\n        \"random_increment\": \"random increment\",\n        \"shuffled_persistent_ids\": \"shuffled lineage IDs\",\n        \"destroyed_phase_continuity\": \"destroyed phase\",\n        \"child_order_shuffled\": \"shuffled child order\",\n    })\n\n    new_child = pd.read_csv(ROOT / \"T432_HOLDOUT_CLEAR_NEW_CHILD_SCORES.csv\")\n    new_child = new_child[new_child.target_hour == 14].copy()\n    new_child[\"candidate_label\"] = new_child.candidate.replace({\n        \"nearest_available_space\": \"nearest space\", \"one_over_e\": \"1/e\", \"three_eighths\": \"3/8\",\n        \"fibonacci_8_21\": \"Fibonacci 8/21\", \"exact_phi\": \"exact Phi\", \"sqrt2_minus_1\": \"sqrt(2)-1\",\n        \"development_fitted\": \"E35 fitted 114.15 deg\", \"half_turn\": \"half turn\", \"quarter_turn\": \"quarter turn\",\n    })\n\n    qa_json = json.loads((ROOT / \"T432_HOLDOUT_PERSISTENT_PEAK_QA.json\").read_text(encoding=\"utf-8\"))\n    qa_rows = []\n    for identity, values in qa_json[\"identities\"].items():\n        qa_rows.append({\n            \"identity\": identity,\n            \"persistent_at_14\": values[\"persistent_at_14\"],\n            \"unambiguous_fraction\": values[\"unambiguous_fraction_scored_14\"],\n            \"parent_radius_min_px\": values[\"parent_radius_min_px\"],\n            \"parent_radius_max_px\": values[\"parent_radius_max_px\"],\n            \"boundary_at_search_ceiling\": values[\"parent_radius_max_px\"] >= 359,\n        })\n    qa = pd.DataFrame(qa_rows)\n\n    development = pd.read_csv(ROOT / \"T432_DEVELOPMENT_CANDIDATE_SCORES.csv\")\n    dev14 = development[(development.target_type == \"persistent\") & (development.target_hour == 14)].copy()\n    dev14 = dev14[[\"candidate\", \"identity_balanced_score\", \"rank\"]].rename(columns={\"identity_balanced_score\": \"error_parent_radii\"})\n    dev14[\"cohort\"] = \"E35 development\"\n    hold14 = rank14[[\"candidate\", \"error_parent_radii\", \"rank\"]].copy()\n    hold14[\"cohort\"] = \"E37 untouched\"\n    dev_holdout = pd.concat([dev14, hold14], ignore_index=True)\n    dev_holdout[\"candidate_label\"] = dev_holdout.candidate.replace(dict(zip(rank14.candidate, rank14.candidate_label)))\n\n    sources = [\n        {\n            \"id\": \"src_zenodo\",\n            \"label\": \"Zenodo 3737795 \u2014 qDII-CLV3-PIN1-PI CZI series\",\n            \"href\": \"https://zenodo.org/records/3737795\",\n            \"query\": {\n                \"description\": \"Sixteen checksum-verified CZI volumes from four meristem identities at 0, 5, 10 and 14 hours.\",\n                \"filters\": [\"qDII-CLV3-PIN1-PI files only\", \"E35 development; E37 untouched transfer\"],\n                \"tables_used\": [\"qDII-CLV3-PIN1-PI CZI volumes\"],\n            },\n        },\n        {\n            \"id\": \"src_study\",\n            \"label\": \"eLife source study \u2014 plant morphogenesis and primordium initiation\",\n            \"href\": \"https://elifesciences.org/articles/55832\",\n            \"query\": {\"description\": \"Primary study associated with the imaging archive.\"},\n        },\n        {\n            \"id\": \"src_analysis\",\n            \"label\": \"T432 frozen protocol, extracted lineages, candidate scores and null controls\",\n            \"query\": {\n                \"engine\": \"Python\",\n                \"language\": \"python\",\n                \"sql\": report_builder_code,\n                \"description\": \"Candidate-blind PI registration, PIN1-supported persistent lineage tracking, frozen generator scoring and 2,000-draw mechanism controls.\",\n                \"filters\": [\"ambiguous lineages excluded from primary scoring\", \"14 h primary target\", \"persistent identities balanced equally\"],\n                \"metric_definitions\": [\n                    \"Persistent score = mean Cartesian prediction error in parent-radius units, averaged within identity then across identities.\",\n                    \"New-child score = angular MAE because no causal early radial trajectory exists for a child first seen after 5 h.\",\n                    \"Empirical p = (1 + null draws scoring as well as or better than observed) / 2001.\",\n                ],\n                \"tables_used\": [\n                    \"T432_HOLDOUT_CANDIDATE_SCORES.csv\", \"T432_HOLDOUT_PREDICTED_POINTS.csv\",\n                    \"T432_HOLDOUT_MECHANISM_CONTROLS.csv\", \"T432_HOLDOUT_PIN1_TIME_SHUFFLE_CONTROL.csv\",\n                    \"T432_HOLDOUT_PERSISTENT_PEAK_QA.json\",\n                ],\n            },\n        },\n    ]\n\n    blocks = [\n        {\"id\": \"title\", \"type\": \"markdown\", \"body\": \"# T432 \u2014 Whole-Identity Meristem Generator\"},\n        {\"id\": \"summary\", \"type\": \"markdown\", \"sourceId\": \"src_analysis\", \"body\": \"## Technical summary\\n\\n**Exact Phi is not supported as the unique whole-identity generator in this test.** On the untouched E37 identities, `sqrt(2)-1` ranked first at both 10 h and 14 h; exact Phi ranked second. Exact Phi also failed the random-increment control (`p = 0.129`) and ranked fifth for the one clear new-child sector.\\n\\n**The stronger surviving result is ordered temporal structure, not a universal Phi constant.** Both leading irrational candidates beat shuffled lineage, destroyed-phase, shuffled-order and PIN1-time controls; reversing time changed the ranking. In ARA language, the complete parent retains an ordered child relation through time, but this dataset does not identify Phi as the sole handover spacing.\\n\\n**Verdict: structured but not Phi-specific, with an instrument limitation.** All 11 persistent holdout lineages were unambiguous, but the frozen E37 parent-radius detector reached its 359-pixel search ceiling in every frame. Angular results are usable; absolute radial and Cartesian scale should be treated as limited.\"},\n        {\"id\": \"finding_rank\", \"type\": \"markdown\", \"sourceId\": \"src_analysis\", \"body\": \"## The untouched transfer favours `sqrt(2)-1`, with Phi close but not first\\n\\nAt 14 h, `sqrt(2)-1` produced the lowest identity-balanced error at **0.478 parent radii**. Exact Phi followed at **0.528**, then Fibonacci 8/21 at **0.533**. Lower is better. The 10 h ordering was the same for the top three, so this is not a single-slice reversal.\"},\n        {\"id\": \"rank_chart_block\", \"type\": \"chart\", \"chartId\": \"rank14\"},\n        {\"id\": \"time_stability\", \"type\": \"markdown\", \"sourceId\": \"src_analysis\", \"body\": \"## Rank stability is real, but the fitted development rule does not transfer\\n\\nThe E35-fitted increment was **114.15 degrees** and ranked first on E35, yet only seventh on untouched E37 at both target times. That failure is scientifically useful: it rejects a broad fitted recurrence as a transferable explanation. Exact Phi transfers better than that fitted rule, but still loses to `sqrt(2)-1`.\"},\n        {\"id\": \"time_chart_block\", \"type\": \"chart\", \"chartId\": \"time_compare\"},\n        {\"id\": \"identity_split\", \"type\": \"markdown\", \"sourceId\": \"src_analysis\", \"body\": \"## The winner changes by biological identity\\n\\nE37-SAM5 is nearly tied among Phi, Fibonacci 8/21 and 3/8, while E37-SAM7 clearly favours `sqrt(2)-1`. The aggregate winner is therefore not a universal constant recovered independently in both identities. This directly fails the frozen requirement that exact Phi beat every competitor within each holdout identity.\"},\n        {\"id\": \"identity_chart_block\", \"type\": \"chart\", \"chartId\": \"identity14\"},\n        {\"id\": \"controls\", \"type\": \"markdown\", \"sourceId\": \"src_analysis\", \"body\": \"## Ordered lineage and phase matter more than the exact Phi label\\n\\nValues below **0.05** mean the native score beat that mechanism-breaking null. Exact Phi passes the lineage, phase, order and PIN1-time controls, but not the arbitrary-increment control. `sqrt(2)-1` passes all five. This supports a repeatable non-closing child sequence while weakening a Phi-specific interpretation.\"},\n        {\"id\": \"control_chart_block\", \"type\": \"chart\", \"chartId\": \"controls\"},\n        {\"id\": \"new_child\", \"type\": \"markdown\", \"sourceId\": \"src_analysis\", \"body\": \"## The only clear new child favours available space, not Phi\\n\\nOnly one newly appearing child persisted across 10 h and 14 h, so this target is underpowered. Its sector was closest to nearest-available-space (**3.4 degrees** error at 14 h); exact Phi was fifth (**24.9 degrees**). This is compatible with a distinction between preserving an established parent pattern and choosing the next open handover sector, but one event cannot establish that mechanism.\"},\n        {\"id\": \"new_child_chart_block\", \"type\": \"chart\", \"chartId\": \"new_child\"},\n        {\"id\": \"scope\", \"type\": \"markdown\", \"body\": \"## What was measured\\n\\n**Who:** four complete Arabidopsis shoot-apical meristems; E35-SAM4/SAM6 developed the instrument and E37-SAM5/SAM7 were untouched identity holdouts.\\n\\n**What:** one parent boundary plus persistent child/primordium identities, expressed as radial position and ordered angle around the same parent.\\n\\n**When:** 0 and 5 h set phase, handedness and radial motion; 10 h was validation and 14 h the primary future target.\\n\\n**Where:** PI supplied registration and lineage continuity, PIN1 supplied connection/orientation structure, and CLV3 crosschecked the parent centre.\\n\\n**Why:** T431 reconstructed anonymous children per frame; T432 tested whether a frozen asymmetric sequence preserves and predicts the complete identity through time.\\n\\n**How:** candidate-blind extraction and persistent matching were followed by exact Phi and eight frozen comparators.\"},\n        {\"id\": \"qa_intro\", \"type\": \"markdown\", \"sourceId\": \"src_analysis\", \"body\": \"## Lineage gates pass; the radial boundary is capped\\n\\nBoth E37 identities retained at least five persistent children through 14 h, and every scored lineage was unambiguous. The boundary radius, however, hit the detector's upper search edge in all holdout frames. Candidate ranking is driven mostly by angular error and remains stable under a 5-pixel centre perturbation, but the reported parent-radius magnitude is not a clean physical scale estimate.\"},\n        {\"id\": \"qa_table_block\", \"type\": \"table\", \"tableId\": \"qa\"},\n        {\"id\": \"method\", \"type\": \"markdown\", \"sourceId\": \"src_analysis\", \"body\": \"## Frozen design and validation\\n\\nThe protocol was hashed before target inspection. E35 alone set centre restrictions, parent/annulus detector thresholds, PI registration, lineage-link tolerances, ambiguity handling and the fitted comparator. E37 raw files were downloaded and checksum-verified but not extracted or opened until the extraction amendment was frozen.\\n\\nPrimary identity mapping used persistent lineage IDs; anonymous matching was not used for the headline. Null controls used seed `43220260825` and 2,000 draws. The PIN1-time control evaluated every one of the 24 channel-time permutations per identity before sampling the joint null.\"},\n        {\"id\": \"limitations\", \"type\": \"markdown\", \"body\": \"## Limitations that change the conclusion\\n\\n- Four frames are one short of the preferred six-frame chain.\\n- Only two development and two holdout identities are available.\\n- Same-time birth order is inferred radially, not observed continuously at initiation.\\n- The E37 parent-radius detector saturates at the frozen search ceiling, limiting radial/Cartesian interpretation.\\n- One clear new child is not enough for a stable handover-sector claim.\\n- The development and holdout winner differ, so no constant is field-ready from this test.\"},\n        {\"id\": \"next\", \"type\": \"markdown\", \"body\": \"## Recommended next test\\n\\nUse a longer meristem time series with at least six slices and directly annotated primordium initiation order, while keeping the candidate list and scoring frozen. Measure two targets separately: (1) persistence of the established whole-parent arrangement and (2) the sector of each genuinely new child. That would distinguish a stable non-closing storage geometry from a nearest-space handover rule without forcing them to be the same ARA cut.\"},\n        {\"id\": \"questions\", \"type\": \"markdown\", \"body\": \"## Further questions\\n\\n- Does `sqrt(2)-1` remain first when parent boundaries are segmented without a search ceiling?\\n- Is nearest-space consistently better for new-child insertion while irrational candidates better preserve existing lineages?\\n- Does direct birth timing remove the E35/E37 disagreement produced by radial tie-breaking?\\n- Which result replicates in an independent plant species or imaging laboratory?\"},\n    ]\n\n    artifact = {\n        \"surface\": \"report\",\n        \"manifest\": {\n            \"version\": 1,\n            \"surface\": \"report\",\n            \"title\": \"T432 \u2014 Whole-Identity Meristem Generator\",\n            \"description\": \"Frozen ARA test of persistent meristem child lineages and exact Phi against named competitors.\",\n            \"generatedAt\": generated,\n            \"sources\": sources,\n            \"blocks\": blocks,\n            \"charts\": [\n                {\n                    \"id\": \"rank14\", \"title\": \"Candidate error on the untouched 14 h holdout\", \"subtitle\": \"E37-SAM5 and E37-SAM7; 11 persistent children; lower error is better\", \"showDescription\": True,\n                    \"question\": \"Which frozen generator best predicts the 14 h whole-parent layout?\", \"rationale\": \"A sorted horizontal bar makes the candidate ranking and near-ties directly comparable.\",\n                    \"intent\": \"comparison\", \"type\": \"horizontalBar\", \"dataset\": \"rank14\", \"sourceId\": \"src_analysis\", \"layout\": \"full\",\n                    \"encodings\": {\"x\": {\"field\": \"candidate_label\", \"type\": \"nominal\", \"label\": \"Candidate\"}, \"y\": {\"field\": \"error_parent_radii\", \"type\": \"quantitative\", \"label\": \"Mean Cartesian error\", \"unit\": \"parent radii\"}, \"tooltip\": [{\"field\": \"rank\", \"label\": \"Rank\"}, {\"field\": \"angular_mae_deg\", \"label\": \"Angular MAE\", \"unit\": \"degrees\"}, {\"field\": \"point_count\", \"label\": \"Children\"}]},\n                    \"valueFormat\": \"number\", \"palette\": {\"kind\": \"categorical\", \"name\": \"blue\"}, \"settings\": {\"orientation\": \"horizontal\", \"sort\": \"ascending\", \"showValues\": True}, \"surface\": {\"surface\": \"explorer\", \"viewMode\": \"both\"},\n                },\n                {\n                    \"id\": \"time_compare\", \"title\": \"Candidate errors at 10 h and 14 h\", \"subtitle\": \"Untouched E37 persistent children; grouped target-time comparison\", \"showDescription\": True,\n                    \"question\": \"Does candidate ordering persist across both future slices?\", \"rationale\": \"Grouped bars are more honest than a two-point trend line.\",\n                    \"intent\": \"comparison\", \"type\": \"bar\", \"dataset\": \"time_compare\", \"sourceId\": \"src_analysis\", \"layout\": \"full\",\n                    \"encodings\": {\"x\": {\"field\": \"candidate_label\", \"type\": \"nominal\", \"label\": \"Candidate\"}, \"y\": {\"field\": \"error_parent_radii\", \"type\": \"quantitative\", \"label\": \"Mean Cartesian error\", \"unit\": \"parent radii\"}, \"color\": {\"field\": \"target_label\", \"type\": \"nominal\", \"label\": \"Target time\"}, \"tooltip\": [{\"field\": \"rank\", \"label\": \"Rank\"}, {\"field\": \"point_count\", \"label\": \"Children\"}]},\n                    \"valueFormat\": \"number\", \"palette\": {\"kind\": \"categorical\", \"name\": \"blue-orange\"}, \"legend\": {\"position\": \"bottom\", \"title\": \"Target time\"}, \"settings\": {\"groupMode\": \"grouped\"}, \"surface\": {\"surface\": \"explorer\", \"viewMode\": \"both\"},\n                },\n                {\n                    \"id\": \"identity14\", \"title\": \"Candidate error within each E37 identity\", \"subtitle\": \"14 h persistent-child score; selected candidates shown\", \"showDescription\": True,\n                    \"question\": \"Does one generator win separately in both biological identities?\", \"rationale\": \"Grouped bars expose the identity-level disagreement hidden by the aggregate.\",\n                    \"intent\": \"comparison\", \"type\": \"bar\", \"dataset\": \"per_identity\", \"sourceId\": \"src_analysis\", \"layout\": \"full\",\n                    \"encodings\": {\"x\": {\"field\": \"candidate_label\", \"type\": \"nominal\", \"label\": \"Candidate\"}, \"y\": {\"field\": \"mean_cartesian_error_parent\", \"type\": \"quantitative\", \"label\": \"Mean error\", \"unit\": \"parent radii\"}, \"color\": {\"field\": \"identity\", \"type\": \"nominal\", \"label\": \"Identity\"}},\n                    \"valueFormat\": \"number\", \"palette\": {\"kind\": \"categorical\", \"name\": \"blue-orange\"}, \"legend\": {\"position\": \"bottom\", \"title\": \"Identity\"}, \"settings\": {\"groupMode\": \"grouped\"}, \"surface\": {\"surface\": \"explorer\", \"viewMode\": \"both\"},\n                },\n                {\n                    \"id\": \"controls\", \"title\": \"Empirical p-values for mechanism-breaking controls\", \"subtitle\": \"2,000 draws per stochastic control; values below 0.05 pass\", \"showDescription\": True,\n                    \"question\": \"Do the leading candidates beat destroyed lineage, phase, order and channel-time structure?\", \"rationale\": \"Grouped bars against a fixed 0.05 reference show which gates pass.\",\n                    \"intent\": \"comparison\", \"type\": \"bar\", \"dataset\": \"controls\", \"sourceId\": \"src_analysis\", \"layout\": \"full\",\n                    \"encodings\": {\"x\": {\"field\": \"control_label\", \"type\": \"nominal\", \"label\": \"Control\"}, \"y\": {\"field\": \"empirical_p_null_as_good_or_better\", \"type\": \"quantitative\", \"label\": \"Empirical p\"}, \"color\": {\"field\": \"candidate_label\", \"type\": \"nominal\", \"label\": \"Candidate\"}},\n                    \"referenceLines\": [{\"axis\": \"y\", \"value\": 0.05, \"label\": \"frozen gate 0.05\", \"color\": \"neutral\", \"lineStyle\": \"dashed\"}], \"valueFormat\": \"number\", \"palette\": {\"kind\": \"categorical\", \"name\": \"blue-orange\"}, \"legend\": {\"position\": \"bottom\", \"title\": \"Candidate\"}, \"settings\": {\"groupMode\": \"grouped\"}, \"surface\": {\"surface\": \"explorer\", \"viewMode\": \"both\"},\n                },\n                {\n                    \"id\": \"new_child\", \"title\": \"Angular error for the one clear new child\", \"subtitle\": \"E37-SAM7 at 14 h; lower degrees are better; n = 1\", \"showDescription\": True,\n                    \"question\": \"Which frozen rule best predicts the new-child sector?\", \"rationale\": \"A sorted bar is appropriate for a single underpowered but exact comparison.\",\n                    \"intent\": \"comparison\", \"type\": \"horizontalBar\", \"dataset\": \"new_child\", \"sourceId\": \"src_analysis\", \"layout\": \"full\",\n                    \"encodings\": {\"x\": {\"field\": \"candidate_label\", \"type\": \"nominal\", \"label\": \"Candidate\"}, \"y\": {\"field\": \"identity_balanced_angular_mae_deg\", \"type\": \"quantitative\", \"label\": \"Angular error\", \"unit\": \"degrees\"}},\n                    \"valueFormat\": \"number\", \"palette\": {\"kind\": \"categorical\", \"name\": \"yellow\"}, \"settings\": {\"orientation\": \"horizontal\", \"sort\": \"ascending\", \"showValues\": True}, \"surface\": {\"surface\": \"explorer\", \"viewMode\": \"both\"},\n                },\n            ],\n            \"tables\": [\n                {\n                    \"id\": \"qa\", \"title\": \"Holdout lineage and boundary quality\", \"subtitle\": \"14 h persistence and entire-lineage ambiguity checks by identity\", \"showDescription\": True,\n                    \"dataset\": \"qa\", \"sourceId\": \"src_analysis\", \"layout\": \"full\", \"density\": \"spacious\",\n                    \"defaultSort\": {\"field\": \"identity\", \"direction\": \"asc\"},\n                    \"columns\": [\n                        {\"field\": \"identity\", \"label\": \"Identity\", \"type\": \"text\"},\n                        {\"field\": \"persistent_at_14\", \"label\": \"Persistent children\", \"format\": \"number\"},\n                        {\"field\": \"unambiguous_fraction\", \"label\": \"Unambiguous share\", \"format\": \"percent\"},\n                        {\"field\": \"parent_radius_min_px\", \"label\": \"Min parent radius\", \"format\": \"number\"},\n                        {\"field\": \"parent_radius_max_px\", \"label\": \"Max parent radius\", \"format\": \"number\"},\n                        {\"field\": \"boundary_at_search_ceiling\", \"label\": \"At search ceiling\", \"type\": \"text\"},\n                    ],\n                }\n            ],\n        },\n        \"snapshot\": {\n            \"version\": 1,\n            \"generatedAt\": generated,\n            \"status\": \"ready\",\n            \"datasets\": {\n                \"rank14\": clean_records(rank14),\n                \"time_compare\": clean_records(time_compare),\n                \"per_identity\": clean_records(per_identity),\n                \"controls\": clean_records(control_plot),\n                \"new_child\": clean_records(new_child),\n                \"qa\": clean_records(qa),\n                \"development_vs_holdout\": clean_records(dev_holdout),\n            },\n        },\n        \"sources\": sources,\n    }\n    # Portable report validation requires the exact chart/table selection SQL\n    # directly on every native evidence object. These DuckDB queries reproduce\n    # the reviewed snapshot rows from the durable T432 result files.\n    evidence_sql = {\n        \"rank14\": (\n            \"SELECT candidate, identity_balanced_score AS error_parent_radii, \"\n            \"identity_balanced_angular_mae_deg AS angular_mae_deg, \"\n            \"identity_balanced_radial_mae AS radial_mae_parent, point_count, rank \"\n            \"FROM read_csv_auto('T432_HOLDOUT_CANDIDATE_SCORES.csv') \"\n            \"WHERE target_type = 'persistent' AND target_hour = 14 \"\n            \"ORDER BY error_parent_radii ASC\"\n        ),\n        \"time_compare\": (\n            \"SELECT candidate, target_hour, identity_balanced_score AS error_parent_radii, rank, point_count \"\n            \"FROM read_csv_auto('T432_HOLDOUT_CANDIDATE_SCORES.csv') \"\n            \"WHERE target_type = 'persistent' AND target_hour IN (10, 14)\"\n        ),\n        \"identity14\": (\n            \"SELECT identity, candidate, mean_cartesian_error_parent, angular_mae_deg, radial_mae_parent \"\n            \"FROM read_csv_auto('T432_HOLDOUT_PER_IDENTITY_SCORES.csv') \"\n            \"WHERE candidate IN ('sqrt2_minus_1','exact_phi','fibonacci_8_21','three_eighths','development_fitted','quarter_turn')\"\n        ),\n        \"controls\": (\n            \"SELECT candidate, control, empirical_p_null_as_good_or_better \"\n            \"FROM read_csv_auto('T432_HOLDOUT_MECHANISM_CONTROLS.csv') \"\n            \"UNION ALL SELECT candidate, 'PIN1 time shuffled' AS control, \"\n            \"empirical_p_time_shuffle_as_good_or_better AS empirical_p_null_as_good_or_better \"\n            \"FROM read_csv_auto('T432_HOLDOUT_PIN1_TIME_SHUFFLE_CONTROL.csv')\"\n        ),\n        \"new_child\": (\n            \"SELECT candidate, identity_balanced_angular_mae_deg, rank, point_count \"\n            \"FROM read_csv_auto('T432_HOLDOUT_CLEAR_NEW_CHILD_SCORES.csv') \"\n            \"WHERE target_hour = 14 ORDER BY identity_balanced_angular_mae_deg ASC\"\n        ),\n        \"qa\": (\n            \"SELECT identity, persistent_at_14, unambiguous_fraction_scored_14 AS unambiguous_fraction, \"\n            \"parent_radius_min_px, parent_radius_max_px, parent_radius_max_px >= 359 AS boundary_at_search_ceiling \"\n            \"FROM read_json_auto('T432_HOLDOUT_PERSISTENT_PEAK_QA.json')\"\n        ),\n    }\n    evidence_tables = {\n        \"rank14\": [\"T432_HOLDOUT_CANDIDATE_SCORES.csv\"],\n        \"time_compare\": [\"T432_HOLDOUT_CANDIDATE_SCORES.csv\"],\n        \"identity14\": [\"T432_HOLDOUT_PER_IDENTITY_SCORES.csv\"],\n        \"controls\": [\"T432_HOLDOUT_MECHANISM_CONTROLS.csv\", \"T432_HOLDOUT_PIN1_TIME_SHUFFLE_CONTROL.csv\"],\n        \"new_child\": [\"T432_HOLDOUT_CLEAR_NEW_CHILD_SCORES.csv\"],\n        \"qa\": [\"T432_HOLDOUT_PERSISTENT_PEAK_QA.json\"],\n    }\n    for evidence in artifact[\"manifest\"][\"charts\"] + artifact[\"manifest\"][\"tables\"]:\n        evidence[\"source\"] = {\n            \"query\": {\n                \"sql\": evidence_sql[evidence[\"id\"]],\n                \"description\": f\"Select the reviewed rows used by the {evidence['id']} evidence block.\",\n                \"engine\": \"DuckDB\",\n                \"language\": \"sql\",\n            },\n            \"tables\": evidence_tables[evidence[\"id\"]],\n        }\n    output = ROOT / \"T432_report_artifact.json\"\n    output.write_text(json.dumps(artifact, indent=2, allow_nan=False), encoding=\"utf-8\")\n    print(output)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+        "description": "Candidate-blind PI registration, PIN1-supported persistent lineage tracking, frozen generator scoring and 2,000-draw mechanism controls.",
+        "filters": [
+          "ambiguous lineages excluded from primary scoring",
+          "14 h primary target",
+          "persistent identities balanced equally"
+        ],
+        "metric_definitions": [
+          "Persistent score = mean Cartesian prediction error in parent-radius units, averaged within identity then across identities.",
+          "New-child score = angular MAE because no causal early radial trajectory exists for a child first seen after 5 h.",
+          "Empirical p = (1 + null draws scoring as well as or better than observed) / 2001."
+        ],
+        "tables_used": [
+          "T432_HOLDOUT_CANDIDATE_SCORES.csv",
+          "T432_HOLDOUT_PREDICTED_POINTS.csv",
+          "T432_HOLDOUT_MECHANISM_CONTROLS.csv",
+          "T432_HOLDOUT_PIN1_TIME_SHUFFLE_CONTROL.csv",
+          "T432_HOLDOUT_PERSISTENT_PEAK_QA.json"
+        ]
+      }
+    }
+  ]
+}

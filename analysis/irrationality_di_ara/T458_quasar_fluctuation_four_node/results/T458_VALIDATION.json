@@ -1,0 +1,84 @@
+{
+  "test": "T458",
+  "checks_passed": 15,
+  "checks_total": 15,
+  "all_passed": true,
+  "assessment": "Real child-scale timing and claim boundary independently verified",
+  "checks": [
+    {
+      "check": "verbatim public source hash",
+      "passed": true,
+      "detail": "f4c3d963adad413f03d76d3c9fcbc149e01dd9eed3028781dd7544d92014b30a"
+    },
+    {
+      "check": "source row and four-child retention",
+      "passed": true,
+      "detail": "epochs=884; long rows=3536; images=['A', 'B', 'C', 'D']"
+    },
+    {
+      "check": "chronological split follows frozen season rule",
+      "passed": true,
+      "detail": "seasons=13; development=667; holdout=217"
+    },
+    {
+      "check": "source season summaries reconcile",
+      "passed": true,
+      "detail": "season row sum=884; source rows=884"
+    },
+    {
+      "check": "B-relative coordinate conversion retains branch orientation",
+      "passed": true,
+      "detail": "A: learned -10.3 d vs published -8.8 d; C: learned -6.3 d vs published -7.7 d; D: learned +5.6 d vs published +5.0 d"
+    },
+    {
+      "check": "reported median delay difference reconciles",
+      "passed": true,
+      "detail": "reported=1.400 d; recomputed=1.400 d"
+    },
+    {
+      "check": "learned timing beats zero lag on every holdout child",
+      "passed": true,
+      "detail": "A: 0.01469 < 0.02352; C: 0.01746 < 0.02414; D: 0.02118 < 0.02428"
+    },
+    {
+      "check": "orientation and chronology controls are worse",
+      "passed": true,
+      "detail": "max live=0.02118; min wrong=0.02728; min shuffled=0.08405"
+    },
+    {
+      "check": "holdout matched rows remain substantive",
+      "passed": true,
+      "detail": "A: 160; C: 181; D: 185"
+    },
+    {
+      "check": "candidate lower Di-ARA axes are bounded but not forced complements",
+      "passed": true,
+      "detail": "rows=615; median sum=2.482; exact forced closure=False"
+    },
+    {
+      "check": "Time child display coordinate remains local 0\u20132",
+      "passed": true,
+      "detail": "A: 2.000; C: 1.223; D: 1.087"
+    },
+    {
+      "check": "claim boundary keeps expansion node external",
+      "passed": true,
+      "detail": "Tests real child timing and Light/connection separation; does not observe a parent Space-expansion waveform."
+    },
+    {
+      "check": "bounded graph-heavy portable artifact",
+      "passed": true,
+      "detail": "charts=21; tables=4; max rows=1768; artifact bytes=2587650"
+    },
+    {
+      "check": "portable HTML contains key identities and coordinate amendment",
+      "passed": true,
+      "detail": "html bytes=839980"
+    },
+    {
+      "check": "independent static visual QA outputs exist",
+      "passed": true,
+      "detail": "timing bytes=373815; geometry bytes=486891"
+    }
+  ]
+}

@@ -1,6 +1,54 @@
 # ARA Framework — Master Prediction Ledger
 ## Dylan La Franchi, April 2026
 
+### T477 — prime child path/history Irrationality Di-ARA
+
+REGISTERED: 10 September 2026, after explicit six-question confirmation and before implementation/measurement | STATUS: SUPPORTED [opened prime-history comparison; interpretation pending]
+Orientation: prime-parent context above fixed lower-prime child q; x_P reused→open support, x_R low→unresolved history residual; prime-event order, no physical Time assignment.
+Fidelity: Dylan chose path/history first and returned the complete card with “EXACT ENOUGH TO TEST — proceed”; confirmation arrived after context recovery.
+Claim: fixed child histories in PN39 retain order-dependent successor information that the T348 history instrument distinguishes from the same values in shuffled order.
+Test: up to 32 prespecified log-spaced prime gates, 512 opened PN39 parent events; T348 support/residual/closure instrument; 256-event sensitivity.
+Prediction: primary 512-event median x_R is ≥0.25 below the median of 99 shared order permutations, conditional rank fraction ≤0.05; ≥16 eligible gates and calibration/support checks pass.
+Falsifier: an adequate failed gate rejects this limited comparison; degenerate null floors or failed instrument calibration make it INCONCLUSIVE.
+Rivals: ordinary persistence, training circular mean, same-value shared order permutations; no blind next-prime or mathematical irrationality claim.
+Protocol: `analysis/prime_irrationality_history/FROZEN_PROTOCOL_T477.md`; scientific input/code/protocol hashes to be sealed before measurement. T476 battery remains paused for source access.
+RAN: 10 September 2026 | Script: `analysis/prime_irrationality_history/analyze_history.py`, uncommitted against baseline `14baa9e1d18690a2c8c3386175616fcc33b9d290`; exact pre-run hashes in `freeze_manifest.json`.
+Raw result: 31 fixed gates, 512 opened parent integers; 30 eligible gates per window, constant q=2 excluded from skill. H=512 intact median x_R=0.630805, shared-null median=2.000000, difference=1.369195, conditional rank fraction=0.01. H=256 sensitivity: 0.598875 versus 2.000000, rank=0.01. Both registered gates pass; 54 calibration and 125 data checks pass.
+Geometry verdict: small finite supports can retain unresolved succession; middle gates carry low-residual ordered motion; largest gates reveal partial-circle observation and limited training coverage. x_P is unchanged by shuffling. Only constant q=2 has exact sampled closure within the available lags. Each child and all control closure curves are retained separately.
+Benchmark boundary: KNN beats persistence for 22/30 eligible gates at H=512, but median per-child loss/null is 0.315403 for KNN versus 0.067085 for persistence. No universal persistence advantage, blind next-prime forecast, infinite non-closure, or mathematical irrationality is claimed. Conditional rank is not a population probability about primes.
+Audit: independent support/closure/benchmark arithmetic passes; maximum closure discrepancy 9.02e-14. This is not independent scientific replication. No canonical claim tier is promoted.
+Interpretation (Dylan): pending result review; SUPPORTED is Astra's bounded rating of the registered comparison.
+Artifacts: `analysis/prime_irrationality_history/report.html`, `POST_TEST_RECORD.md`, `overview.svg`, `closure_examples.svg`, and complete native/assessment/control/closure data in `results/`.
+
+### T476 — Battery ARA response history to independent function
+
+REGISTERED: 9 September 2026, before new outcome/member access | STATUS: REGISTERED
+Orientation: up = continuing battery function/history; down = complete terminal pulse-response view; no physical Time poles assigned.
+Fidelity: Dylan confirmed the full six-question card with “EXACT ENOUGH TO TEST — proceed.”
+Claim: the approved ARA four-response history and independently measured current discharge energy jointly improve next-check energy forecasts beyond either view alone.
+Test: six Luh–Blank development cells, three reserved replicas; per-origin causal weighted ridge fits; independent EOC delivered-energy channel; no holdout fitting.
+Prediction: combined macro RMSE improves >=5% against history-only, current-function, persistence and recent-function trend, improving >=2/3 cells each; within 2% of ordinary raw-history rival.
+Falsifier: failed improvement/control gate rejects this predictive representation; fewer than six common forecasts on any transfer cell makes the registered three-cell claim measurement-limited.
+Rivals: current-state/context; pulse/ARA history; current-function; raw waveform history; persistence; recent-function trend; wrong-order history and shuffled-target controls.
+Protocol: `analysis/battery_ara_function_bridge/FROZEN_PROTOCOL_T476.md`; inherited and extended fidelity card preserved beside it. No run results yet.
+Preparation update, 9 September 2026: scientific protocol and code hashes frozen; 8/8 synthetic instrument checks pass. Full-discharge archive acquisition failed through official direct and browser routes (timeouts/HTTP 502; zero verified archive bytes). Dylan approved the displayed data-user terms. STATUS remains REGISTERED, pending source access: no new function measurements, transfer measurements or empirical forecasts were opened/run. See `analysis/battery_ara_function_bridge/ACCESS_LOG.md` and its clearly labelled preparation report. Source-access failure is neither positive nor negative ARA evidence.
+
+### T475 — Battery ARA response-history application
+
+REGISTERED: 9 September 2026, after Dylan confirmed the new cut and before implementation | STATUS: SUGGESTIVE [completed development geometry; no claim-tier promotion]
+Orientation: up = continuing cell history; down = the complete terminal-response diagnostic. No fixed octave ratio or physical 0/2 poles assigned.
+Claim under examination: the existing historical R_AB instrument can quantify the sampled response route lost by a battery endpoint-only description; no Time, causal-memory or forecast claim is registered.
+Test: six previously opened Luh–Blank development cells; primary ascending probes; full waveform states with fixed trapezoidal time weights; S, D, S−D and local four-state histories.
+Prediction/falsifier: exact straight paths give zero excess and reversal preserves final amounts; numerical failure invalidates the implementation. Empirical geometry is descriptive, with no predeclared positive effect or success gate.
+Rivals/checks: direct displacement; equal-sample and uncentred metrics; 2,000 fixed-endpoint order permutations; observed current, baseline, temperature and sampling gaps; synthetic noise-only path.
+Protocol and fidelity: `analysis/battery_ara_application/EXECUTION_SPEC_2026-09-09.md`; confirmed six-question card in the same directory. Independent function, unopened cells and outcomes remain reserved.
+RAN: 9 September 2026 | Script: `analysis/battery_ara_application/analyze_history.py`, uncommitted working-tree code against baseline `14baa9e1d18690a2c8c3386175616fcc33b9d290`; exact script/input hashes in its `results/source_manifest.json`.
+Raw result: 6 cells, 120 complete primary states, 114 transitions; final primary excess 3.377–11.316 mV, 14.31–65.06% of sampled route length. All six chronological routes are shorter than all 2,000 fixed-endpoint permutations per cell; positive excess persists under both declared metric alternatives.
+Controls: 56 arithmetic/source/scope checks pass, independently reconstructed to 2.13e-14 mV maximum error. Cumulative excess is nondecreasing by construction; reversal preserves final amount. Noise, context and sampling remain alternative sources of excess.
+Geometry verdict: complete response history contains sampled route information omitted by its endpoint; magnitude, direction and measurement schedule remain necessary. Benchmark verdict: numerical identities pass; no blind transfer, causal-memory, complete Connection/Time or forecasting claim was tested.
+Interpretation (Dylan): pending after result review. Astra's assessment is limited to descriptive development geometry, not an upgrade of the universal framework claim.
+Artifacts: `analysis/battery_ara_application/report.html`, `BATTERY_ARA_HISTORY_REPORT.md`, `POST_TEST_RECORD.md`, native results CSVs and scientific SVGs. Earlier terminal-calibration artifacts remain unchanged.
+
 ### T443 — delayed connection in genuine NANOGrav time slices
 
 **REGISTERED:** 27 August 2026 after T442 recovered the official
@@ -7032,3 +7080,16 @@ Energy storage mapped as two maximally-opposed stores (A1, A2) with a φ-handove
 **3 June 2026 — spin-lock feeder coupling on ENSO (best feeder version; small h=3 win, no long recovery):** Entrainment/locking picture. r_f=P_main/P_feeder (face-lock floor r=1=no info, g=√(r−1) capped); lock strength L=σ(Z) bounded; locked phasor cos(θ_f+2πh/P_f); +WWV/−SOI mirror. Degeneracy HANDLED (no blow-up; g=2.65/3.87). RESULT: **h=3 +0.834 = best of ALL methods** (small genuine short-horizon win, cleanest feeder coupling of the arc). BUT neutral mid (h=6-12), NO long-horizon recovery (h=18-24 below ARA; home_ar +0.20/+0.35 stays long champ). ARC: sand-flow(harmful)→φ-handover(neutral)→spin-lock(small h=3 win) — each cleaner, converging on "geometry buys marginal short-horizon edge, long horizons stay memory-dominated." Keeper insight: face-lock=no-info (degenerate feeders identifiable geometrically). Nothing graduates.
 
 **9 June 2026 — river landscape: conserved φ-thalweg + morphed-sphere regime map (Retrodiction/RIVER_LANDSCAPE_AND_THALWEG_RESULT.md):** Long exploratory arc from "does anything take energy OUT of ENSO?" to a validated state-space terrain. SIPHONS real (ENSO→WWV +0.011/→IOD +0.005/→PDO +0.001 = the 0.382 shed; SOI=anti-phase mirror −0.011) but FOLLOWERS — null for value (hurts post-1980), null for wobble (gap-imbalance lead +0.18 failed split-half → −0.11), drain-rate decay signature −0.12 redundant with own memory. CATCHMENT recombination = amplitude DISCRIMINATOR not recovery (24mo event-size corr +0.77 vs +0.61; spread-only, fails concentrated ECG QRS).
+
+## 14 December 2026 · Controlled spring work
+
+### T478 — The spring as a connection with its own cycle
+
+REGISTERED 14 December 2026 before implementation · synthetic instrument calibration · [card](analysis/coupled_springs/T478_spring_handover/T478_CARD_v1.md) · [protocol](analysis/coupled_springs/T478_spring_handover/T478_PROTOCOL_v1.md)
+Dylan selected the spring energy cut with both directions of loading. Test whether a circular timing rule predicts the next storage turn, whether the parent movement changes receiver work and whether external motion identifies active internal links.
+Prediction by Terra — exact linear timing and moving-parent release work to 10⁻⁵ in cycle and stored-energy units. Apply unchanged to a slack bundle. Compare straight traversal, missing direction, an equal split and a matched effective link. Numerical tolerance 10⁻⁶ for budgets and paired controls.
+Pre-run SHA-256 of card `F1FFC00AD8BB4967682838AB2BEECA08EFD16FD0AD09F7DD66E9B78F4FB114E2` and protocol `D53C82ED1E5CE83EDAF3AFDA2334EEB0DEC7932F7B98D1D62DBB267A6BD0ED82`.
+
+**Ran 14 December 2026 · mixed instrument result, synthetic only.** From a calibrated clock and oriented storage cut, the circular rule recovered the linear spring's turns within numerical tolerance. With link engagement, timing MAE was 2.797% of the storage cycle versus 4.754% for straight traversal and 9.489% without direction. Receiver error using common motion averaged 18.11% of peak link energy versus 102.75% assuming equal sharing. Both exactness gates failed for the slack and equivalent laws.
+
+**Geometry.** Loading and release took equal time while half the stored energy occurred away from half the interval. All 216 paired slack and effective releases had distinct active counts with the same external law by construction. A change in real microscopic connectivity remains untested. [Full report](analysis/coupled_springs/T478_spring_handover/README.md) · [3,888 timing and 648 work cases](analysis/coupled_springs/T478_spring_handover/results/summary.json) · [Second calculation](analysis/coupled_springs/T478_spring_handover/results/audit.json)

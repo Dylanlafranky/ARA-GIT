@@ -1,0 +1,3022 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "T431 \u2014 Whole-Identity Meristem Generator Test",
+    "description": "Frozen raw-image test of whether an asymmetric Phi child sequence generates and preserves a complete circular ARA identity.",
+    "generatedAt": "2026-08-25T02:28:45.432161+00:00",
+    "sources": [
+      {
+        "id": "protocol",
+        "label": "Frozen T431 protocol and amendment",
+        "path": "T431_FULL_IDENTITY_MERISTEM_PROTOCOL_FROZEN.md",
+        "query": {
+          "engine": "filesystem",
+          "language": "sql",
+          "sql": "SELECT * FROM read_text('T431_FULL_IDENTITY_MERISTEM_PROTOCOL_FROZEN.md')",
+          "description": "Read the parent/child identity, development/holdout split, candidates, nulls and frozen gates.",
+          "tables_used": [
+            "T431_FULL_IDENTITY_MERISTEM_PROTOCOL_FROZEN.md",
+            "T431_PROTOCOL_AMENDMENT_A_FROZEN.md"
+          ],
+          "filters": [
+            "Protocol frozen before child extraction and holdout scoring"
+          ],
+          "metric_definitions": [
+            "Primary metric: Hungarian-matched mean 2D child-location error in parent-radius units"
+          ]
+        }
+      },
+      {
+        "id": "results",
+        "label": "T431 candidate and holdout results",
+        "path": "results/T431_RESULTS.json",
+        "query": {
+          "engine": "duckdb",
+          "language": "sql",
+          "sql": "SELECT * FROM read_csv_auto('results/T431_CANDIDATE_SCORES.csv')",
+          "description": "Compare frozen angular generators on the untouched 10-hour child set.",
+          "tables_used": [
+            "results/T431_RESULTS.json",
+            "results/T431_CANDIDATE_SCORES.csv",
+            "results/T431_MATCHED_POINTS.csv"
+          ],
+          "filters": [
+            "0 h and 5 h development; 10 h untouched holdout; nine Phi-blind child peaks"
+          ],
+          "metric_definitions": [
+            "Lower mean error is better; coordinates are normalized by each observed parent radius"
+          ]
+        }
+      },
+      {
+        "id": "audit",
+        "label": "Independent numerical and instrument audit",
+        "path": "results/T431_INDEPENDENT_VALIDATION.json",
+        "query": {
+          "engine": "duckdb",
+          "language": "sql",
+          "sql": "SELECT * FROM read_json_auto('results/T431_INDEPENDENT_VALIDATION.json')",
+          "description": "Recompute ranks, null probabilities, sensitivity wins and hashes; audit detector interpretability separately.",
+          "tables_used": [
+            "results/T431_INDEPENDENT_VALIDATION.json",
+            "results/T431_DETECTED_CHILDREN.csv"
+          ],
+          "filters": [
+            "Physical alternatives are not interpreted when parent radius ratio exceeds 1.5 or any frame covers less than half the circle"
+          ],
+          "metric_definitions": [
+            "Numerical validity and physical instrument validity are separate gates"
+          ]
+        }
+      },
+      {
+        "id": "raw",
+        "label": "Raw SAM7 qDII/CLV3/DR5 microscopy",
+        "path": "https://zenodo.org/records/3737795",
+        "query": {
+          "engine": "web",
+          "language": "sql",
+          "sql": "SELECT raw_tif FROM zenodo_record_3737795 WHERE meristem='SAM7' AND hour IN (0,5,10)",
+          "description": "Raw four-channel microscopy for one living Arabidopsis meristem at 0, 5 and 10 hours.",
+          "tables_used": [
+            "SAM7 0 h TIF",
+            "SAM7 5 h TIF",
+            "SAM7 10 h TIF"
+          ],
+          "filters": [
+            "No published primordium labels used"
+          ],
+          "metric_definitions": [
+            "qDII = DIIV/TagBFP; auxin proxy = 1 \u2212 normalized qDII"
+          ]
+        }
+      },
+      {
+        "id": "paper",
+        "label": "Published SAM analysis and label-generation source",
+        "path": "https://elifesciences.org/articles/55832",
+        "query": {
+          "engine": "web",
+          "language": "sql",
+          "sql": "SELECT methods FROM article_55832",
+          "description": "Establishes the biological source and documents that published angular labels use a regular 137.5-degree spiral assumption.",
+          "tables_used": [
+            "eLife article 55832",
+            "sam_spaghetti source"
+          ],
+          "filters": [
+            "Published primordium ranks excluded from the independent Phi test"
+          ],
+          "metric_definitions": [
+            "Circularity audit: a label constructed with the golden angle cannot independently confirm that angle"
+          ]
+        }
+      }
+    ],
+    "cards": [
+      {
+        "id": "card_score",
+        "dataset": "cards",
+        "sourceId": "results",
+        "description": "Untouched 10-hour whole-identity reconstruction.",
+        "metrics": [
+          {
+            "label": "Exact Phi rank",
+            "field": "phi_rank",
+            "format": "number"
+          },
+          {
+            "label": "Exact Phi error",
+            "field": "phi_error",
+            "format": "number"
+          },
+          {
+            "label": "Winning error",
+            "field": "winner_error",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "card_audit",
+        "dataset": "cards",
+        "sourceId": "audit",
+        "description": "Numerical reproduction is clean; detector interpretability is not.",
+        "metrics": [
+          {
+            "label": "Numerical audit",
+            "field": "numerical_audit",
+            "format": "number"
+          },
+          {
+            "label": "Instrument-quality gate",
+            "field": "instrument_quality",
+            "format": "number"
+          }
+        ]
+      }
+    ],
+    "charts": [
+      {
+        "id": "candidate_error",
+        "title": "Exact Phi does not win the untouched whole-identity holdout",
+        "subtitle": "Lower is better; error is measured in observed parent-radius units",
+        "showDescription": true,
+        "intent": "comparison",
+        "question": "Which frozen child-sequence generator best reconstructs the 10-hour whole identity?",
+        "rationale": "The full ranking keeps Phi, rational neighbours, irrational alternatives, fitted recurrence and packing controls in the same test.",
+        "type": "bar",
+        "dataset": "scores",
+        "sourceId": "results",
+        "encodings": {
+          "x": {
+            "field": "candidate",
+            "type": "nominal",
+            "label": "Frozen generator"
+          },
+          "y": {
+            "field": "mean_error",
+            "type": "quantitative",
+            "label": "Mean 2D holdout error"
+          },
+          "color": {
+            "field": "family",
+            "type": "nominal",
+            "label": "Candidate family"
+          },
+          "tooltip": [
+            {
+              "field": "rank",
+              "type": "quantitative",
+              "label": "Rank"
+            },
+            {
+              "field": "angle_deg",
+              "type": "quantitative",
+              "label": "Step angle",
+              "unit": "degrees"
+            },
+            {
+              "field": "coverage_fraction",
+              "type": "quantitative",
+              "label": "Circular coverage"
+            },
+            {
+              "field": "collision_count",
+              "type": "quantitative",
+              "label": "Collisions"
+            }
+          ]
+        },
+        "xAxisTitle": "Frozen generator",
+        "yAxisTitle": "Mean matched 2D error (parent radii)",
+        "layout": "full"
+      },
+      {
+        "id": "detected_children",
+        "title": "Phi-blind detected children across the observed parent",
+        "subtitle": "Coordinates are centered and normalized independently by the observed parent boundary",
+        "showDescription": true,
+        "intent": "relationship",
+        "question": "Did the instrument recover a comparable whole identity at 0, 5 and 10 hours?",
+        "rationale": "A whole-identity generator is interpretable only when the observed child set covers comparable parent geometry at each time.",
+        "type": "scatter",
+        "dataset": "children",
+        "sourceId": "raw",
+        "encodings": {
+          "x": {
+            "field": "x",
+            "type": "quantitative",
+            "label": "Centered x / parent radius"
+          },
+          "y": {
+            "field": "y",
+            "type": "quantitative",
+            "label": "Centered y / parent radius"
+          },
+          "color": {
+            "field": "hour",
+            "type": "nominal",
+            "label": "Observed time"
+          },
+          "tooltip": [
+            {
+              "field": "radial_rank",
+              "type": "quantitative",
+              "label": "Radial child rank"
+            },
+            {
+              "field": "radius",
+              "type": "quantitative",
+              "label": "Normalized radius"
+            },
+            {
+              "field": "prominence",
+              "type": "quantitative",
+              "label": "Auxin-peak prominence"
+            }
+          ]
+        },
+        "xAxisTitle": "Centered x / parent radius",
+        "yAxisTitle": "Centered y / parent radius",
+        "layout": "full"
+      },
+      {
+        "id": "holdout_shape",
+        "title": "Exact Phi and the fitted generator miss different parts of the 10-hour identity",
+        "subtitle": "The fitted generator has lower aggregate error, but neither visually establishes a physical law",
+        "showDescription": true,
+        "intent": "relationship",
+        "question": "What spatial relation produced the score difference?",
+        "rationale": "The direct parent-plane view exposes where a low scalar error can still arise from imperfect child identity matching.",
+        "type": "scatter",
+        "dataset": "holdout",
+        "sourceId": "results",
+        "encodings": {
+          "x": {
+            "field": "x",
+            "type": "quantitative",
+            "label": "Centered x / parent radius"
+          },
+          "y": {
+            "field": "y",
+            "type": "quantitative",
+            "label": "Centered y / parent radius"
+          },
+          "color": {
+            "field": "series",
+            "type": "nominal",
+            "label": "Observed or predicted"
+          },
+          "tooltip": [
+            {
+              "field": "radial_rank",
+              "type": "quantitative",
+              "label": "Radial child rank"
+            },
+            {
+              "field": "radius",
+              "type": "quantitative",
+              "label": "Normalized radius"
+            }
+          ]
+        },
+        "xAxisTitle": "Centered x / parent radius",
+        "yAxisTitle": "Centered y / parent radius",
+        "layout": "full"
+      },
+      {
+        "id": "nulls",
+        "title": "Exact Phi remains inside every frozen null distribution",
+        "subtitle": "Each curve is an empirical error quantile; a Phi-specific result required the actual line below the 5th percentile",
+        "showDescription": true,
+        "intent": "trend",
+        "question": "Is exact Phi unusually predictive relative to random angle, broken phase and shuffled lineage?",
+        "rationale": "Null placement distinguishes a named geometric generator from a result obtainable after destroying its proposed mechanism.",
+        "type": "line",
+        "dataset": "null_ecdf",
+        "sourceId": "results",
+        "encodings": {
+          "x": {
+            "field": "quantile",
+            "type": "quantitative",
+            "label": "Null quantile"
+          },
+          "y": {
+            "field": "mean_error",
+            "type": "quantitative",
+            "label": "Mean 2D error"
+          },
+          "color": {
+            "field": "series",
+            "type": "nominal",
+            "label": "Null or actual"
+          }
+        },
+        "xAxisTitle": "Empirical quantile",
+        "yAxisTitle": "Mean matched 2D error",
+        "layout": "full"
+      },
+      {
+        "id": "sensitivity",
+        "title": "Exact Phi never ranks first as child count changes",
+        "subtitle": "The predeclared sensitivity range is 7\u201310 detected children",
+        "showDescription": true,
+        "intent": "trend",
+        "question": "Is the conclusion an artefact of selecting nine children?",
+        "rationale": "A real whole-identity generator should not depend on one convenient detector count.",
+        "type": "line",
+        "dataset": "sensitivity",
+        "sourceId": "results",
+        "encodings": {
+          "x": {
+            "field": "child_count",
+            "type": "quantitative",
+            "label": "Detected children"
+          },
+          "y": {
+            "field": "mean_error",
+            "type": "quantitative",
+            "label": "Mean 2D error"
+          },
+          "color": {
+            "field": "candidate",
+            "type": "nominal",
+            "label": "Generator"
+          },
+          "tooltip": [
+            {
+              "field": "rank",
+              "type": "quantitative",
+              "label": "Rank within count"
+            }
+          ]
+        },
+        "xAxisTitle": "Detected child count",
+        "yAxisTitle": "Mean matched 2D error",
+        "layout": "full"
+      },
+      {
+        "id": "quality",
+        "title": "The observed parent scale and child coverage are not stable enough",
+        "subtitle": "Radius is relative to 0 h; coverage is the occupied fraction of the circular parent",
+        "showDescription": true,
+        "intent": "comparison",
+        "question": "Why are non-Phi winners not promoted to physical generators?",
+        "rationale": "Large changes in the observation window can make one candidate fit the detector rather than the biological identity.",
+        "type": "bar",
+        "dataset": "quality",
+        "sourceId": "audit",
+        "encodings": {
+          "x": {
+            "field": "hour",
+            "type": "nominal",
+            "label": "Frame"
+          },
+          "y": {
+            "field": "parent_radius_relative_to_0h",
+            "type": "quantitative",
+            "label": "Parent radius relative to 0 h"
+          },
+          "color": {
+            "field": "hour",
+            "type": "nominal",
+            "label": "Frame"
+          },
+          "tooltip": [
+            {
+              "field": "parent_radius_px",
+              "type": "quantitative",
+              "label": "Parent radius",
+              "unit": "pixels"
+            },
+            {
+              "field": "angular_coverage",
+              "type": "quantitative",
+              "label": "Child angular coverage"
+            },
+            {
+              "field": "radial_span",
+              "type": "quantitative",
+              "label": "Child radial span"
+            }
+          ]
+        },
+        "xAxisTitle": "Observed frame",
+        "yAxisTitle": "Parent radius relative to 0 h",
+        "layout": "full"
+      }
+    ],
+    "tables": [
+      {
+        "id": "ranking",
+        "title": "Frozen candidate ranking",
+        "subtitle": "All candidates retain their own identity; lower primary error is better",
+        "showDescription": true,
+        "dataset": "scores",
+        "sourceId": "results",
+        "defaultSort": {
+          "field": "rank",
+          "direction": "asc"
+        },
+        "density": "spacious",
+        "layout": "full",
+        "columns": [
+          {
+            "field": "rank",
+            "label": "Rank",
+            "type": "number"
+          },
+          {
+            "field": "candidate",
+            "label": "Generator",
+            "type": "text"
+          },
+          {
+            "field": "family",
+            "label": "Family",
+            "type": "text"
+          },
+          {
+            "field": "angle_deg",
+            "label": "Angle (deg)",
+            "type": "number"
+          },
+          {
+            "field": "mean_error",
+            "label": "Mean error",
+            "type": "number"
+          },
+          {
+            "field": "angular_error_deg",
+            "label": "Angular error (deg)",
+            "type": "number"
+          },
+          {
+            "field": "coverage_fraction",
+            "label": "Coverage",
+            "type": "number"
+          },
+          {
+            "field": "collision_count",
+            "label": "Collisions",
+            "type": "number"
+          }
+        ]
+      },
+      {
+        "id": "quality_table",
+        "title": "Detector-quality audit by frame",
+        "subtitle": "These gates affect interpretation, not the frozen scores",
+        "showDescription": true,
+        "dataset": "quality",
+        "sourceId": "audit",
+        "defaultSort": {
+          "field": "hour",
+          "direction": "asc"
+        },
+        "density": "spacious",
+        "layout": "full",
+        "columns": [
+          {
+            "field": "hour",
+            "label": "Frame",
+            "type": "text"
+          },
+          {
+            "field": "parent_radius_px",
+            "label": "Parent radius (px)",
+            "type": "number"
+          },
+          {
+            "field": "parent_radius_relative_to_0h",
+            "label": "Radius / 0 h",
+            "type": "number"
+          },
+          {
+            "field": "angular_coverage",
+            "label": "Child angular coverage",
+            "type": "number"
+          },
+          {
+            "field": "radial_span",
+            "label": "Child radial span",
+            "type": "number"
+          }
+        ]
+      }
+    ],
+    "blocks": [
+      {
+        "id": "title",
+        "type": "markdown",
+        "body": "# T431 \u2014 Whole-Identity Meristem Generator Test"
+      },
+      {
+        "id": "summary",
+        "type": "markdown",
+        "sourceId": "audit",
+        "body": "## Technical summary\n\n**T431 does not support exact Phi as the unique whole-identity generator in this frozen cut.** Exact Phi ranked fourth on the untouched 10-hour frame (mean matched error 0.565 parent radii). It lost to the development-fitted sequence (0.513), a quarter turn (0.547), and the sqrt(2)-based irrational rotation (0.560). It nevertheless beat 3/8, Fibonacci 8/21, 1/e, and nearest-available-space, and it remained collision-free with 85.4% angular coverage.\n\n**The stronger alternative claim is instrument-limited.** The parent radius changed by 2.44\u00d7 and the detected 10-hour children occupied only 35.3% of the circle. The numerical audit passes exactly, but the detector-quality audit fails. The fitted winner can therefore describe this observation cut without yet identifying the meristem's physical generator.\n\n**Methodological gain:** the published primordium ranks were excluded because their angular score assumes a regular 137.5\u00b0 spiral. T431 instead reconstructed the parent and children directly from raw qDII/CLV3/DR5 images. This prevents the test from confirming Phi with labels that already contain Phi."
+      },
+      {
+        "id": "metrics",
+        "type": "metric-strip",
+        "cardIds": [
+          "card_score",
+          "card_audit"
+        ]
+      },
+      {
+        "id": "rank_intro",
+        "type": "markdown",
+        "body": "## Frozen holdout result\n\nThe result answers the approved ARA question: whether one asymmetric child sequence preserves the full circular parent identity through time. Phase, handedness and radial development were learned only from 0 h and 5 h; the 10 h child set remained untouched until scoring."
+      },
+      {
+        "id": "candidate_chart",
+        "type": "chart",
+        "chartId": "candidate_error"
+      },
+      {
+        "id": "rank_table",
+        "type": "table",
+        "tableId": "ranking"
+      },
+      {
+        "id": "shape_intro",
+        "type": "markdown",
+        "body": "## The observation cut, not merely the formula, limits the conclusion\n\nThe 0\u20132 ARA parent is the independently centered and bounded meristem. Its children are Phi-blind qDII minima (auxin-proxy peaks), ranked radially. A clean generator test requires the detector to recover comparable coverage of that same parent at each time. The positions below show why the scalar ranking is numerically real but physically underidentified."
+      },
+      {
+        "id": "detected",
+        "type": "chart",
+        "chartId": "detected_children"
+      },
+      {
+        "id": "holdout",
+        "type": "chart",
+        "chartId": "holdout_shape"
+      },
+      {
+        "id": "null_intro",
+        "type": "markdown",
+        "body": "## Phi-specific gates fail rather than merely miss first place\n\nExact Phi was not unusually accurate after breaking the proposed mechanism. Its empirical p-values were 0.322 against random angles, 0.197 against broken phase, and 0.129 against shuffled lineage. It also won zero of four child-count sensitivity cuts. This is why the result is not rescued by its good coverage or by beating several named neighbours."
+      },
+      {
+        "id": "null_chart",
+        "type": "chart",
+        "chartId": "nulls"
+      },
+      {
+        "id": "sensitivity_chart",
+        "type": "chart",
+        "chartId": "sensitivity"
+      },
+      {
+        "id": "quality_intro",
+        "type": "markdown",
+        "body": "## Data quality and physical interpretability\n\nThe frozen scores are preserved exactly. The separate quality gate asks whether the detector followed one comparable whole identity. It did not: the inferred radius increased from 49.2 to 86.7 to 120.1 pixels, and child angular coverage fell to 35.3% at 10 h. These changes can combine imaging scale, segmentation, tissue deformation, and genuine growth. T431 cannot separate them with one meristem and one projection method."
+      },
+      {
+        "id": "quality_chart",
+        "type": "chart",
+        "chartId": "quality"
+      },
+      {
+        "id": "quality_table_block",
+        "type": "table",
+        "tableId": "quality_table"
+      },
+      {
+        "id": "scope",
+        "type": "markdown",
+        "sourceId": "protocol",
+        "body": "## Scope, definitions and frozen method\n\n- **Who:** one living Arabidopsis shoot-apical meristem (SAM7).\n- **What:** complete parent boundary plus nine independently detected child auxin peaks; angle and radial development kept as separate coordinates.\n- **When:** 0 h and 5 h development; untouched 10 h holdout.\n- **Where:** raw 3D qDII\u2013CLV3\u2013DR5 microscopy projected at the 95th z percentile.\n- **Why:** test whether an asymmetric child sequence generates and preserves the whole circular ARA identity, rather than searching for a golden-looking spiral.\n- **How:** Phi-blind peak detection, independent parent normalization, phase/handedness fitting on development only, radial extrapolation, Hungarian 2D matching, named candidates, mechanism-breaking nulls, and child-count sensitivity."
+      },
+      {
+        "id": "limits",
+        "type": "markdown",
+        "sourceId": "audit",
+        "body": "## Limitations and robustness\n\nThe numerical audit reproduced every rank, p-value, sensitivity result, source hash and protocol hash. The raw detector avoided golden-angle label leakage, but it did not track named biological primordia across time. Radial rank is therefore a geometric ordering, not a verified lineage. Registration uses tissue texture and each frame has an independently segmented boundary. One meristem cannot establish cross-identity recurrence. The post-result DR5 analysis also did not rescue Phi: exact Phi ranked seventh there."
+      },
+      {
+        "id": "next",
+        "type": "markdown",
+        "body": "## Recommended T432\n\nUse a raw time-lapse dataset with persistent cell/primordium identifiers or optical-flow lineage, a stable microscope scale, and at least six time points. Freeze the parent boundary and child identities without any angular prior. Learn development on the first half, then predict multiple future whole identities. Require exact Phi to beat fitted, 3/8, Fibonacci, other irrational, packing and lineage-destroying controls on every held-out identity\u2014not just one endpoint. That directly tests your observation that Phi became clearer when whole identities were followed for longer."
+      },
+      {
+        "id": "questions",
+        "type": "markdown",
+        "body": "## Further questions\n\n- Does Phi improve with temporal depth once the same children are actually tracked?\n- Is its surviving advantage primarily collision avoidance/coverage rather than point prediction?\n- Does the generator change with developmental zone, making the fitted 105\u00b0 step a mixed-rung projection rather than a competing constant?\n- Can a full 3D spherical surface cut remove the strong projection/segmentation changes seen here?"
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-08-25T02:28:45.432161+00:00",
+    "status": "ready",
+    "datasets": {
+      "cards": [
+        {
+          "phi_rank": 4,
+          "phi_error": 0.5650113817705705,
+          "winner_error": 0.5127959487601557,
+          "numerical_audit": 1,
+          "instrument_quality": 0
+        }
+      ],
+      "scores": [
+        {
+          "candidate": "Development-fitted",
+          "candidate_key": "development_fitted",
+          "rank": 1,
+          "family": "Irrational",
+          "angle_deg": 105.1883116619417,
+          "mean_error": 0.5127959487601557,
+          "median_error": 0.43990705619796067,
+          "angular_error_deg": 45.97268790573707,
+          "radial_error": 0.21440238988863,
+          "coverage_fraction": 0.8312409815339811,
+          "collision_count": 0
+        },
+        {
+          "candidate": "Quarter turn",
+          "candidate_key": "quarter",
+          "rank": 2,
+          "family": "Rational",
+          "angle_deg": 90.0,
+          "mean_error": 0.5471649801094042,
+          "median_error": 0.4666289110221482,
+          "angular_error_deg": 49.26743242489455,
+          "radial_error": 0.1535512366913611,
+          "coverage_fraction": 0.75,
+          "collision_count": 1
+        },
+        {
+          "candidate": "sqrt(2)",
+          "candidate_key": "sqrt2",
+          "rank": 3,
+          "family": "Irrational",
+          "angle_deg": 149.11688245431426,
+          "mean_error": 0.5596647528338596,
+          "median_error": 0.4699409925568177,
+          "angular_error_deg": 50.86945524921667,
+          "radial_error": 0.19130041228603484,
+          "coverage_fraction": 0.8284271247461903,
+          "collision_count": 0
+        },
+        {
+          "candidate": "Exact Phi",
+          "candidate_key": "exact_phi",
+          "rank": 4,
+          "family": "Irrational",
+          "angle_deg": 137.50776405003785,
+          "mean_error": 0.5650113817705705,
+          "median_error": 0.6256543638849574,
+          "angular_error_deg": 53.138012891499706,
+          "radial_error": 0.2805790396444282,
+          "coverage_fraction": 0.8541019662496842,
+          "collision_count": 0
+        },
+        {
+          "candidate": "Fibonacci 8/21",
+          "candidate_key": "fibonacci_8_21",
+          "rank": 5,
+          "family": "Rational",
+          "angle_deg": 137.14285714285714,
+          "mean_error": 0.5713467299710735,
+          "median_error": 0.625850653583935,
+          "angular_error_deg": 53.46716265750291,
+          "radial_error": 0.28057903964442826,
+          "coverage_fraction": 0.8571428571428565,
+          "collision_count": 0
+        },
+        {
+          "candidate": "3/8",
+          "candidate_key": "three_eighths",
+          "rank": 6,
+          "family": "Rational",
+          "angle_deg": 135.0,
+          "mean_error": 0.6007841750237252,
+          "median_error": 0.583641527417041,
+          "angular_error_deg": 52.67444480097284,
+          "radial_error": 0.1915804436963091,
+          "coverage_fraction": 0.8749999999999999,
+          "collision_count": 0
+        },
+        {
+          "candidate": "1/e",
+          "candidate_key": "one_over_e",
+          "rank": 7,
+          "family": "Irrational",
+          "angle_deg": 132.43659882171923,
+          "mean_error": 0.6300386238391957,
+          "median_error": 0.5771317417112074,
+          "angular_error_deg": 57.43739136084113,
+          "radial_error": 0.17640324660388115,
+          "coverage_fraction": 0.8393972058572116,
+          "collision_count": 0
+        },
+        {
+          "candidate": "Third turn",
+          "candidate_key": "third",
+          "rank": 8,
+          "family": "Rational",
+          "angle_deg": 120.0,
+          "mean_error": 0.6364249082914112,
+          "median_error": 0.5734080532734998,
+          "angular_error_deg": 53.2287856010728,
+          "radial_error": 0.220524468653501,
+          "coverage_fraction": 0.6666666666666666,
+          "collision_count": 2
+        },
+        {
+          "candidate": "Nearest available space",
+          "candidate_key": "nearest_available_space",
+          "rank": 9,
+          "family": "Packing",
+          "angle_deg": null,
+          "mean_error": 0.6494253467850564,
+          "median_error": 0.5658257635052866,
+          "angular_error_deg": 58.18424760805454,
+          "radial_error": 0.1626427172763793,
+          "coverage_fraction": 0.8482061684660857,
+          "collision_count": 0
+        },
+        {
+          "candidate": "Half turn",
+          "candidate_key": "half",
+          "rank": 10,
+          "family": "Rational",
+          "angle_deg": 180.0,
+          "mean_error": 0.8295829989350139,
+          "median_error": 0.5520335320593395,
+          "angular_error_deg": 82.64207565832895,
+          "radial_error": 0.1624039385459756,
+          "coverage_fraction": 0.5,
+          "collision_count": 4
+        }
+      ],
+      "children": [
+        {
+          "hour": "0 h",
+          "x": 0.12530486520924342,
+          "y": -0.14407600644094337,
+          "radius": 0.19094293618009914,
+          "radial_rank": 0,
+          "prominence": 0.25055691599845886
+        },
+        {
+          "hour": "0 h",
+          "x": -0.19984846835385714,
+          "y": 0.12011107707907583,
+          "radius": 0.2331653515007715,
+          "radial_rank": 1,
+          "prominence": 0.23294685781002045
+        },
+        {
+          "hour": "0 h",
+          "x": -0.22017055170155092,
+          "y": -0.22536433983171852,
+          "radius": 0.315062148637934,
+          "radial_rank": 2,
+          "prominence": 0.23080222308635712
+        },
+        {
+          "hour": "0 h",
+          "x": 0.4098140320769564,
+          "y": 0.09978899373138204,
+          "radius": 0.4217883167622053,
+          "radial_rank": 3,
+          "prominence": 0.24657201766967773
+        },
+        {
+          "hour": "0 h",
+          "x": -0.3624251351354074,
+          "y": 0.34365399390370743,
+          "radius": 0.49944974332147546,
+          "radial_rank": 4,
+          "prominence": 0.24521714448928833
+        },
+        {
+          "hour": "0 h",
+          "x": -0.05759388492000065,
+          "y": 0.6078410774237266,
+          "radius": 0.6105635355831652,
+          "radial_rank": 5,
+          "prominence": 0.2835586667060852
+        },
+        {
+          "hour": "0 h",
+          "x": 0.6943231989446694,
+          "y": 0.09978899373138204,
+          "radius": 0.7014574455109025,
+          "radial_rank": 6,
+          "prominence": 0.24820952117443085
+        },
+        {
+          "hour": "0 h",
+          "x": 0.6943231989446694,
+          "y": 0.5468748273806453,
+          "radius": 0.8838307425154261,
+          "radial_rank": 7,
+          "prominence": 0.23466074466705322
+        },
+        {
+          "hour": "0 h",
+          "x": 0.7959336156831384,
+          "y": 0.38429816059909505,
+          "radius": 0.8838525877171383,
+          "radial_rank": 8,
+          "prominence": 0.2177117019891739
+        },
+        {
+          "hour": "5 h",
+          "x": -0.2252791077985083,
+          "y": -0.09096585492706201,
+          "radius": 0.24295156548806845,
+          "radial_rank": 0,
+          "prominence": 0.32682931423187256
+        },
+        {
+          "hour": "5 h",
+          "x": 0.0169611040020443,
+          "y": -0.26399457764174245,
+          "radius": 0.26453887440829965,
+          "radial_rank": 1,
+          "prominence": 0.3963239789009094
+        },
+        {
+          "hour": "5 h",
+          "x": 0.09770784126889516,
+          "y": 0.3012325832262136,
+          "radius": 0.3166826352084454,
+          "radial_rank": 2,
+          "prominence": 0.32907190918922424
+        },
+        {
+          "hour": "5 h",
+          "x": -0.23681435597948697,
+          "y": -0.42548805217544416,
+          "radius": 0.48695084119655513,
+          "radial_rank": 3,
+          "prominence": 0.3503516614437103
+        },
+        {
+          "hour": "5 h",
+          "x": -0.27142010052242305,
+          "y": -0.7830807457857837,
+          "radius": 0.8287848486718501,
+          "radial_rank": 4,
+          "prominence": 0.42069095373153687
+        },
+        {
+          "hour": "5 h",
+          "x": -0.7789710204854856,
+          "y": -0.3447413149085933,
+          "radius": 0.8518464796905043,
+          "radial_rank": 5,
+          "prominence": 0.3298265337944031
+        },
+        {
+          "hour": "5 h",
+          "x": -0.8481825095713578,
+          "y": 0.22048584595936274,
+          "radius": 0.8763718262308426,
+          "radial_rank": 6,
+          "prominence": 0.3263659179210663
+        },
+        {
+          "hour": "5 h",
+          "x": -0.6751537868566774,
+          "y": -0.5639110303471885,
+          "radius": 0.8796751025544257,
+          "radial_rank": 7,
+          "prominence": 0.35694628953933716
+        },
+        {
+          "hour": "5 h",
+          "x": -0.4213783268751461,
+          "y": -0.7946159939667624,
+          "radius": 0.899429970719168,
+          "radial_rank": 8,
+          "prominence": 0.34672918915748596
+        },
+        {
+          "hour": "10 h",
+          "x": -0.3069739296944105,
+          "y": 0.1049642022578261,
+          "radius": 0.3244232995141544,
+          "radial_rank": 0,
+          "prominence": 0.46215543150901794
+        },
+        {
+          "hour": "10 h",
+          "x": -0.38191674432259365,
+          "y": 0.3714275431580328,
+          "radius": 0.5327464869995687,
+          "radial_rank": 1,
+          "prominence": 0.4273718595504761
+        },
+        {
+          "hour": "10 h",
+          "x": 0.5507049488281297,
+          "y": 0.3714275431580328,
+          "radius": 0.6642547406531664,
+          "radial_rank": 2,
+          "prominence": 0.46466773748397827
+        },
+        {
+          "hour": "10 h",
+          "x": -0.37358976491946216,
+          "y": 0.6212369252519765,
+          "radius": 0.7249169812806904,
+          "radial_rank": 3,
+          "prominence": 0.3687232732772827
+        },
+        {
+          "hour": "10 h",
+          "x": -0.515148414772697,
+          "y": 0.5379671312206619,
+          "radius": 0.7448399314729384,
+          "radial_rank": 4,
+          "prominence": 0.3670177459716797
+        },
+        {
+          "hour": "10 h",
+          "x": -0.6650340440290632,
+          "y": 0.3964084813674271,
+          "radius": 0.7742157088419737,
+          "radial_rank": 5,
+          "prominence": 0.49351686239242554
+        },
+        {
+          "hour": "10 h",
+          "x": 0.09272108165589947,
+          "y": 0.7877765133146056,
+          "radius": 0.7932143681966162,
+          "radial_rank": 6,
+          "prominence": 0.49470990896224976
+        },
+        {
+          "hour": "10 h",
+          "x": 0.3258765049435803,
+          "y": 0.7378146368958169,
+          "radius": 0.806576676387279,
+          "radial_rank": 7,
+          "prominence": 0.47155463695526123
+        },
+        {
+          "hour": "10 h",
+          "x": 0.575685887037524,
+          "y": 0.7128336986864225,
+          "radius": 0.9162674950674319,
+          "radial_rank": 8,
+          "prominence": 0.3658800423145294
+        }
+      ],
+      "holdout": [
+        {
+          "hour": "10 h",
+          "x": -0.3069739296944105,
+          "y": 0.1049642022578261,
+          "radius": 0.3244232995141544,
+          "radial_rank": 0,
+          "prominence": 0.46215543150901794,
+          "series": "Observed 10 h"
+        },
+        {
+          "hour": "10 h",
+          "x": -0.38191674432259365,
+          "y": 0.3714275431580328,
+          "radius": 0.5327464869995687,
+          "radial_rank": 1,
+          "prominence": 0.4273718595504761,
+          "series": "Observed 10 h"
+        },
+        {
+          "hour": "10 h",
+          "x": 0.5507049488281297,
+          "y": 0.3714275431580328,
+          "radius": 0.6642547406531664,
+          "radial_rank": 2,
+          "prominence": 0.46466773748397827,
+          "series": "Observed 10 h"
+        },
+        {
+          "hour": "10 h",
+          "x": -0.37358976491946216,
+          "y": 0.6212369252519765,
+          "radius": 0.7249169812806904,
+          "radial_rank": 3,
+          "prominence": 0.3687232732772827,
+          "series": "Observed 10 h"
+        },
+        {
+          "hour": "10 h",
+          "x": -0.515148414772697,
+          "y": 0.5379671312206619,
+          "radius": 0.7448399314729384,
+          "radial_rank": 4,
+          "prominence": 0.3670177459716797,
+          "series": "Observed 10 h"
+        },
+        {
+          "hour": "10 h",
+          "x": -0.6650340440290632,
+          "y": 0.3964084813674271,
+          "radius": 0.7742157088419737,
+          "radial_rank": 5,
+          "prominence": 0.49351686239242554,
+          "series": "Observed 10 h"
+        },
+        {
+          "hour": "10 h",
+          "x": 0.09272108165589947,
+          "y": 0.7877765133146056,
+          "radius": 0.7932143681966162,
+          "radial_rank": 6,
+          "prominence": 0.49470990896224976,
+          "series": "Observed 10 h"
+        },
+        {
+          "hour": "10 h",
+          "x": 0.3258765049435803,
+          "y": 0.7378146368958169,
+          "radius": 0.806576676387279,
+          "radial_rank": 7,
+          "prominence": 0.47155463695526123,
+          "series": "Observed 10 h"
+        },
+        {
+          "hour": "10 h",
+          "x": 0.575685887037524,
+          "y": 0.7128336986864225,
+          "radius": 0.9162674950674319,
+          "radial_rank": 8,
+          "prominence": 0.3658800423145294,
+          "series": "Observed 10 h"
+        },
+        {
+          "series": "Exact Phi",
+          "hour": "10 h prediction",
+          "x": 0.2718298893648048,
+          "y": 0.1144990295244222,
+          "radius": 0.2949601947960377,
+          "radial_rank": 0,
+          "prominence": 0.0
+        },
+        {
+          "series": "Exact Phi",
+          "hour": "10 h prediction",
+          "x": -0.27867863049110836,
+          "y": 0.09951064160581322,
+          "radius": 0.29591239731582775,
+          "radial_rank": 1,
+          "prominence": 0.0
+        },
+        {
+          "series": "Exact Phi",
+          "hour": "10 h prediction",
+          "x": 0.1487329518070984,
+          "y": -0.2814167485793565,
+          "radius": 0.3183031217789568,
+          "radial_rank": 2,
+          "prominence": 0.0
+        },
+        {
+          "series": "Exact Phi",
+          "hour": "10 h prediction",
+          "x": 0.1394982911971598,
+          "y": 0.5341997709297129,
+          "radius": 0.552113365630905,
+          "radial_rank": 3,
+          "prominence": 0.0
+        },
+        {
+          "series": "Exact Phi",
+          "hour": "10 h prediction",
+          "x": -0.7726887425220333,
+          "y": -0.4993516868698041,
+          "radius": 0.92,
+          "radial_rank": 4,
+          "prominence": 0.0
+        },
+        {
+          "series": "Exact Phi",
+          "hour": "10 h prediction",
+          "x": 0.907063849080892,
+          "y": -0.1537373529450693,
+          "radius": 0.92,
+          "radial_rank": 5,
+          "prominence": 0.0
+        },
+        {
+          "series": "Exact Phi",
+          "hour": "10 h prediction",
+          "x": -0.5649925629623263,
+          "y": 0.7260739657894792,
+          "radius": 0.92,
+          "radial_rank": 6,
+          "prominence": 0.0
+        },
+        {
+          "series": "Exact Phi",
+          "hour": "10 h prediction",
+          "x": -0.07027755188220054,
+          "y": -0.8726943308406012,
+          "radius": 0.8755194625934253,
+          "radial_rank": 7,
+          "prominence": 0.0
+        },
+        {
+          "series": "Exact Phi",
+          "hour": "10 h prediction",
+          "x": 0.6702418661375174,
+          "y": 0.622907937210923,
+          "radius": 0.9150073537211977,
+          "radial_rank": 8,
+          "prominence": 0.0
+        },
+        {
+          "series": "Development-fitted",
+          "hour": "10 h prediction",
+          "x": 0.26068596234067276,
+          "y": 0.13800125199661734,
+          "radius": 0.29496019479603774,
+          "radial_rank": 0,
+          "prominence": 0.0
+        },
+        {
+          "series": "Development-fitted",
+          "hour": "10 h prediction",
+          "x": -0.20212900165821196,
+          "y": 0.2161203682530984,
+          "radius": 0.29591239731582775,
+          "radial_rank": 1,
+          "prominence": 0.0
+        },
+        {
+          "series": "Development-fitted",
+          "hour": "10 h prediction",
+          "x": -0.16738991240825715,
+          "y": -0.2707351003438332,
+          "radius": 0.31830312177895687,
+          "radial_rank": 2,
+          "prominence": 0.0
+        },
+        {
+          "series": "Development-fitted",
+          "hour": "10 h prediction",
+          "x": 0.5292694191163091,
+          "y": -0.15717204107782676,
+          "radius": 0.552113365630905,
+          "radial_rank": 3,
+          "prominence": 0.0
+        },
+        {
+          "series": "Development-fitted",
+          "hour": "10 h prediction",
+          "x": 0.021691375036399077,
+          "y": 0.9197442493699161,
+          "radius": 0.92,
+          "radial_rank": 4,
+          "prominence": 0.0
+        },
+        {
+          "series": "Development-fitted",
+          "hour": "10 h prediction",
+          "x": -0.8933005203002773,
+          "y": -0.2200322258926038,
+          "radius": 0.9199999999999999,
+          "radial_rank": 5,
+          "prominence": 0.0
+        },
+        {
+          "series": "Development-fitted",
+          "hour": "10 h prediction",
+          "x": 0.446384358349399,
+          "y": -0.8044507471691449,
+          "radius": 0.92,
+          "radial_rank": 6,
+          "prominence": 0.0
+        },
+        {
+          "series": "Development-fitted",
+          "hour": "10 h prediction",
+          "x": 0.6275209445297364,
+          "y": 0.610534023258645,
+          "radius": 0.8755194625934253,
+          "radial_rank": 7,
+          "prominence": 0.0
+        },
+        {
+          "series": "Development-fitted",
+          "hour": "10 h prediction",
+          "x": -0.787603375940308,
+          "y": 0.4657460462218642,
+          "radius": 0.9150073537211978,
+          "radial_rank": 8,
+          "prominence": 0.0
+        }
+      ],
+      "sensitivity": [
+        {
+          "child_count": 7,
+          "candidate": "Exact Phi",
+          "mean_error": 0.5676712436883098,
+          "rank": 2
+        },
+        {
+          "child_count": 7,
+          "candidate": "3/8",
+          "mean_error": 0.6720465289854312,
+          "rank": 6
+        },
+        {
+          "child_count": 7,
+          "candidate": "Fibonacci 8/21",
+          "mean_error": 0.5702408166009952,
+          "rank": 3
+        },
+        {
+          "child_count": 7,
+          "candidate": "1/e",
+          "mean_error": 0.6436929743095535,
+          "rank": 5
+        },
+        {
+          "child_count": 7,
+          "candidate": "sqrt(2)",
+          "mean_error": 0.5603743370668741,
+          "rank": 1
+        },
+        {
+          "child_count": 7,
+          "candidate": "Development-fitted",
+          "mean_error": 0.6369139061275346,
+          "rank": 4
+        },
+        {
+          "child_count": 8,
+          "candidate": "Exact Phi",
+          "mean_error": 0.6312761718662182,
+          "rank": 4
+        },
+        {
+          "child_count": 8,
+          "candidate": "3/8",
+          "mean_error": 0.6163683576748168,
+          "rank": 3
+        },
+        {
+          "child_count": 8,
+          "candidate": "Fibonacci 8/21",
+          "mean_error": 0.6315656154878087,
+          "rank": 5
+        },
+        {
+          "child_count": 8,
+          "candidate": "1/e",
+          "mean_error": 0.5921786508824904,
+          "rank": 2
+        },
+        {
+          "child_count": 8,
+          "candidate": "sqrt(2)",
+          "mean_error": 0.6628337980969673,
+          "rank": 6
+        },
+        {
+          "child_count": 8,
+          "candidate": "Development-fitted",
+          "mean_error": 0.5141556128306392,
+          "rank": 1
+        },
+        {
+          "child_count": 9,
+          "candidate": "Exact Phi",
+          "mean_error": 0.5650113817705705,
+          "rank": 3
+        },
+        {
+          "child_count": 9,
+          "candidate": "3/8",
+          "mean_error": 0.6007841750237252,
+          "rank": 5
+        },
+        {
+          "child_count": 9,
+          "candidate": "Fibonacci 8/21",
+          "mean_error": 0.5713467299710735,
+          "rank": 4
+        },
+        {
+          "child_count": 9,
+          "candidate": "1/e",
+          "mean_error": 0.6300386238391957,
+          "rank": 6
+        },
+        {
+          "child_count": 9,
+          "candidate": "sqrt(2)",
+          "mean_error": 0.5596647528338596,
+          "rank": 2
+        },
+        {
+          "child_count": 9,
+          "candidate": "Development-fitted",
+          "mean_error": 0.5127959487601557,
+          "rank": 1
+        },
+        {
+          "child_count": 10,
+          "candidate": "Exact Phi",
+          "mean_error": 0.5247815700127887,
+          "rank": 5
+        },
+        {
+          "child_count": 10,
+          "candidate": "3/8",
+          "mean_error": 0.5136882043694246,
+          "rank": 3
+        },
+        {
+          "child_count": 10,
+          "candidate": "Fibonacci 8/21",
+          "mean_error": 0.5237388511723482,
+          "rank": 4
+        },
+        {
+          "child_count": 10,
+          "candidate": "1/e",
+          "mean_error": 0.5088158757974222,
+          "rank": 2
+        },
+        {
+          "child_count": 10,
+          "candidate": "sqrt(2)",
+          "mean_error": 0.5936074042229184,
+          "rank": 6
+        },
+        {
+          "child_count": 10,
+          "candidate": "Development-fitted",
+          "mean_error": 0.4788736418579309,
+          "rank": 1
+        }
+      ],
+      "null_ecdf": [
+        {
+          "quantile": 0.01,
+          "mean_error": 0.3345673823106361,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.02,
+          "mean_error": 0.3595876924135411,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.03,
+          "mean_error": 0.37962151323641924,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.04,
+          "mean_error": 0.4000575061097719,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.05,
+          "mean_error": 0.41090021410808963,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.060000000000000005,
+          "mean_error": 0.4223403381025288,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.06999999999999999,
+          "mean_error": 0.43194422044589614,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.08,
+          "mean_error": 0.4394420138342977,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.09,
+          "mean_error": 0.4482196988369756,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.09999999999999999,
+          "mean_error": 0.4539071308362773,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.11,
+          "mean_error": 0.46302737198359456,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.12,
+          "mean_error": 0.46889079342564977,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.13,
+          "mean_error": 0.4737697739498206,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.14,
+          "mean_error": 0.4805538190020174,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.15000000000000002,
+          "mean_error": 0.48643075508318,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.16,
+          "mean_error": 0.49361380025469814,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.17,
+          "mean_error": 0.4996889442850922,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.18000000000000002,
+          "mean_error": 0.5052980398944297,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.19,
+          "mean_error": 0.5086893714535079,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.2,
+          "mean_error": 0.5134314747935056,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.21000000000000002,
+          "mean_error": 0.5185487216173891,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.22,
+          "mean_error": 0.522384223897899,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.23,
+          "mean_error": 0.5278939063712358,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.24000000000000002,
+          "mean_error": 0.533275885049917,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.25,
+          "mean_error": 0.5379116336383367,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.26,
+          "mean_error": 0.5421853829799388,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.27,
+          "mean_error": 0.5469989383889035,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.28,
+          "mean_error": 0.5505687886265432,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.29000000000000004,
+          "mean_error": 0.5536135122468148,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.3,
+          "mean_error": 0.5572859036215136,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.31,
+          "mean_error": 0.5611890439041805,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.32,
+          "mean_error": 0.5637421678320383,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.33,
+          "mean_error": 0.568926274912805,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.34,
+          "mean_error": 0.5712412835921513,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.35000000000000003,
+          "mean_error": 0.5757697979817546,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.36000000000000004,
+          "mean_error": 0.579313119341078,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.37,
+          "mean_error": 0.5839498795977726,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.38,
+          "mean_error": 0.586863475243111,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.39,
+          "mean_error": 0.5907153240661829,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.4,
+          "mean_error": 0.5946014870025995,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.41000000000000003,
+          "mean_error": 0.597849958996945,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.42000000000000004,
+          "mean_error": 0.6017291246790657,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.43,
+          "mean_error": 0.6052638036567526,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.44,
+          "mean_error": 0.6083827159829545,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.45,
+          "mean_error": 0.6108988598150851,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.46,
+          "mean_error": 0.6151546473694836,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.47000000000000003,
+          "mean_error": 0.6185839894974116,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.48000000000000004,
+          "mean_error": 0.6224785304180906,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.49,
+          "mean_error": 0.6259204641900059,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.5,
+          "mean_error": 0.6289434494413815,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.51,
+          "mean_error": 0.6333243489863127,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.52,
+          "mean_error": 0.6388355755570422,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.53,
+          "mean_error": 0.6420903315411057,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.54,
+          "mean_error": 0.6448490796609326,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.55,
+          "mean_error": 0.6485852838606504,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.56,
+          "mean_error": 0.6534165200635342,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.5700000000000001,
+          "mean_error": 0.6562790649696978,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.5800000000000001,
+          "mean_error": 0.6601379842763774,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.59,
+          "mean_error": 0.6635954149558464,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.6,
+          "mean_error": 0.6671516960204117,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.61,
+          "mean_error": 0.6703919810498553,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.62,
+          "mean_error": 0.673958060561534,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.63,
+          "mean_error": 0.6780824695385672,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.64,
+          "mean_error": 0.6841178291421741,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.65,
+          "mean_error": 0.6868740236279559,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.66,
+          "mean_error": 0.6928316275997497,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.67,
+          "mean_error": 0.6976633072895128,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.68,
+          "mean_error": 0.7005930565035317,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.6900000000000001,
+          "mean_error": 0.7056392773196567,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.7000000000000001,
+          "mean_error": 0.710126389511392,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.7100000000000001,
+          "mean_error": 0.7144831355669566,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.72,
+          "mean_error": 0.7185323923972162,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.73,
+          "mean_error": 0.7219016879501383,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.74,
+          "mean_error": 0.7261801748810908,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.75,
+          "mean_error": 0.7299567844371792,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.76,
+          "mean_error": 0.7346800853073163,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.77,
+          "mean_error": 0.7394151614352404,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.78,
+          "mean_error": 0.7442212143579844,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.79,
+          "mean_error": 0.7491272633222081,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.8,
+          "mean_error": 0.7543424280577792,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.81,
+          "mean_error": 0.76104358762353,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.8200000000000001,
+          "mean_error": 0.7643506401182186,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.8300000000000001,
+          "mean_error": 0.7699344916299917,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.8400000000000001,
+          "mean_error": 0.7744490746797891,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.85,
+          "mean_error": 0.7811778063480415,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.86,
+          "mean_error": 0.7906438358141573,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.87,
+          "mean_error": 0.7973036712834353,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.88,
+          "mean_error": 0.802215785842713,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.89,
+          "mean_error": 0.8096255188844799,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.9,
+          "mean_error": 0.815880845056029,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.91,
+          "mean_error": 0.8227596653087906,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.92,
+          "mean_error": 0.8324376112841351,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.93,
+          "mean_error": 0.8404418585313643,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.9400000000000001,
+          "mean_error": 0.8493598995876126,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.9500000000000001,
+          "mean_error": 0.8586506141543561,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.9600000000000001,
+          "mean_error": 0.8697301893357889,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.97,
+          "mean_error": 0.8875347910101248,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.98,
+          "mean_error": 0.9067065459620548,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.99,
+          "mean_error": 0.9598759980674646,
+          "series": "Random angle"
+        },
+        {
+          "quantile": 0.01,
+          "mean_error": 0.536261199912092,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.02,
+          "mean_error": 0.5412086112373724,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.03,
+          "mean_error": 0.5433292673050638,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.04,
+          "mean_error": 0.5460237669832441,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.05,
+          "mean_error": 0.5489867319700595,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.060000000000000005,
+          "mean_error": 0.5509596558437115,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.06999999999999999,
+          "mean_error": 0.5543721194551475,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.08,
+          "mean_error": 0.555731701018835,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.09,
+          "mean_error": 0.5576264945383839,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.09999999999999999,
+          "mean_error": 0.5600131322331647,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.11,
+          "mean_error": 0.5617536974391591,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.12,
+          "mean_error": 0.5633665846975482,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.13,
+          "mean_error": 0.56547544894873,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.14,
+          "mean_error": 0.5672042057366115,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.15000000000000002,
+          "mean_error": 0.5688849602454552,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.16,
+          "mean_error": 0.5703288499512283,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.17,
+          "mean_error": 0.572048203085485,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.18000000000000002,
+          "mean_error": 0.5734433327247476,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.19,
+          "mean_error": 0.5751557176428624,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.2,
+          "mean_error": 0.5769229558271946,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.21000000000000002,
+          "mean_error": 0.5786007613815275,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.22,
+          "mean_error": 0.5796865337833252,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.23,
+          "mean_error": 0.581028337549606,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.24000000000000002,
+          "mean_error": 0.5820486618101965,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.25,
+          "mean_error": 0.5829097477999607,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.26,
+          "mean_error": 0.5840509392256148,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.27,
+          "mean_error": 0.5850910426849327,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.28,
+          "mean_error": 0.5861984354571194,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.29000000000000004,
+          "mean_error": 0.5873362616064836,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.3,
+          "mean_error": 0.5883366395272683,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.31,
+          "mean_error": 0.5896253627796816,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.32,
+          "mean_error": 0.5904002546453322,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.33,
+          "mean_error": 0.5917392637470278,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.34,
+          "mean_error": 0.5935609778486886,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.35000000000000003,
+          "mean_error": 0.594591763062609,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.36000000000000004,
+          "mean_error": 0.5957200674065333,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.37,
+          "mean_error": 0.5968058894434703,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.38,
+          "mean_error": 0.5979994978512111,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.39,
+          "mean_error": 0.5991122353464664,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.4,
+          "mean_error": 0.6008244160010854,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.41000000000000003,
+          "mean_error": 0.6022403545817163,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.42000000000000004,
+          "mean_error": 0.6034674647504584,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.43,
+          "mean_error": 0.6047774731331249,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.44,
+          "mean_error": 0.606003790790982,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.45,
+          "mean_error": 0.6081078885339571,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.46,
+          "mean_error": 0.6093307204925069,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.47000000000000003,
+          "mean_error": 0.6109694858954138,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.48000000000000004,
+          "mean_error": 0.6122592601372271,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.49,
+          "mean_error": 0.6136451665580703,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.5,
+          "mean_error": 0.6151995746019092,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.51,
+          "mean_error": 0.6160789224785419,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.52,
+          "mean_error": 0.6170549054971,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.53,
+          "mean_error": 0.6177642283387826,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.54,
+          "mean_error": 0.6189450456881694,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.55,
+          "mean_error": 0.6203372018175325,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.56,
+          "mean_error": 0.621455459320866,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.5700000000000001,
+          "mean_error": 0.623359420429066,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.5800000000000001,
+          "mean_error": 0.6248174663605754,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.59,
+          "mean_error": 0.6258294388074048,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.6,
+          "mean_error": 0.6268152265959768,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.61,
+          "mean_error": 0.6279134674054906,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.62,
+          "mean_error": 0.629368881033792,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.63,
+          "mean_error": 0.6302587401454134,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.64,
+          "mean_error": 0.6314988630430969,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.65,
+          "mean_error": 0.6326592134451364,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.66,
+          "mean_error": 0.6335800412084146,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.67,
+          "mean_error": 0.6342912670248928,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.68,
+          "mean_error": 0.6351376421878732,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.6900000000000001,
+          "mean_error": 0.6360289449265948,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.7000000000000001,
+          "mean_error": 0.6370224549584436,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.7100000000000001,
+          "mean_error": 0.6381622861258023,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.72,
+          "mean_error": 0.63916910549401,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.73,
+          "mean_error": 0.6401519103834553,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.74,
+          "mean_error": 0.6409837462070891,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.75,
+          "mean_error": 0.641877501023666,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.76,
+          "mean_error": 0.6426705681445385,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.77,
+          "mean_error": 0.6434321924721936,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.78,
+          "mean_error": 0.6442108914874458,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.79,
+          "mean_error": 0.6452989402965366,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.8,
+          "mean_error": 0.6467640050053128,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.81,
+          "mean_error": 0.648230613338896,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.8200000000000001,
+          "mean_error": 0.649299183782296,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.8300000000000001,
+          "mean_error": 0.6504868201832362,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.8400000000000001,
+          "mean_error": 0.6516309461548864,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.85,
+          "mean_error": 0.6530756194831608,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.86,
+          "mean_error": 0.6540132357268376,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.87,
+          "mean_error": 0.6553598150108794,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.88,
+          "mean_error": 0.656252098861501,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.89,
+          "mean_error": 0.6579986148421342,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.9,
+          "mean_error": 0.6596874287716854,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.91,
+          "mean_error": 0.6610245883750631,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.92,
+          "mean_error": 0.6638352466137605,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.93,
+          "mean_error": 0.6667139300999753,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.9400000000000001,
+          "mean_error": 0.6690785942959343,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.9500000000000001,
+          "mean_error": 0.6718297353134517,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.9600000000000001,
+          "mean_error": 0.6741461983800303,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.97,
+          "mean_error": 0.6792087923374495,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.98,
+          "mean_error": 0.6827551483639003,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.99,
+          "mean_error": 0.6866213424709071,
+          "series": "Shuffled lineage"
+        },
+        {
+          "quantile": 0.01,
+          "mean_error": 0.5429295014650574,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.02,
+          "mean_error": 0.54379666698274,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.03,
+          "mean_error": 0.5464422104973348,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.04,
+          "mean_error": 0.547875569451609,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.05,
+          "mean_error": 0.5497726975166146,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.060000000000000005,
+          "mean_error": 0.55204517806689,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.06999999999999999,
+          "mean_error": 0.5527242880490353,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.08,
+          "mean_error": 0.5534033648792244,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.09,
+          "mean_error": 0.5549506354674222,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.09999999999999999,
+          "mean_error": 0.5555180369023299,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.11,
+          "mean_error": 0.5573303835721084,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.12,
+          "mean_error": 0.5581473809509105,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.13,
+          "mean_error": 0.5590323367565224,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.14,
+          "mean_error": 0.5602972497236706,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.15000000000000002,
+          "mean_error": 0.5615735895603287,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.16,
+          "mean_error": 0.5625845407225417,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.17,
+          "mean_error": 0.5631978105003397,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.18000000000000002,
+          "mean_error": 0.5639804131481965,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.19,
+          "mean_error": 0.5645957638908278,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.2,
+          "mean_error": 0.5651735182410488,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.21000000000000002,
+          "mean_error": 0.5661919056625608,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.22,
+          "mean_error": 0.567171654351812,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.23,
+          "mean_error": 0.5676569948369372,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.24000000000000002,
+          "mean_error": 0.5686082814950214,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.25,
+          "mean_error": 0.568984924786186,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.26,
+          "mean_error": 0.56943334904169,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.27,
+          "mean_error": 0.5700272777834963,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.28,
+          "mean_error": 0.570811860632455,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.29000000000000004,
+          "mean_error": 0.5716097044198521,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.3,
+          "mean_error": 0.5722243123150794,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.31,
+          "mean_error": 0.5723666177142052,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.32,
+          "mean_error": 0.573094945797847,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.33,
+          "mean_error": 0.5734846039130326,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.34,
+          "mean_error": 0.574184691232222,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.35000000000000003,
+          "mean_error": 0.5747477405766889,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.36000000000000004,
+          "mean_error": 0.5754602347025757,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.37,
+          "mean_error": 0.5770204422148959,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.38,
+          "mean_error": 0.5779000734110985,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.39,
+          "mean_error": 0.578665704622598,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.4,
+          "mean_error": 0.5800343981780931,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.41000000000000003,
+          "mean_error": 0.5813506662544444,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.42000000000000004,
+          "mean_error": 0.5820271054431176,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.43,
+          "mean_error": 0.5827937907245667,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.44,
+          "mean_error": 0.5842479249653857,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.45,
+          "mean_error": 0.5868076059681531,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.46,
+          "mean_error": 0.588949976191182,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.47000000000000003,
+          "mean_error": 0.5912327172103865,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.48000000000000004,
+          "mean_error": 0.5966334301383728,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.49,
+          "mean_error": 0.5991458192658227,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.5,
+          "mean_error": 0.5999143526869084,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.51,
+          "mean_error": 0.600672094533984,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.52,
+          "mean_error": 0.6019562295609062,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.53,
+          "mean_error": 0.6032526278301574,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.54,
+          "mean_error": 0.6054145225123312,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.55,
+          "mean_error": 0.6078439703073131,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.56,
+          "mean_error": 0.6114746211486276,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.5700000000000001,
+          "mean_error": 0.6131678743194291,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.5800000000000001,
+          "mean_error": 0.6149584439959425,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.59,
+          "mean_error": 0.6163154972213162,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.6,
+          "mean_error": 0.61802608998915,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.61,
+          "mean_error": 0.6198305111885021,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.62,
+          "mean_error": 0.622083214462688,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.63,
+          "mean_error": 0.6237526189172277,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.64,
+          "mean_error": 0.6257339819970424,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.65,
+          "mean_error": 0.6259446830460408,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.66,
+          "mean_error": 0.6269583687878819,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.67,
+          "mean_error": 0.6283813510219344,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.68,
+          "mean_error": 0.6307498624180584,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.6900000000000001,
+          "mean_error": 0.6316544417020066,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.7000000000000001,
+          "mean_error": 0.6330827220680878,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.7100000000000001,
+          "mean_error": 0.6355489841702918,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.72,
+          "mean_error": 0.636479033444722,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.73,
+          "mean_error": 0.6370685725901919,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.74,
+          "mean_error": 0.6377551996965237,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.75,
+          "mean_error": 0.6384648396118853,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.76,
+          "mean_error": 0.6394346772910608,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.77,
+          "mean_error": 0.6409004597911563,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.78,
+          "mean_error": 0.6420119177564234,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.79,
+          "mean_error": 0.6436415044391534,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.8,
+          "mean_error": 0.6448554315754462,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.81,
+          "mean_error": 0.6456848960203743,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.8200000000000001,
+          "mean_error": 0.6467516553045615,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.8300000000000001,
+          "mean_error": 0.6482017919738671,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.8400000000000001,
+          "mean_error": 0.6498985418052405,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.85,
+          "mean_error": 0.6509803150914092,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.86,
+          "mean_error": 0.6516783827284878,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.87,
+          "mean_error": 0.6534130393548087,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.88,
+          "mean_error": 0.6540364709807637,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.89,
+          "mean_error": 0.6552269105590551,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.9,
+          "mean_error": 0.656378689625679,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.91,
+          "mean_error": 0.6576095441515162,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.92,
+          "mean_error": 0.6584378183452017,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.93,
+          "mean_error": 0.6598710518404288,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.9400000000000001,
+          "mean_error": 0.6616180795640956,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.9500000000000001,
+          "mean_error": 0.6649217538752218,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.9600000000000001,
+          "mean_error": 0.6692033966627422,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.97,
+          "mean_error": 0.6705724957355295,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.98,
+          "mean_error": 0.6716075654451668,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.99,
+          "mean_error": 0.6730432300084302,
+          "series": "Broken phase"
+        },
+        {
+          "quantile": 0.01,
+          "mean_error": 0.5650113817705705,
+          "series": "Exact Phi actual"
+        },
+        {
+          "quantile": 0.99,
+          "mean_error": 0.5650113817705705,
+          "series": "Exact Phi actual"
+        }
+      ],
+      "quality": [
+        {
+          "hour": "0 h",
+          "angular_coverage": 0.7629276735442589,
+          "parent_radius_relative_to_0h": 1.0,
+          "parent_radius_px": 49.20755332466852,
+          "radial_span": 0.6929096515370392
+        },
+        {
+          "hour": "5 h",
+          "angular_coverage": 0.5601307742344763,
+          "parent_radius_relative_to_0h": 1.7617378515708348,
+          "parent_radius_px": 86.6908092752588,
+          "radial_span": 0.6564784052310996
+        },
+        {
+          "hour": "10 h",
+          "angular_coverage": 0.3531243823554078,
+          "parent_radius_relative_to_0h": 2.440510821973623,
+          "parent_radius_px": 120.09156641169766,
+          "radial_span": 0.5918441955532776
+        }
+      ]
+    },
+    "accessIssues": []
+  },
+  "sources": [
+    {
+      "id": "protocol",
+      "label": "Frozen T431 protocol and amendment",
+      "path": "T431_FULL_IDENTITY_MERISTEM_PROTOCOL_FROZEN.md",
+      "query": {
+        "engine": "filesystem",
+        "language": "sql",
+        "sql": "SELECT * FROM read_text('T431_FULL_IDENTITY_MERISTEM_PROTOCOL_FROZEN.md')",
+        "description": "Read the parent/child identity, development/holdout split, candidates, nulls and frozen gates.",
+        "tables_used": [
+          "T431_FULL_IDENTITY_MERISTEM_PROTOCOL_FROZEN.md",
+          "T431_PROTOCOL_AMENDMENT_A_FROZEN.md"
+        ],
+        "filters": [
+          "Protocol frozen before child extraction and holdout scoring"
+        ],
+        "metric_definitions": [
+          "Primary metric: Hungarian-matched mean 2D child-location error in parent-radius units"
+        ]
+      }
+    },
+    {
+      "id": "results",
+      "label": "T431 candidate and holdout results",
+      "path": "results/T431_RESULTS.json",
+      "query": {
+        "engine": "duckdb",
+        "language": "sql",
+        "sql": "SELECT * FROM read_csv_auto('results/T431_CANDIDATE_SCORES.csv')",
+        "description": "Compare frozen angular generators on the untouched 10-hour child set.",
+        "tables_used": [
+          "results/T431_RESULTS.json",
+          "results/T431_CANDIDATE_SCORES.csv",
+          "results/T431_MATCHED_POINTS.csv"
+        ],
+        "filters": [
+          "0 h and 5 h development; 10 h untouched holdout; nine Phi-blind child peaks"
+        ],
+        "metric_definitions": [
+          "Lower mean error is better; coordinates are normalized by each observed parent radius"
+        ]
+      }
+    },
+    {
+      "id": "audit",
+      "label": "Independent numerical and instrument audit",
+      "path": "results/T431_INDEPENDENT_VALIDATION.json",
+      "query": {
+        "engine": "duckdb",
+        "language": "sql",
+        "sql": "SELECT * FROM read_json_auto('results/T431_INDEPENDENT_VALIDATION.json')",
+        "description": "Recompute ranks, null probabilities, sensitivity wins and hashes; audit detector interpretability separately.",
+        "tables_used": [
+          "results/T431_INDEPENDENT_VALIDATION.json",
+          "results/T431_DETECTED_CHILDREN.csv"
+        ],
+        "filters": [
+          "Physical alternatives are not interpreted when parent radius ratio exceeds 1.5 or any frame covers less than half the circle"
+        ],
+        "metric_definitions": [
+          "Numerical validity and physical instrument validity are separate gates"
+        ]
+      }
+    },
+    {
+      "id": "raw",
+      "label": "Raw SAM7 qDII/CLV3/DR5 microscopy",
+      "path": "https://zenodo.org/records/3737795",
+      "query": {
+        "engine": "web",
+        "language": "sql",
+        "sql": "SELECT raw_tif FROM zenodo_record_3737795 WHERE meristem='SAM7' AND hour IN (0,5,10)",
+        "description": "Raw four-channel microscopy for one living Arabidopsis meristem at 0, 5 and 10 hours.",
+        "tables_used": [
+          "SAM7 0 h TIF",
+          "SAM7 5 h TIF",
+          "SAM7 10 h TIF"
+        ],
+        "filters": [
+          "No published primordium labels used"
+        ],
+        "metric_definitions": [
+          "qDII = DIIV/TagBFP; auxin proxy = 1 \u2212 normalized qDII"
+        ]
+      }
+    },
+    {
+      "id": "paper",
+      "label": "Published SAM analysis and label-generation source",
+      "path": "https://elifesciences.org/articles/55832",
+      "query": {
+        "engine": "web",
+        "language": "sql",
+        "sql": "SELECT methods FROM article_55832",
+        "description": "Establishes the biological source and documents that published angular labels use a regular 137.5-degree spiral assumption.",
+        "tables_used": [
+          "eLife article 55832",
+          "sam_spaghetti source"
+        ],
+        "filters": [
+          "Published primordium ranks excluded from the independent Phi test"
+        ],
+        "metric_definitions": [
+          "Circularity audit: a label constructed with the golden angle cannot independently confirm that angle"
+        ]
+      }
+    }
+  ]
+}

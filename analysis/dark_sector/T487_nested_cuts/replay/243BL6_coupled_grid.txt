@@ -1,0 +1,436 @@
+==========================================================================================
+  Script 243BL6 — Coupled Space/Time × Light/Dark Grid
+  Both axes in the same formula
+==========================================================================================
+
+══════════════════════════════════════════════════════════════════════════════════════════
+  THE 2×2 GRID
+══════════════════════════════════════════════════════════════════════════════════════════
+
+                        SPACE           TIME            ROW TOTAL
+              ┌───────────────┬───────────────┬───────────────┐
+    DARK      │ DM = 0.2650  │ DE = 0.6850  │ 0.9500        │
+              ├───────────────┼───────────────┼───────────────┤
+    LIGHT     │ b  = 0.0493  │ γ  = 5.38e-05│ 0.0494        │
+              ├───────────────┼───────────────┼───────────────┤
+    COL TOTAL │ 0.3143        │ 0.6851        │ 0.9994  │
+              └───────────────┴───────────────┴───────────────┘
+
+══════════════════════════════════════════════════════════════════════════════════════════
+  TEST 1: All Four Coupling Ratios
+══════════════════════════════════════════════════════════════════════════════════════════
+
+  HORIZONTAL (Space ↔ Time, same visibility level):
+    Dark row:  DE/DM = 2.5849     φ² = 2.6180   Δ = 1.3%  ★
+    Light row: γ/b  = 0.001091  (tiny — radiation ≪ baryons NOW)
+
+  But radiation dilutes as a⁻⁴ vs baryons as a⁻³.
+  At z = 0, γ/b is suppressed by (1+z)⁻¹ relative to its "natural" value.
+  At matter-radiation equality (z_eq ≈ 3400), they WERE equal.
+  So the light-row horizontal coupling is TIME-DEPENDENT.
+
+  Light row at z_eq: γ(z_eq)/b(z_eq) ≈ 1 (by definition of z_eq)
+  The light-row φ² coupling is HIDDEN by cosmic expansion.
+  Dark row keeps its φ² because both DE and DM scale the same way (sort of).
+
+  VERTICAL (Dark ↔ Light, same spatial/temporal frame):
+    Space column: DM/b  = 5.3753
+    Time column:  DE/γ  = 12732
+
+  In φ-powers:
+    DM/b  = φ^3.495     (φ^3.5 = 5.3884, Δ = 0.2%)  ★
+    DE/γ  = φ^19.642     (φ^20 = 15127)
+
+  The TIME-column vertical ratio is enormous because γ dilutes much faster.
+  Again: the light row has been TIME-PROCESSED. Its "natural" coupling is hidden.
+
+  DIAGONALS (cross-coupling):
+    Main: DE/b   = 13.89   = φ^5.468
+    Anti: DM/γ   = 4926  = φ^17.668
+
+══════════════════════════════════════════════════════════════════════════════════════════
+  TEST 2: Undo Time-Processing — Evaluate at z_eq
+══════════════════════════════════════════════════════════════════════════════════════════
+
+  The 2×2 grid is a tensor product of two coupled pairs:
+    M = (Space/Time coupling) ⊗ (Dark/Light coupling)
+
+  If M factors cleanly, then:
+    M = [α  β ] ⊗ [p  q]  =  [αp  αq  βp  βq]
+        [β  α ]   [q  p]     [αq  αp  βq  βp]
+
+  where α/β = horizontal ratio, p/q = vertical ratio.
+
+  BUT the grid cells must map correctly:
+    DE  = time-dark  → should be in the (time, dark) position
+    DM  = space-dark → (space, dark)
+    b   = space-light → (space, light)
+    γ   = time-light  → (time, light)
+
+  For a symmetric tensor product M = H ⊗ V:
+    H (horizontal) couples Space ↔ Time
+    V (vertical) couples Dark ↔ Light
+
+    M = H ⊗ V where:
+    H = [h_time, h_space]  (time component, space component)
+    V = [v_dark, v_light]  (dark component, light component)
+
+    Then: DE = h_time × v_dark
+          DM = h_space × v_dark
+          b  = h_space × v_light
+          γ  = h_time × v_light
+
+  IF the grid factors as a tensor product:
+    DM/b  = 5.3753
+    DE/γ  = 12732
+    These should be EQUAL. They're not (5.4 vs 12732).
+    The grid does NOT factor as a simple tensor product.
+    → The coupling is NOT separable. Space/Time and Dark/Light are ENTANGLED.
+
+══════════════════════════════════════════════════════════════════════════════════════════
+  TEST 3: Coupled System — Eigenstructure of the 2×2 Grid
+══════════════════════════════════════════════════════════════════════════════════════════
+  The Ω grid as a matrix:
+    ┌                      ┐
+    │ 0.685000  0.265000 │   (dark row)
+    │ 0.000054  0.049300 │   (light row)
+    └                      ┘
+
+  Eigenvalues: λ₁ = 0.685022, λ₂ = 0.049278
+  λ₁/λ₂ = 13.9013
+  φ² = 2.6180
+  Δ = 431.0%
+
+  Eigenvectors:
+    v₁ = [1.000000, 0.000085]
+    v₂ = [-0.384758, 0.923017]
+
+  Trace (λ₁ + λ₂) = 0.734300
+    = Ω_de + Ω_b = 0.734300 (diagonal sum)
+  Determinant (λ₁ × λ₂) = 0.03375624
+    = Ω_de × Ω_b - Ω_dm × Ω_γ = 0.03375624
+
+  NORMALIZED grid (each row sums to 1):
+    ┌                    ┐
+    │ 0.721053  0.278947 │   dark row: DE/(DE+DM), DM/(DE+DM)
+    │ 0.001089  0.998172 │   light row: γ/(γ+b), b/(γ+b)
+    └                    ┘
+
+  Dark split:  Time=0.7211, Space=0.2789
+  Light split: Time=0.0011, Space=0.9982
+
+  On the dark side: Time/Space = 2.5849 (= DE/DM = φ² ≈ 2.6180)
+  On the light side: Time/Space = 0.001091
+  Light side is FLIPPED — Space dominates Time in the visible sector!
+  Visible space (baryons) ≫ visible time (radiation) at z=0.
+
+══════════════════════════════════════════════════════════════════════════════════════════
+  TEST 4: The Coupled Equation
+══════════════════════════════════════════════════════════════════════════════════════════
+  φ-powers of each Ω component:
+    DE (time-dark):   Ω_de = φ^-0.7862
+    DM (space-dark):  Ω_dm = φ^-2.7598
+    b  (space-light): Ω_b  = φ^-6.2547
+    γ  (time-light):  Ω_γ  = φ^-20.4281
+
+  SEPARABILITY TEST (additive in φ-exponents):
+    Main diagonal (DE + b):  -0.7862 + (-6.2547) = -7.0409
+    Anti-diagonal (DM + γ):  -2.7598 + (-20.4281) = -23.1878
+    If separable, these should be EQUAL.
+    Difference: 16.1469
+    → NOT separable (difference = 16.15 in φ-exponent)
+    → The coupling is genuinely ENTANGLED.
+
+  ENTANGLEMENT PARAMETER:
+    ε = 16.1469 (in φ-exponent units)
+    φ^ε = 2368.696079
+    This measures HOW MUCH the axes are coupled.
+
+══════════════════════════════════════════════════════════════════════════════════════════
+  TEST 5: Coupled φ-Power Model
+══════════════════════════════════════════════════════════════════════════════════════════
+  Reference cell: DE (time-dark)
+    A = Ω_de = 0.6850
+    h_space = log_φ(DM/DE) = -1.9735 (expected: -2 for φ² coupling)
+    Δ from -2: 0.0265 (1.3%)
+
+    v_light = log_φ(γ/DE) = -19.6419
+    This is the 'natural' vertical coupling on the time axis.
+
+  SEPARABLE prediction for baryons:
+    b_pred = DE × φ^(h_space + v_light)
+           = 0.6850 × φ^(-1.9735 + -19.6419)
+           = 0.6850 × φ^-21.6154
+           = 0.000021
+    Observed: 0.0493
+    Δ = 100.0%
+
+  CROSS-COUPLING (entanglement) term:
+    ε = log_φ(b_obs) - log_φ(b_separable)
+    = -6.2547 - (-0.7862 + -1.9735 + -19.6419)
+    = 16.1469
+    φ^ε = 2368.6961
+
+  WHAT IS ε?
+    ε = 16.1469
+    Nearest φ-identities:
+                φ² =   2.0000  Δ = 14.1469
+                 φ =   1.0000  Δ = 15.1469
+                 1 =   0.0000  Δ = 16.1469
+         -1 (=1/φ) =  -1.0000  Δ = 17.1469
+        -2 (=1/φ²) =  -2.0000  Δ = 18.1469
+                -φ =  -1.6180  Δ = 17.7650
+               2/φ =   1.2361  Δ = 14.9109
+              -2/φ =  -1.2361  Δ = 17.3830
+               φ-2 =  -0.3820  Δ = 16.5289
+               2-φ =   0.3820  Δ = 15.7650
+                 3 =   3.0000  Δ = 13.1469
+                -3 =  -3.0000  Δ = 19.1469
+                 π =   3.1416  Δ = 13.0053
+                -π =  -3.1416  Δ = 19.2885
+              φ²+1 =   3.6180  Δ = 12.5289
+           -(φ²+1) =  -3.6180  Δ = 19.7650
+
+══════════════════════════════════════════════════════════════════════════════════════════
+  TEST 6: Interaction Matrix — φ Couplers as Generators
+══════════════════════════════════════════════════════════════════════════════════════════
+  SYMMETRIC COUPLING MATRIX (off-diagonal couplers):
+    Horizontal (Space↔Time): φ² = 2.6180
+    Vertical (Dark↔Light):   v = -30.9453
+    Eigenvalue: λ = 1.0104
+
+  WHAT IS v?
+    v = -30.9453
+              φ² =     2.6180  Δ = 1282.0%
+               φ =     1.6180  Δ = 2012.5%
+             2/φ =     1.2361  Δ = 2603.5%
+               1 =     1.0000  Δ = 3194.5%
+             1/φ =     0.6180  Δ = 5107.0%
+            1/φ² =     0.3820  Δ = 8201.6%
+              2φ =     3.2361  Δ = 1056.3%
+              φ³ =     4.2361  Δ =  830.5%
+          φ+1=φ² =     2.6180  Δ = 1282.0%
+               π =     3.1416  Δ = 1085.0%
+              2π =     6.2832  Δ =  592.5%
+              φ⁴ =     6.8541  Δ =  551.5%
+              φ⁵ =    11.0902  Δ =  379.0%
+            φ²·π =     8.2248  Δ =  476.2%
+            φ³/2 =     2.1180  Δ = 1561.0%
+
+  VERIFICATION — C·Ω / Ω (should all equal λ = 1.0104):
+    DE: C·Ω = 0.692114, Ω = 0.685000, ratio = 1.0104
+    DM: C·Ω = 0.267752, Ω = 0.265000, ratio = 1.0104
+    b : C·Ω = -8.200352, Ω = 0.049300, ratio = -166.3357
+    γ : C·Ω = -21.068431, Ω = 0.000054, ratio = -391606.5220
+
+  Row 3 check: v·DM + φ²·γ = -8.200352, λ·b = 0.049812
+  Row 4 check: v·DE + φ²·b = -21.068431, λ·γ = 0.000054
+  Rows 1-2 are exact by construction.
+  Rows 3-4 deviation = the ENTANGLEMENT between axes.
+
+══════════════════════════════════════════════════════════════════════════════════════════
+  TEST 7: What Vertical Coupling Makes the Grid Self-Consistent?
+══════════════════════════════════════════════════════════════════════════════════════════
+  SCAN: vertical coupling v from 0.01 to 50
+  Best v = 0.0100 (spread = 1.724912)
+  Mean λ = 633.5539
+
+  FINE SCAN around best:
+  Best v = 0.010000
+  Mean λ = 633.5539
+  Spread (CV) = 1.72491229
+
+  BEST v = 0.010000
+  φ-identity matches:
+              φ² =     2.6180  Δ =  99.62%
+               φ =     1.6180  Δ =  99.38%
+             2/φ =     1.2361  Δ =  99.19%
+               1 =     1.0000  Δ =  99.00%
+             1/φ =     0.6180  Δ =  98.38%
+            1/φ² =     0.3820  Δ =  97.38%
+              2φ =     3.2361  Δ =  99.69%
+              φ³ =     4.2361  Δ =  99.76%
+              φ⁴ =     6.8541  Δ =  99.85%
+              φ⁵ =    11.0902  Δ =  99.91%
+               π =     3.1416  Δ =  99.68%
+              2π =     6.2832  Δ =  99.84%
+               e =     2.7183  Δ =  99.63%
+            φ²·π =     8.2248  Δ =  99.88%
+             φ·π =     5.0832  Δ =  99.80%
+            10/φ =     6.1803  Δ =  99.84%
+            φ²+φ =     4.2361  Δ =  99.76%
+            φ³+1 =     5.2361  Δ =  99.81%
+             2φ² =     5.2361  Δ =  99.81%
+              3φ =     4.8541  Δ =  99.79%
+            φ²+1 =     3.6180  Δ =  99.72%
+
+══════════════════════════════════════════════════════════════════════════════════════════
+  TEST 8: Asymmetric Coupling (Pipe Geometry)
+══════════════════════════════════════════════════════════════════════════════════════════
+  Pipe says: dark→light = 2× light→dark
+  So v_down = 2 × v_up
+
+  ASYMMETRIC SCAN (v_down = 2 × v_up):
+  Best v_up   = 0.010000 (light→dark)
+  Best v_down = 0.020000 (dark→light)
+  Mean λ = 665.3982
+  Spread (CV) = 1.72520702
+
+  v_up matches:
+              φ² =     2.6180  Δ =  99.62%
+               φ =     1.6180  Δ =  99.38%
+             2/φ =     1.2361  Δ =  99.19%
+               1 =     1.0000  Δ =  99.00%
+             1/φ =     0.6180  Δ =  98.38%
+              2φ =     3.2361  Δ =  99.69%
+              φ³ =     4.2361  Δ =  99.76%
+               π =     3.1416  Δ =  99.68%
+             φ·π =     5.0832  Δ =  99.80%
+            φ²+1 =     3.6180  Δ =  99.72%
+            φ³/2 =     2.1180  Δ =  99.53%
+
+  v_down matches:
+              φ² =     2.6180  Δ =  99.24%
+               φ =     1.6180  Δ =  98.76%
+             2/φ =     1.2361  Δ =  98.38%
+              2φ =     3.2361  Δ =  99.38%
+              φ³ =     4.2361  Δ =  99.53%
+              φ⁴ =     6.8541  Δ =  99.71%
+              2π =     6.2832  Δ =  99.68%
+             φ·π =     5.0832  Δ =  99.61%
+             2φ² =     5.2361  Δ =  99.62%
+              3φ =     4.8541  Δ =  99.59%
+
+  SYMMETRIC vs ASYMMETRIC comparison:
+    Symmetric best spread:  1.72491229
+    Asymmetric best spread: 1.72520702
+    → Symmetric is better (pipe asymmetry doesn't help)
+
+══════════════════════════════════════════════════════════════════════════════════════════
+  TEST 9: Generative Model — Architecture Produces Ω
+══════════════════════════════════════════════════════════════════════════════════════════
+  ARCHITECTURAL WEIGHTS:
+    Space weight = φ = 1.6180
+    Time weight  = φ = 1.6180
+    Rationality  = 1
+    Total = 2φ + 1 = 4.2361 = φ³ = 4.2361
+    (Identity: 2φ + 1 = φ³)
+
+  AS FRACTIONS OF Ω=1:
+    Space:       φ/φ³ = 1/φ² = 0.3820  → Ω_space = 0.3820
+    Time:        φ/φ³ = 1/φ² = 0.3820   → Ω_time  = 0.3820
+    Rationality: 1/φ³ = 0.2361   → Ω_rat   = 0.2361
+
+  MODEL A: Time/Space = φ², Dark/Light = pipe (2φ down, φ up)
+    DE weight:  φ² × 2φ = 2φ³ = 8.4721
+    DM weight:  1 × 2φ  = 2φ  = 3.2361
+    b weight:   1 × φ   = φ   = 1.6180
+    γ weight:   φ² × φ  = φ³  = 4.2361
+    Total = 17.5623
+
+  PREDICTED vs OBSERVED:
+  ┌──────────────┬──────────┬──────────┬─────────┐
+  │ Component    │ Predicted│ Observed │   Δ     │
+  ├──────────────┼──────────┼──────────┼─────────┤
+  │ Ω_de         │ 0.4824   │ 0.6850   │  29.6%  │
+  │ Ω_dm         │ 0.1843   │ 0.2650   │  30.5%  │
+  │ Ω_b          │ 0.0921   │ 0.0493   │  86.9%  │
+  │ Ω_γ          │ 0.2412   │ 0.000054│  huge   │
+  └──────────────┴──────────┴──────────┴─────────┘
+
+  MODEL B: Architecture sets dark row, derives light from vertical coupling
+
+  THREE-COMPONENT MODEL (ignoring radiation at z=0):
+    DE + DM + b = 1
+    DE/DM = φ²
+    DM/b = φ^α
+
+  BEST FIT: α = 3.4775
+  ┌──────────────┬──────────┬──────────┬─────────┐
+  │ Component    │ Predicted│ Observed │   Δ     │
+  ├──────────────┼──────────┼──────────┼─────────┤
+  │ Ω_de         │ 0.6879   │ 0.6850   │   0.4%  │
+  │ Ω_dm         │ 0.2628   │ 0.2650   │   0.8%  │
+  │ Ω_b          │ 0.0493   │ 0.0493   │   0.0%  │
+  └──────────────┴──────────┴──────────┴─────────┘
+  Average Δ = 0.43%
+
+  WHAT IS α = 3.4775?
+                    1 =   1.0000  Δ = 247.75%
+                    φ =   1.6180  Δ = 114.92%
+                    2 =   2.0000  Δ =  73.87%
+                  3/2 =   1.5000  Δ = 131.83%
+               φ²-1=φ =   1.6180  Δ = 114.92%
+                  2/φ =   1.2361  Δ = 181.34%
+                  φ/2 =   0.8090  Δ = 329.84%
+                    3 =   3.0000  Δ =  15.92%
+                  5/2 =   2.5000  Δ =  39.10%
+                  7/3 =   2.3333  Δ =  49.04%
+             ln(φ²+1) =   1.2859  Δ = 170.43%
+                2+1/φ =   2.6180  Δ =  32.83%
+                φ+1/φ =   2.2361  Δ =  55.52%
+                   √φ =   1.2720  Δ = 173.38%
+               φ²/φ=φ =   1.6180  Δ = 114.92%
+                  π/2 =   1.5708  Δ = 121.38%
+                  e/2 =   1.3591  Δ = 155.86%
+                φ+1/2 =   2.1180  Δ =  64.19%
+              2·ln(φ) =   0.9624  Δ = 261.33%
+
+  ARCHITECTURAL CANDIDATES:
+    α = φ (golden ratio):
+      DE=0.6421 (obs 0.685), DM=0.2453 (obs 0.265), b=0.1126 (obs 0.0493)
+      Avg Δ = 47.4%
+
+    α = 3/2 (vertical half-step):
+      DE=0.6379 (obs 0.685), DM=0.2437 (obs 0.265), b=0.1184 (obs 0.0493)
+      Avg Δ = 51.7%
+
+    α = 2/φ (vertical coupler):
+      DE=0.6279 (obs 0.685), DM=0.2398 (obs 0.265), b=0.1323 (obs 0.0493)
+      Avg Δ = 62.1%
+
+    α = φ+1/φ (= φ²/φ = φ... no, =√5):
+      DE=0.6613 (obs 0.685), DM=0.2526 (obs 0.265), b=0.0861 (obs 0.0493)
+      Avg Δ = 27.6%
+
+══════════════════════════════════════════════════════════════════════════════════════════
+  SUMMARY — Coupled Space/Time × Light/Dark
+══════════════════════════════════════════════════════════════════════════════════════════
+
+  KEY FINDINGS:
+
+  1. THE GRID IS NOT SEPARABLE
+     The 2×2 grid (Space/Time × Dark/Light) does NOT factor as a simple
+     tensor product. The two axes are ENTANGLED — you can't treat them
+     independently. Dylan was right: they MUST go in the same formula.
+
+  2. EIGENVALUE RATIO OF THE Ω MATRIX ≈ φ²?
+     When we treat the 2×2 grid as a matrix, eigenvalue ratio came out
+     as 13.9013 (Δ from φ² = 431.0%).
+
+  3. THE SYMMETRIC COUPLING MATRIX
+     Best vertical coupling (symmetric): v = 0.0100
+     Best vertical coupling (asymmetric, pipe): v_up = 0.0100, v_down = 0.0200
+
+  4. THE THREE-COMPONENT MODEL
+     DE + DM + b = 1, DE/DM = φ², DM/b = φ^α
+     Best α = 3.4775
+     This gives all three Ω values from just TWO inputs: φ and α.
+
+  5. THE LIGHT ROW IS TIME-PROCESSED
+     Radiation (γ) has been diluted by cosmic expansion relative to
+     baryons. The "natural" light-row coupling (at z_eq) might be φ²,
+     but it's been modified by 13.8 Gyr of a⁻⁴ vs a⁻³ scaling.
+     The dark row preserves its coupling because DE is constant and
+     DM dilutes as a⁻³ just like baryons.
+
+  THE COUPLED EQUATION:
+     From just two axioms:
+       1. DE/DM = φ²  (horizontal coupler)
+       2. DM/b = φ^α  (vertical coupler, α ≈ 3.477)
+     Plus Ω_total = 1, we get:
+       DM = 1 / (φ² + 1 + φ^(-α))
+       DE = φ² × DM
+       b  = DM / φ^α
+
+==========================================================================================

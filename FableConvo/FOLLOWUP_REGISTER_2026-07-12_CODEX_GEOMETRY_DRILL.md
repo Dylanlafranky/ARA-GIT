@@ -2868,3 +2868,49 @@ transfers were the main bottleneck. Independent validation passed `11/11`. Do no
 hidden-`Other` interpretation to open data without a joint \(q,g\) observation-error model. O2-B remains available
 as an ECG identity-retention/noise test, not a conservation-law test. Report:
 `../analysis/physics_ladder/O2A1_HIDDEN_OTHER_CONTROLLED_NOISE_REPORT_2026-07-23.md`.
+
+---
+
+## Di-ARA polygon formation from coupled circles/spheres
+
+**Added:** 17 September 2026  
+**Status:** `PARKED / HYPOTHESIS ONLY / NO TEST RUN`.
+
+Dylan proposes that polygon edges encode participating identity scales and couplings, with stronger coupling
+represented by a larger angle. Preserve the latest clarification: each local quadrant contribution is at most
+90°, while the combined opening and possible parent/standing-wave angle still need an explicit construction.
+The mixed-scale example has two longer and four shorter edges; the suggested four-to-eight range remains tentative.
+
+Restart with a labelled diagram and independent definitions of scale and coupling, then agree the test card before
+any experiment. Full hypothesis, provenance, unresolved definitions and possible test route:
+[Di-ARA polygon formation hypothesis](MUSING_DI_ARA_POLYGON_FORMATION_2026-09-17.md).
+
+---
+
+## ENSO — TE-ARA coupling allocation and forecast information
+
+**Added:** 28 October 2026  
+**Status:** `PARKED / IDEA ONLY / NO PROTOCOL FROZEN / NO TEST RUN`.
+
+Dylan's working theory is that observed ENSO behaviour mixes the underlying identity with connected identities;
+unresolved couplings may account for some mismatch between an ARA-based prediction and the observed outcome. TE-ARA
+is the same whole ARA identity viewed through its total-2 allocation, and is intended to open that observed identity
+into its expressed A/B relationship, named couplings and unresolved `Other`. A correlation gap is not itself a
+measured TE-ARA allocation; how the two relate is part of the open question.
+
+**Possible future test:** retain Dylan's ENSO parent, La Niña/El Niño children and ocean/atmosphere grandchildren,
+and distinguish state from inflow. Once the relevant identity, perspective, measurement and common denominator are
+agreed, declare an observable allocation and one candidate additional coupling, including its expected orientation,
+timing and scale. Ask whether including the independently measured relation improves reconstruction or a
+prospective forecast on genuinely reserved data, compared with both the earlier ARA account and ordinary models
+given the same measurements. Track whether the proposed allocation and remaining `Other` change as expected.
+
+This is a direction for discussion, **not** a fixed hypothesis or claim that a measured TE-ARA ENSO ledger already
+exists. Agree the identities, coupling, observables, non-overlapping accounting, horizon, baselines, controls and
+failure criteria before choosing or scoring a test. Existing ENSO development and prior visibility of datasets must
+be disclosed; T338 provides a useful starting point, not independent confirmation of this proposed ledger. Relevant
+context: `../TheFormula/ENSO_THREE_TIER_INFLOW_GEOMETRY_DRAFT_2026-08-03.md` and
+`../TheFormula/23 - Three-tier ENSO state-inflow transport (03-08-26)/T338_ENSO_THREE_TIER_TRANSPORT_REPORT_2026-08-03.md`.
+
+**User preference:** continue discussing the framework and building understanding before undertaking additional
+testing. Leave this idea parked until Dylan chooses to activate it.

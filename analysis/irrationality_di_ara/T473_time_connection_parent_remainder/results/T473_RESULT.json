@@ -1,0 +1,228 @@
+{
+  "test": "T473_time_connection_parent_remainder",
+  "status": "joint_prediction_not_supported",
+  "claim_boundary": "Forecasts the measured combustion\u2013exhaust parent response, not external fuel commands, torque, whole-engine failure, death or universal Time.",
+  "source": {
+    "trajectories": 33,
+    "development_trajectories": 20,
+    "holdout_trajectories": 13,
+    "eligible_events": 120,
+    "development_events": 50,
+    "holdout_events": 70,
+    "sample_interval_s": 0.1
+  },
+  "wavelength": {
+    "child_wavelength_samples": 29,
+    "child_wavelength_s": 2.9000000000000004,
+    "smoothing_samples": 5,
+    "smoothing_s": 0.5,
+    "candidate_windows": {
+      "2x": {
+        "multiplier": 2,
+        "samples": 58,
+        "seconds": 5.800000000000001
+      },
+      "4x": {
+        "multiplier": 4,
+        "samples": 116,
+        "seconds": 11.600000000000001
+      }
+    }
+  },
+  "selected_scale": "2x",
+  "alternate_scale": "4x",
+  "selection": [
+    {
+      "scale": "2x",
+      "trajectory": -1,
+      "rows": 4192.0,
+      "rmse": null,
+      "mae": null,
+      "r2": null,
+      "mean_error": null,
+      "identity_cv_rmse": 0.3839093084,
+      "identity_cv_mae": 0.2941062854,
+      "trajectories": 12.0
+    },
+    {
+      "scale": "4x",
+      "trajectory": -1,
+      "rows": 1366.0,
+      "rmse": null,
+      "mae": null,
+      "r2": null,
+      "mean_error": null,
+      "identity_cv_rmse": 0.7862114025,
+      "identity_cv_mae": 0.6953934592,
+      "trajectories": 8.0
+    }
+  ],
+  "collapse_threshold": 0.686277568679666,
+  "ridge_reference": {
+    "training_rows": 244501,
+    "median_expected_ridge": 1.8262046275892232
+  },
+  "scale_meta": {
+    "2x": {
+      "quality_mismatch_95": 1.0063809949808258,
+      "history_samples": 58,
+      "history_s": 5.800000000000001
+    },
+    "4x": {
+      "quality_mismatch_95": 1.0178912567611675,
+      "history_samples": 116,
+      "history_s": 11.600000000000001
+    }
+  },
+  "inherited_reference": {
+    "reference_feature_count": 90,
+    "reference_rows": 244501,
+    "residual_medians": {
+      "particle_number": -0.037188521592454005,
+      "co": -0.029283535759383916,
+      "co2": 0.005511172499937794,
+      "hc": -0.017885934060434372,
+      "nox": -0.003822878889208514,
+      "o2": -0.02977507635765758,
+      "temp_exhaust": 0.0099556224340549,
+      "temp_catalyst": 0.0058395497024335
+    },
+    "residual_scales": {
+      "particle_number": 0.3067189404557088,
+      "co": 0.20231892858532924,
+      "co2": 0.06438292824836832,
+      "hc": 0.14949723855966685,
+      "nox": 0.20915939166826358,
+      "o2": 0.17522725953429857,
+      "temp_exhaust": 0.26025312607201234,
+      "temp_catalyst": 0.2634148329057755
+    },
+    "scale_fast": 17.666387566668693,
+    "scale_slow": 6.330125755954346,
+    "fuel_baseline": -0.116439964,
+    "fuel_full_cut": 8.68216565
+  },
+  "selected_holdout_metrics": [
+    {
+      "model": "persistence",
+      "horizon_kind": "scale",
+      "scale": "2x",
+      "horizon_s": 5.8,
+      "population": "holdout",
+      "rows": 5512,
+      "rmse": 0.942562619,
+      "mae": 0.7497631159,
+      "r2": -3.1627798795,
+      "mean_error": 0.4928435799,
+      "brier": 0.4055243189,
+      "auc": 0.4521070622,
+      "log_loss": 5.1008443215,
+      "prevalence": 0.4129172714
+    },
+    {
+      "model": "clock_parent",
+      "horizon_kind": "scale",
+      "scale": "2x",
+      "horizon_s": 5.8,
+      "population": "holdout",
+      "rows": 5512,
+      "rmse": 0.3963263375,
+      "mae": 0.2928920977,
+      "r2": 0.2640151233,
+      "mean_error": 0.0395184052,
+      "brier": 0.1854706411,
+      "auc": 0.7954164051,
+      "log_loss": 0.5554896289,
+      "prevalence": 0.4129172714
+    },
+    {
+      "model": "connection",
+      "horizon_kind": "scale",
+      "scale": "2x",
+      "horizon_s": 5.8,
+      "population": "holdout",
+      "rows": 5512,
+      "rmse": 0.3806868568,
+      "mae": 0.2739720469,
+      "r2": 0.3209546358,
+      "mean_error": 0.0110716703,
+      "brier": 0.1739648856,
+      "auc": 0.8117217387,
+      "log_loss": 0.5257104081,
+      "prevalence": 0.4129172714
+    },
+    {
+      "model": "time_history",
+      "horizon_kind": "scale",
+      "scale": "2x",
+      "horizon_s": 5.8,
+      "population": "holdout",
+      "rows": 5512,
+      "rmse": 0.3895358753,
+      "mae": 0.2861325833,
+      "r2": 0.2890190816,
+      "mean_error": 0.0416673591,
+      "brier": 0.1822655522,
+      "auc": 0.8015694483,
+      "log_loss": 0.5482425927,
+      "prevalence": 0.4129172714
+    },
+    {
+      "model": "joint_no_remainder",
+      "horizon_kind": "scale",
+      "scale": "2x",
+      "horizon_s": 5.8,
+      "population": "holdout",
+      "rows": 5512,
+      "rmse": 0.381622067,
+      "mae": 0.2734407604,
+      "r2": 0.3176141988,
+      "mean_error": -0.0017608973,
+      "brier": 0.1782701787,
+      "auc": 0.8006943796,
+      "log_loss": 0.5371310457,
+      "prevalence": 0.4129172714
+    },
+    {
+      "model": "joint_remainder",
+      "horizon_kind": "scale",
+      "scale": "2x",
+      "horizon_s": 5.8,
+      "population": "holdout",
+      "rows": 5512,
+      "rmse": 0.3825574718,
+      "mae": 0.27647293,
+      "r2": 0.3142648684,
+      "mean_error": 0.0029388546,
+      "brier": 0.1842421385,
+      "auc": 0.7924908651,
+      "log_loss": 0.557245028,
+      "prevalence": 0.4129172714
+    }
+  ],
+  "better_single_side": "connection",
+  "best_single_bootstrap": {
+    "observed": -0.0018706149714998177,
+    "ci_low": -0.004133368196325006,
+    "ci_high": 0.0028200890459973357,
+    "positive_fraction": 0.192
+  },
+  "remainder_bootstrap": {
+    "observed": -0.000935404716400523,
+    "ci_low": -0.0030912170086608848,
+    "ci_high": 0.005584101900359343,
+    "positive_fraction": 0.3975
+  },
+  "shift_alignment": {
+    "observed_gain_over_connection": -0.0018706149714998177,
+    "p": 0.004975124378109453,
+    "replicates": 200
+  },
+  "supported": false,
+  "remainder_supported": false,
+  "example_event": "E056",
+  "reversal": {
+    "max_swap_error": 4.440892098500626e-16,
+    "max_beta_sign_error": 8.326672684688674e-17
+  }
+}

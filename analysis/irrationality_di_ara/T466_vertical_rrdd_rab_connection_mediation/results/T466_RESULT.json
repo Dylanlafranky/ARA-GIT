@@ -1,0 +1,154 @@
+{
+  "test": "T466 vertical RRDD/RAB connection mediation",
+  "source": "NASA PCoE Battery Data Set, primary cohort B0005/B0006/B0007/B0018",
+  "development_cells": [
+    "B0005",
+    "B0006"
+  ],
+  "holdout_cells": [
+    "B0007",
+    "B0018"
+  ],
+  "development_rows": 288,
+  "holdout_rows": 262,
+  "forecast_horizon_cycles": 5,
+  "connection_damage_display_scale": 0.2759121018692424,
+  "local_rab_display_scale": 0.811604389583834,
+  "model_metrics_pooled": {
+    "Zero-change reference": {
+      "mae": 0.027461821688346783,
+      "rmse": 0.03323259689785703,
+      "r2": -0.3774288438179334,
+      "sign_accuracy": 0.0,
+      "mae_improvement_vs_baseline": 0.3891553379143253,
+      "mae_improvement_vs_development_mean": -0.42448760742731073
+    },
+    "Development-mean reference": {
+      "mae": 0.019278385817581158,
+      "rmse": 0.028845083240731016,
+      "r2": -0.03772960499278,
+      "sign_accuracy": 0.8053435114503816,
+      "mae_improvement_vs_baseline": 0.571182887867387,
+      "mae_improvement_vs_development_mean": 0.0
+    },
+    "State/clock baseline": {
+      "mae": 0.0449571280439463,
+      "rmse": 0.05123423054514093,
+      "r2": -2.2738671329351217,
+      "sign_accuracy": 0.7595419847328244,
+      "mae_improvement_vs_baseline": 0.0,
+      "mae_improvement_vs_development_mean": -1.3319964891950185
+    },
+    "+ Grandchild state": {
+      "mae": 0.04986936105855571,
+      "rmse": 0.05578788939453985,
+      "r2": -2.881686668062775,
+      "sign_accuracy": 0.7213740458015268,
+      "mae_improvement_vs_baseline": -0.10926483137018073,
+      "mae_improvement_vs_development_mean": -1.5868016923427657
+    },
+    "+ Connection child": {
+      "mae": 0.0363914998523201,
+      "rmse": 0.041596430088594136,
+      "r2": -1.1580064257469171,
+      "sign_accuracy": 0.7404580152671756,
+      "mae_improvement_vs_baseline": 0.1905288118772437,
+      "mae_improvement_vs_development_mean": -0.8876839688067881
+    },
+    "+ Vertical history": {
+      "mae": 0.03416778480537829,
+      "rmse": 0.039876065891107426,
+      "r2": -0.9831941079955078,
+      "sign_accuracy": 0.7862595419847328,
+      "mae_improvement_vs_baseline": 0.2399918257238597,
+      "mae_improvement_vs_development_mean": -0.7723363941714749
+    },
+    "Combined": {
+      "mae": 0.030322215346214876,
+      "rmse": 0.03612304501299758,
+      "r2": -0.6274562337266392,
+      "sign_accuracy": 0.7404580152671756,
+      "mae_improvement_vs_baseline": 0.32553041830042084,
+      "mae_improvement_vs_development_mean": -0.5728606965922511
+    }
+  },
+  "chronology": [
+    {
+      "control": "grandchild+connection+history circular shift",
+      "actual_mae": 0.030322215346214876,
+      "control_median_mae": 0.039733407548840284,
+      "control_p05_mae": 0.034397228218848816,
+      "control_p95_mae": 0.044396285890486824,
+      "empirical_p_actual_better": 0.000999000999000999,
+      "actual_better_than_control_median": true
+    },
+    {
+      "control": "history-only circular shift",
+      "actual_mae": 0.030322215346214876,
+      "control_median_mae": 0.03222579146398164,
+      "control_p05_mae": 0.030647939730506245,
+      "control_p95_mae": 0.03479444509994436,
+      "empirical_p_actual_better": 0.00999000999000999,
+      "actual_better_than_control_median": true
+    },
+    {
+      "control": "reverse-history R_AB",
+      "actual_mae": 0.030322215346214876,
+      "control_median_mae": 0.03172987333292833,
+      "control_p05_mae": 0.03172987333292833,
+      "control_p95_mae": 0.03172987333292833,
+      "empirical_p_actual_better": null,
+      "actual_better_than_control_median": true
+    }
+  ],
+  "rab_window_sensitivity": [
+    {
+      "window": 4,
+      "mae": 0.03478120628584613,
+      "rmse": 0.04056007588111874,
+      "r2": -1.0518146729279176,
+      "sign_accuracy": 0.7748091603053435
+    },
+    {
+      "window": 8,
+      "mae": 0.03416778480537829,
+      "rmse": 0.039876065891107426,
+      "r2": -0.9831941079955078,
+      "sign_accuracy": 0.7862595419847328
+    },
+    {
+      "window": 16,
+      "mae": 0.035915450904118344,
+      "rmse": 0.042034308978866404,
+      "r2": -1.2036795328319188,
+      "sign_accuracy": 0.7595419847328244
+    }
+  ],
+  "events": [
+    {
+      "battery_id": "B0005",
+      "event_index": 124,
+      "event_type": "observed EOL crossing",
+      "capacity_at_event_ah": 1.3967008232726328
+    },
+    {
+      "battery_id": "B0006",
+      "event_index": 108,
+      "event_type": "observed EOL crossing",
+      "capacity_at_event_ah": 1.395164296571563
+    },
+    {
+      "battery_id": "B0007",
+      "event_index": 167,
+      "event_type": "right-censored near-EOL endpoint",
+      "capacity_at_event_ah": 1.4324552720625434
+    },
+    {
+      "battery_id": "B0018",
+      "event_index": 96,
+      "event_type": "observed EOL crossing",
+      "capacity_at_event_ah": 1.3968547782872414
+    }
+  ],
+  "claim_boundary": "Predictive and mediation-compatible only; no causal or universal Time claim."
+}
