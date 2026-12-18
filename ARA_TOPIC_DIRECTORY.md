@@ -8,6 +8,7 @@ This is a **curated map**, not a verdict on the framework or a claim that every 
 
 | I want to understand… | Start here |
 | --- | --- |
+| Connection and Scale as the proposed parent of spacetime | [The journey from April to December](<6.1 Terra/ARA_JOURNEY_TO_CONNECTION_AND_SCALE.md>) · [Axioms and worked examples](<6.1 Terra/ARA_CONNECTION_AND_SCALE_FROM_THE_AXIOMS.md>) · [Tests and numerical checks](<6.1 Terra/ARA_CONNECTION_AND_SCALE_THROUGH_THE_TESTS.md>) · [Working model, gravity results and next tests](<6.1 Terra/ARA_CONNECTION_SCALE_RESEARCH.md>) |
 | ARA in ordinary language | [What Is ARA?](WHAT_IS_ARA.md); [What Is ARA for People?](FableConvo/WHAT_IS_ARA_FOR_PEOPLE.md); [Glossary](GLOSSARY.md) |
 | Dylan's recent core description | [Core relational rules, December 2026](ARA_CORE_RELATIONAL_RULES_SUMMARY_2026-12-02.md); [Terra's working understanding](<6.1 Terra/ARA_TERRA_WORKING_UNDERSTANDING.md>) |
 | The mathematics and physics connections | [Axiomatic proofs and domain subsets](ARA_AXIOMATIC_PROOFS_AND_DOMAIN_SUBSETS.md); [Physics laws crosswalk](ARA_PHYSICAL_LAWS_CROSSWALK.md); [Terra's targeted mathematical review](<6.1 Terra/ARA_MATHEMATICAL_REVIEW_2026-10-29.md>) |

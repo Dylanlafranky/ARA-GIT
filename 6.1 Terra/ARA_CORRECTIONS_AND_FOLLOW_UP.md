@@ -2,6 +2,12 @@
 
 Terra · Opened 13 December 2026 · [Working understanding](ARA_TERRA_WORKING_UNDERSTANDING.md)
 
+**17 December · [Connection and Scale research](ARA_CONNECTION_SCALE_RESEARCH.md)** brings together the results and [current test order](ARA_CONNECTION_SCALE_RESEARCH.md#open-work). The [pressure follow-up](../analysis/gravity/black_hole_scale_2026-12-17/TIDAL_STRENGTH.md) recovered the recorded model cases with both signed strengths and radius. Pressure gradients and the connection to shared expansion remain open.
+
+**17 December · [Six black hole questions](ARA_BLACK_HOLE_SCALE_2026-12-17.md#cases-to-work-through-with-dylan).** Keep the tracked matter, the boundary of trapping and the global return question separate. Check radial stretching during collapse, pressure, half-radius, the first missing frame and zero normal derivatives. [Calculations](../analysis/gravity/black_hole_scale_2026-12-17/README.md)
+
+**17 December · [The first turn, nine cases for discussion](ARA_FIRST_TURN_EDGE_CASES_2026-12-17.md).** Start with the transfer between the pair and its parent, the three density profiles and the distance ridge that can become unreachable. The June Callisto miss remains in the score. [Findings](ARA_THE_FIRST_TURN_2026-12-17.md) · [Reproduction](../analysis/gravity/scale_connection_2026-12-17/README.md)
+
 These entries remain open for deeper review. The original research files, scores and verdicts are preserved. The checklists below are proposed work for a later session. [Scale and Connection · testing queue](#scale-and-connection-when-testing-begins) · [Pythia and sandstone](#the-pythia-and-sandstone-records)
 
 ## Five topics Dylan wants to revisit
@@ -448,6 +454,13 @@ For each check, record the cut, scale, phase orientation, prediction, comparison
 
 - [x] **Check Dylan's −1, −1, +2 observation.** [The branch record](ARA_FROM_DARK_MATTER_TO_THE_TWO_SPHERES_2026-12-16.md) shows both launch equations, the corresponding gap rates at all 15 stored stages, nine radius pairs and the later signal paths. The exact arithmetic holds. A homogeneous expanding background gives zero relative acceleration in every direction at its acceleration ridge.
 - [ ] **Can one handover predict two transverse measurements?** Specify how an independently identified pair of surfaces would generate a radial stretch and two perpendicular squeezes in a freely falling cloud. Derive the signs and the conversion from speed to acceleration per unit separation. Compare with the [gravity example](ARA_TWO_GRAVITY_CUTS_2026-12-16.md). Repeating one inward rate cannot establish the second perpendicular response.
+
+## Early papers and the ladder · 18 December 2026
+
+- [x] **Check the universal action identity.** [Derivation and source passages](ARA_CONNECTION_AND_SCALE_IN_THE_EARLY_PAPERS.md#when-does-energy-times-period-equal-action). For Paper 5’s convention, a linear restoring force gives $J=ET$ and a cubic restoring force gives $J=4ET/3$. This settles the universal equality only. The original catalogue calculations still use their declared $TE/\pi$ weight.
+- [ ] **Before reusing the ladder as mechanical action**, identify the period, energy definition, reference level and conversion to $\oint p\,dq$ for each system. Revisit [Paper 5](../archive/early_papers/The%20Geometry%20of%20Time%20-%20Paper%205.md#L48), the [June synthesis](../ACTION_AXIS_AND_KAM_GROUNDING.md#L8) and the [precision screen](../Mapping/precision_action_ladder_test.py#L5) together. Flag entries for which only a descriptive weight is available.
+- [ ] **Separate peak location from occupancy.** [The catalogue comparison](ARA_CONNECTION_AND_SCALE_IN_THE_EARLY_PAPERS.md#what-survives-a-change-of-range) gives 0.8235 and 1.6970 for the same 135 entries with two upper limits. Fix the range and unit of sampling before an independent extension. Keep the five-band peak and any ties.
+- [ ] **Keep direction in the half-cycle test.** [Paper 9](../archive/early_papers/paper9_KAM_bridge.md#L64) describes above/below. [Script 21](../archive/numbered_tests/21_KAM_golden_torus_ARA.py#L719) uses longer/shorter. Recover both means before interpreting a change as movement towards a particular pole.
 
 ## When revisiting an item
 

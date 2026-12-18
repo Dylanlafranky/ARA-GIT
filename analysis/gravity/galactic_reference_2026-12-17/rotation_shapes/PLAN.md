@@ -1,0 +1,11 @@
+# Do the same proportions recur in other galaxies?
+
+17 December 2026 · Exploratory follow-up by Terra for Dylan · Decisions written before loading the SPARC tables for this check. The Milky Way result is already known.
+
+**Question.** Does a doubling of radius leave about a quarter of the initial pull per metre in other galaxies? How much of the shape depends on where the cut starts? A shared numerical speed is a stronger claim than a shared change of speed with radius.
+
+**Readings.** Use the G1 candidates $S=R$ and $C=g/R=v^2/R^2$ at each circular orbit. The quotient $C/S$ is $v^2/R^3$. Neither $C$ nor $C/S$ is separately observed here. Dylan's parent phases remain hypotheses. For a radius factor $q$, unchanged speed predicts $C_2/C_1=q^{-2}$ and $(C/S)_2/(C/S)_1=q^{-3}$. A point mass gives $q^{-3}$ and $q^{-4}$. Solid rotation gives 1 and $q^{-1}$. These are standard mechanical comparisons.
+
+**Other galaxies.** Use the [SPARC rotation curves](https://astroweb.case.edu/SPARC/) with the [usual sample cuts](https://astroweb.case.edu/ssm/papers/ApJv836n152.pdf#page=2) of quality 1 or 2, inclination at least 30 degrees, and positive radii and speeds with listed fractional speed error at most 10%. Use measured bins without interpolation. Let the outermost retained radius be the outer endpoint. Take the closest bin to half of that radius and the closest to one quarter. Keep distinct pairs with actual radius factors from 1.8 through 2.2. Score outer pairs once per galaxy. For the paired comparison require both steps. Repeat with the radius window widened to 1.6 through 2.4. The window choices are mine.
+
+**Assessment.** Report the median and middle half of the ratios. Compare absolute log speed errors for constant speed, point mass and solid rotation using the actual radii. Separately record the fraction of outer speeds within 10% of the Milky Way reference of 236 km/s and the fraction within 10% of their own inner reading for that step. Ten per cent is a descriptive yardstick. The earlier tentative expectation is that a nearly constant speed works better in the outer step than further inside. The outermost available bin depends on observation coverage. These cuts cannot identify a physical edge or a universal bound.

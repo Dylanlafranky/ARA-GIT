@@ -1,0 +1,10 @@
+# T492D · New interval with a fixed rule
+
+18 December 2026. Written before requesting or scoring minutes 70–80 for the first 20 Fantasia records (f1). The earlier three sets of readings were inspected while developing the rule. T492D uses a different interval of the same people as f1. This is an internal temporal check. It has no external timestamp or independent participant cohort.
+
+Use T491's public data reader at the original sample rate. Save only the deidentified RESP excerpt outside Git. Skip records missing any samples or failing channel or length checks, report IDs and do not replace them. Keep the 200 ms average and original probe grid, clear arrival threshold and 5% flat definition. Retain only probes with all three seconds ahead. Give each eligible person equal weight and resample participants 20,000 times for percentile intervals. Score once all available records have been checked.
+
+**Primary comparison.** Relative to the incoming direction, the first movement of 10% of the recent range from the end of the central patch should go the other way within 3 seconds more often after a flat patch than after other patches. No exit within 3 seconds counts against a reversal. Count it as support for the direction if the paired 95% interval for flat minus other is above zero. Report effects separately for rising and falling approaches.
+
+**Secondary checks.** Expect fewer rapid opposite departures from flat patches than from other patches by 0.3 s, more by 1.5 s, and more opposite departures from flat patches after rises than after falls by 0.9 s. Among flat patches with small outgoing net change under the original rule, count the fraction first exiting in the opposite direction after 0.8 s through 3 s. Compare the shallowest with the deepest quarter of high-to-high arches on the next separate swing, expecting a smaller following swing. Measure the three-height estimate's rank correlation to bow, and the adjusted relative bow correlation to the following size. No new threshold selection.
+

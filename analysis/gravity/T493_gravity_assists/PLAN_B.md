@@ -1,0 +1,9 @@
+# T493B · The velocity circle and what crosses the boundary
+
+Follow-up, 18 December 2026. I have seen the two [main results](scores.csv). These are diagnostics on the same data. Neither the choice to inspect a hodograph nor the twice-pericentre cut was part of the primary scoring plan.
+
+* Build the Kepler velocity circle from the original three inbound positions at roughly 100,000 km, without refitting its centre or radius to later velocities. Test the shortest 3D distance to this circle for every tabulated velocity **after** the third position through the equal-radius return. Give median and maximum as fractions of the predicted circle radius. Separate the angle between velocity arrows from the arc swept by their tips around the displaced circle centre.
+* Accumulate the acceleration of the spacecraft due to a spherical Earth with the JPL reference GM along the recorded path. Keep the scalar sum of pull over time, the vector impulse, Earth-relative work and the work of Earth's common motion separate. Compare the last term with the change in the craft's solar specific energy. The planet gets the opposite exchange to leading order in the small mass ratio.
+* Take closest approach as a possible local handover. Compare approach and departure. Check whether energy can flow in both directions during a pass. Use twice the closest radius as one explicit change of scale. Compare the fraction of time there with the fraction of integrated pull there. Mark the halfway point of integrated pull on a 0–2 running ruler. This choice measures a cumulative magnitude, never a count of interactions.
+* Use interpolation of the supplied positions and velocities between 10 s samples. Check numerical sensitivity with a second quadrature step and compare the integrated velocity change with the tabulated one. The JPL trajectories already include more effects than this two-body model.
+

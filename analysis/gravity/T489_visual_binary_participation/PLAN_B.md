@@ -1,0 +1,8 @@
+# T489B · The curve and the parent
+
+18 December 2026 · Retrospective follow-up. T489's observations and misses are known. Dylan asked if drawing a straight line loses the curve and whether a partial rotation put the four groups at the wrong rung. Terra chose the following checks. Keep the original data, plan, boundaries and scores intact.
+
+1. Compare the straight triangle and T489's two-end rule against a local circular arc and one ellipse for the system. Use only the ordered sky positions of B relative to A. For a gap take its neighbouring triples on either side, average their signed circular segment corrections to the triangle, and use the sole available triple at an end. Assume minor arcs. For the ellipse use an unweighted least-squares conic through the apparent positions, keeping the measured directions. Apply equal swept areas to all four readings. Compare the original four time shares, the widest gap and the second interval calibrated from the first. No added observations.
+2. Use the area of the whole fitted ellipse to estimate how much of the full period the visits span. Check sensitivity to omitting one interior visit, holding the endpoints fixed. Compare against the elapsed date span divided by the published period. The published fits include these observations. This is a consistency check.
+3. Use the published period, eccentricity and closest-approach epoch separately to put each visit on a reference orbit. Compare the observed sky angle, the angle in the orbital plane, elapsed time and a reference diameter. Use closest approach as zero, explicitly a convention. Compare the original groups against the ARA child halves of the diameter on each pass. Do not tune the axis or reassign visits to improve a score.
+
