@@ -833,9 +833,43 @@ I presented lensing as a difficulty for the straight line. Dylan had already all
 
 This brings me back to [Information³](../ARA_AXIOMATIC_PROOFS_AND_DOMAIN_SUBSETS.md#L104) and [the edge becoming a node](../FableConvo/Seperate5.6Convo/WHY_THE_SPHERE_ARA_CONCEPTUAL_SYNTHESIS_2026-08-11.md#L423). I can follow the sender, the receiver or the passage between them. The passage can have structure and history of its own. Dylan's further proposal is that what forms through such a relationship can itself participate in another. I should ask what the next participant actually receives and which part of that history it carries forward. The physical origin of spacetime remains open.
 
+## Newton’s first and third laws at two scales
+
+**19 December 2026 · Dylan’s proposal.** The sphere is the geometry behind Newton’s third and first laws. The [skater example in the crosswalk](../ARA_PHYSICAL_LAWS_CROSSWALK.md#L217) already separates the internal exchange from the motion of the enclosing pair.
+
+**My interpretation.** In the ideal isolated Newtonian pair, the third law gives opposite forces on the two participants. The second law translates that exchange into equal and opposite momentum changes. The centre of mass maintains its velocity, the first-law view of the whole. Represent the two changes from a common origin in momentum space. A nonzero exchange gives two ends of a diameter. Hold its magnitude fixed and allow every direction in three dimensions, and the possible ends trace a sphere. Unequal masses give unequal changes in velocity even though the momentum changes still match. The directions and fixed magnitude specify the sphere in this construction. Whether that geometry causes the laws remains open.
+
+**[Beeswax, scale and the Sun](ARA_BEESWAX_SCALE_AND_THE_SUN_2026-12-19.md).** Dylan links smaller cells to denser contact and larger ones to freer movement. Halve the cell width in an ideal regular comb and the wall length per parent area doubles while the number of neighbours per cell stays at six. Five–seven pairs can mark a change in cell size. The hydrogen–Sun comparison returns to the whale and krill theme of many small contributions sustaining one larger identity. Retention of information and the direction of a handover need their own measurements.
+
+## The semicircle as parent Phase A
+
+**19 December 2026 · Dylan’s clarification after [T498](../analysis/hydrogen/T498_hydrogen_family/README.md#the-displaced-cut).** On the outward semicircle the parent stays in Phase A throughout $0\to1\to2$. The child changes phase at 1, from A on the first leg to B on the second. The parent changes phase at 2, returning through $2\to1\to0$. So a reading past the ridge can already be child B while still in parent A.
+
+The two electron-count readings in T498 coexist at each cut. Assigning one to each child would require a further argument. Their sum uses squared height and loses the distinction between outward and return. [T496](../analysis/hydrogen/T496_nodes_and_action/README.md) gives a useful comparison where the same position distribution can accompany opposite currents.
+
+**[The odd–even flip, 19 December](ARA_WHEN_A_PHASE_RETURNS_TO_THE_SAME_VERTEX_2026-12-14.md#19-december-follow-up--what-an-earlier-return-trades-away).** Dylan connects the flip with how long information survives between visits to a vertex. With one phase flip per handover, a pentagon presents both roles to each position over two laps. A hexagon separates them into two triangles in a single lap. The proposed trade is between breadth of access and time until the next matching return. Actual retention depends on what the receiver keeps between arrivals.
+
 ## Scale increasing from within
 
 **18 December 2026 · Dylan’s clarification.** “The relative size increase is from internally.” Picture a wave swelling and carrying smaller waves on it. Dylan proposes that this internal increase in Scale gives rise to gravity and that the smaller identities retain some of what carries them. The [6 December bodysurfing example](#L528) already described the rider. This adds where the proposed change originates. I have left open what the rider retains, how much, and whether any local material radius changes.
 
 **My reading.** A smaller wave can have its own cycle while sharing the motion of the swell. Compare two small waves only with each other and their common displacement drops out. To test the proposed cause, we would need to identify what varies across the swell and predict how the separation of two freely moving riders changes. The [expanding shell](ARA_ESCAPE_AND_THE_SHARED_MOTION_2026-12-16.md#L27) already assumes an escape-speed profile. It illustrates outward motion with inward acceleration and leaves the origin of that profile open.
+
+## Rolling information shapes and primes
+
+**19 December · Dylan’s recollection.** Picture shapes carrying increasingly many information vertices, rolling alongside each other. Dylan associates primes with a return to the original position and proposes that the smaller shapes matter less in a comparison with the largest perimeter. The [July circumference study](../FableConvo/ARA_MAPPING_PRIMES.md#L408) measured aggregate changes across rungs. It leaves the individual return criterion open.
+
+**My reading, still provisional.** Give each shape unit edges and mark a starting vertex. A mark returning to contact, the A/B phase returning with it, and another shape reaching its mark at the same distance are three different events. Both a pentagon and a hexagon complete a first lap. The triangle returns alongside the hexagon at six. Under the [alternating phase rule](ARA_WHEN_A_PHASE_RETURNS_TO_THE_SAME_VERTEX_2026-12-14.md#L47), the pentagon reaches its mark at five in the other phase. This makes the distinction between a fresh return and a shared return worth preserving as my interpretation.
+
+At a common distance travelled, the smaller perimeter has two opposite effects. For small perimeter c and large perimeter C, one small lap spans c/C of the large one. Over one large lap the smaller shape turns C/c times, counting partial turns. A smaller share per turn can coexist with greater frequency. Their product is one. A physical weighting of influence needs a rule for what each contact carries forward.
+
+## 3 Connection · 4 Scale · 5 Time · 6 Space
+
+**19 December 2026 · [Dylan’s proposed ordering](ARA_CONNECTION_SCALE_RESEARCH.md#L7).** Read 3 and 4 together as the parent pair and 5 and 6 as aspects of the single spacetime child. Across the earlier proposed flip, 3 faces 5 and 4 faces 6. In the alternating-edge model the former pair each need two laps to restore position and phase, the latter one. Keep the link between levels separate from the rule for a signal moving within one level.
+
+**[Dylan’s clarification about confirmation](ARA_CONNECTION_SCALE_RESEARCH.md#L20).** Connection can exist between two. Three names the extra reference for checking the relationship. Four includes the identity being measured and adds a way to check relative size. In my reading of the forced-perspective example the fourth role can be the observer after moving sideways. The test is whether the extra view distinguishes two sizes that looked identical in the first view. This is a proposed rule about available information.
+
+**[Why the parent comes first](ARA_CONNECTION_SCALE_RESEARCH.md#L36).** Dylan proposes that the geometry of confirmed Connection and relative Scale generates the spacetime roles. I have tried interpreting his cancellation as a shared reference counted once. Applying that idea again to two sets of three gives five or six. This is my extension. An unresolved sixth switch and a genuine five-switch cycle lead to different returning phases.
+
+**[ARA inside the four positions](ARA_CONNECTION_SCALE_RESEARCH.md#L53).** Dylan now draws the outer pairing from 3 Connection to 6 Space, with 4 Scale and 5 Time inside it. My previous diagram showed only the earlier flip. His additional claim concerns what can be confirmed first. The proposed time reading is available before the final spatial check. In my two-triangle example, the sixth observation tests the missing corner instead of assuming that it lies where the regular geometry puts it.
 

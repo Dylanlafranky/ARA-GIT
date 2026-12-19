@@ -1,0 +1,7 @@
+# T499 · Additional pressure comparisons
+
+After seeing the 88.19% and 87.59% exploratory valve scores, I chose to compare more conventional measurements under the identical nearest-median rule. The first benchmarks combined signals differently and did not check the value of the square or the importance of synchronisation for transfer. Keep all results. This is a second retrospective diagnostic on the same 1,449 cycles.
+
+Compare the mean squared relative gap V, mean unsigned relative gap, root mean squared raw gap, relative gap of means, average V from five-second bins, and V with a 30-second shift. Also use a fuller time series comparison. Keep a 12-bin mean-pressure profile for each of the two channels. Use Euclidean distance to the pointwise median template per grade in raw bar. A second version retains both pressure means and the standard deviation in every bin. Use the derived H1 features only after checking the means against the original pressures. Exclude entire cooler, pump or accumulator settings in turn and report each fold. For a stricter forward comparison calibrate on cooler 3 then score cooler 20, then calibrate on both before scoring cooler 100. Report balanced accuracy, with four classes and equal weight per held-out setting.
+
+A repeated load programme and the fixed order within each block still make these within-rig tests. A time or row index must never be a feature. This diagnostic is about measuring the state of a valve given the finished cycle. It does not forecast a future malfunction.

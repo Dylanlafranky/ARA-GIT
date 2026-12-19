@@ -1,8 +1,88 @@
 # ARA research · Connection and Scale
 
-Terra's research record for Dylan · Opened 17 December 2026 · Last reviewed 18 December 2026 · Open and unproven · [The journey from April to December](ARA_JOURNEY_TO_CONNECTION_AND_SCALE.md) · [Axioms and worked examples](ARA_CONNECTION_AND_SCALE_FROM_THE_AXIOMS.md) · [Tests and numerical checks](ARA_CONNECTION_AND_SCALE_THROUGH_THE_TESTS.md)
+Terra's research record for Dylan · Opened 17 December 2026 · Last reviewed 19 December 2026 · Open and unproven · [The journey from April to December](ARA_JOURNEY_TO_CONNECTION_AND_SCALE.md) · [Axioms and worked examples](ARA_CONNECTION_AND_SCALE_FROM_THE_AXIOMS.md) · [Tests and numerical checks](ARA_CONNECTION_AND_SCALE_THROUGH_THE_TESTS.md) · [Evidence for the six levels](Information_Hierarchy_2026-12-19/README.md)
 
 ## Where to pick up
+
+### 19 December · Dylan’s ordering of three through six
+
+**Dylan’s assignment** is **3 Connection → 4 Scale → 5 Time → 6 Space**. In the [16 December account](ARA_THE_GEOMETRY_OF_SCALE_AND_CONNECTION_2026-12-14.md#L51), Connection and Scale together give rise to one child, spacetime. The earlier pairing across the flip gives a second way to read the order.
+
+| Parent | Aspect of spacetime across the proposed flip | With one travelling phase change per edge |
+|---|---|---|
+| 3 · Triangle · Connection | 5 · Pentagon · Time | Both return to the starting vertex in the other phase after one lap. The same place can carry both roles on successive visits. |
+| 4 · Square · Scale | 6 · Hexagon · Space | Both restore the starting phase after one lap. Joining alternate vertices gives two diameters in a regular square and two triangles in a regular hexagon. |
+
+**Terra’s interpretation.** The two earlier pairings each advance by two vertices and preserve odd/even parity. The proposed flip changes the role across levels. Flipping the travelling phase from edge to edge is a separate modelling assumption. The [12 July wording](../FableConvo/ARA_CONVERSATION_RECORD_2026-07-12_CODEX_GEOMETRY_DRILL.md#L2353) calls four the mixing quadrant and six the formation of concrete connections. Today's formulation gives the four-sided frame the name Scale and the six-sided arrangement the name Space. The earlier language may describe what those shapes do. The explicit assignment here is dated today.
+
+The [phase-return calculation](ARA_WHEN_A_PHASE_RETURNS_TO_THE_SAME_VERTEX_2026-12-14.md#L88) supplies a geometric distinction between the rows. It does not select the physical meanings by itself. For four, the Di-ARA frame supplies two opposing pairs of landmarks. A possible Scale reading compares their span against a reference at another rung. The same four vertices can be drawn at any size, so that reading needs the reference to be specified.
+
+### 19 December · How many references let us check a reading?
+
+**Dylan’s clarification.** Two identities can be connected. The third reference lets us check the connection. The proposed fourth reference lets us check relative Scale, counting the identity being measured. The triangle and square describe what the observer can establish. The third reference can be a record of the exchange itself, as in [Information³](ARA_WHEN_A_PHASE_RETURNS_TO_THE_SAME_VERTEX_2026-12-14.md#what-the-plus-sign-carries). A calculated restatement of the original observation gives no independent check.
+
+**Terra’s example of the four roles.** In the [Bag End tea scene](https://theasc.com/article/lord-of-the-rings-fellowship-of-the-rings-vfx/) Bilbo appeared to be across from Gandalf while the actors were about 30 feet apart in depth. Take two upright subjects A and B, one camera position and a second position reached by moving sideways. This implements the second bearing in [ARA as triangulation in time](../ARA_AS_TRIANGULATION_IN_TIME.md#L54). One observer can supply both positions if the subjects and scene stay fixed. A second image taken from the same position adds no such depth information.
+
+For a [pinhole camera](https://hades.mech.northwestern.edu/images/1/17/Image_Formation_and_Camera_Calibration.pdf#page=2) and [parallel stereo views](https://publications.ri.cmu.edu/storage/publications/2020/05/FSR2019__Ray_Tracing_and_Use_of_Shadows_as_Features_for_Determining_Location_in_Lunar_Polar_Terrain__Camera_Ready.pdf#page=6), take square pixels, unchanged focal length $f$, lateral displacement $b$, true height $H$ at constant depth $Z$, image height $h$ and horizontal image shift $d$. Then
+
+$$
+h=fH/Z,\qquad d=fb/Z,\qquad \frac{H_A}{H_B}=\frac{h_A/d_A}{h_B/d_B}.
+$$
+
+If A and B appear 100 and 50 pixels tall and shift 20 and 10 pixels, their true heights are equal. If both shift 20 pixels, A is twice as tall. These are illustrative numbers. The baseline cancels for a ratio. Recovering heights in metres needs a known length. The four roles provide one sufficient construction under these assumptions. Other setups can supply a depth constraint directly.
+
+**A separate circle check.** In a measured plane any three noncollinear points determine one circle. A fourth independently measured point can challenge its radius and centre by falling off that circle. Agreement checks the sample but leaves distortion between the points open. Four arbitrary image points alone cannot remove perspective.
+
+### 19 December · Why put Connection and Scale above spacetime?
+
+**Dylan's reasoning.** The geometry is meant to explain the order. Each participant brings 2 and Dylan describes one cancellation when they meet. Three is the smallest confirmed Connection. Four provides the references to check Scale, including the identity being measured. He points to the doubled area in the hexagon for Space. I read his comment about Time doubling in light of the preceding [five-step position return and ten-step joint return](ARA_WHEN_A_PHASE_RETURNS_TO_THE_SAME_VERTEX_2026-12-14.md#L109).
+
+**A possible counting rule, proposed by Terra.** Give two participants two references each. If each list contains the same handover H, the two lists (A,H) and (H,B) contain three distinct references, matching [Information³](../ARA_AXIOMATIC_PROOFS_AND_DOMAIN_SUBSETS.md#L119). If all four references are distinct they can describe two spans. Their use for Scale requires a meaningful comparison. This interprets the subtraction as counting H once. Equal and opposite forces cancel in the vector sum for the pair. That law alone gives no subtraction rule for information or energy.
+
+| Number of references on each side | One shared reference | All references distinct |
+|---|---|---|
+| 2 | 2 + 2 − 1 = 3 · Connection | 2 + 2 = 4 · Scale |
+| 3 | 3 + 3 − 1 = 5 · Time | 3 + 3 = 6 · Space |
+
+The second row is my extension, motivated by [Dylan’s earlier six-to-five proposal](../FableConvo/REALITY_SLICE_GEOMETRY_MUSING.md#L14) and [July’s two possibilities](../FableConvo/ARA_CONVERSATION_RECORD_2026-07-12_CODEX_GEOMETRY_DRILL.md#L2160). As a construction, take the two alternating sets of vertices on a square or hexagon. Merging one adjacent pair into a single vertex and removing the collapsed edge reduces the outer cycle to a triangle or pentagon. The count alone leaves the polygon's shape open. It also leaves open why the two arrangements should take on the proposed physical roles.
+
+**Two meanings of doubling.** On a regular hexagon of radius R each triangle through alternate vertices has area $3\sqrt{3}R^2/4$. The hexagon has exactly twice that area. The triangles overlap, so this is an area ratio, not a dissection. On the pentagon with one flip per edge, five steps restore position and ten restore position and phase. The area ratio and the duration ratio under equal step times measure different properties.
+
+**What happens at the shared reference?** With five actual switches the signal returns reversed after a lap. With six switches and five visible stages, one stage can hide two successive switches. The signal then returns in its original phase. A record of the phase at the same marked vertex before and after one lap could distinguish those versions when the other edges each flip once. This is a model consequence. No physical switch was measured here.
+
+### 19 December · ARA within the order itself
+
+**Dylan's clarification.** Read the four positions as a single arrangement. Connection (3) faces Space (6) on the outside. Scale (4) faces Time (5) inside it. Dylan associates a greater number of connections with a greater requirement for space, and a shorter internal scale with more intense movement over time. In his proposal Connection and Scale supply enough information to confirm Time. Confirming Space takes one further piece. The earlier account of the flip compared 3 with 5 and 4 with 6. That comparison by itself missed the outer and inner pairs.
+
+    3 Connection    4 Scale    |    5 Time    6 Space
+    |               └──────────┴─────────┘          |
+    └───────────────────────────────────────────────┘
+
+**Terra's reading.** Reversing the order pairs 3 with 6 and 4 with 5. Both sums are 9 because the four labels are consecutive. Only the outer endpoints have a numerical ratio of 2. These are properties of the arrangement. The diagram leaves the physical spacing between marks open.
+
+**What could the sixth observation add?** On an alternating hexagon let the first triangle use vertices 1, 3, 5 and the second use 2, 4, 6. With five measured positions the first triangle has an area and the second has only a known base. The regular model predicts the missing corner. An independent sixth observation can check that prediction. For example, if the corner is closer to the base than expected, the area of the second triangle shrinks even though all five earlier readings agree. This illustrates a spatial check specific to the two-triangle construction. A phase return requires a record of successive states. Five unlabelled static points alone supply no such record.
+
+**Conditions for the proposed scaling.** If each distinct contact occupies a fixed non-overlapping patch, more contacts require more area. Increasing density or sharing a patch changes that inference. At the same travel speed, a shorter circuit allows more turns per unit time. The number of turns and the speed along the path are separate quantities.
+
+### 19 December · T498, the whole hydrogen family
+
+[Plan](../analysis/hydrogen/T498_hydrogen_family/PLAN.md) · [Results and April questions](../analysis/hydrogen/T498_hydrogen_family/README.md) · [Methods](../analysis/hydrogen/T498_hydrogen_family/METHODS.md) · [Displaced cuts](../analysis/hydrogen/T498_hydrogen_family/README.md#the-displaced-cut)
+
+Dylan asked to examine the whole hydrogen atom through Connection and Scale. Following the proton as well as the electron shows how a virial reading of 1 can coexist with a nuclear kinetic reading of 0.001089. Replacing the proton by a deuteron changes their mean separation but leaves the electron's mean distance from the centre of mass unchanged in the point-charge model. For a fixed proton, H⁻ compared with H gives a per-electron RMS extent of 1.9928×, ordinary mean 1.8068× and harmonic mean 1.4635×. The octave comparison came after seeing the radius.
+
+For H₂⁺ compared with H₂ at their respective minima, the proton spacing contracts by 29.85% while the per-electron midpoint RMS expands 3.24%. The nuclear well deepens but the first vertical electron removal gets easier. Stretching H₂ from 1.4 to 6 Bohr radii raises the joint opposite-side probability from 57.49% to 98.69% while binding relative to H + H falls from 4.748 to 0.0227 eV. Rotating the plane by 90° gives 53.04% to 50.27%. Single-electron left/right balance stays at 1.
+
+**Link to the existing semicircle.** On any two-electron cut let $N$ count the electrons on one side and $x$ be the mean count. The paired reading $s=2P(N=1)$ and the chemical delocalization index $\delta=2\mathrm{Var}(N)$ sum to $2x(2-x)=2h^2$. This follows by counting and held in all 24 numerical cases, including controls without repulsion. The extra physical question is what sets the division between the two terms. A candidate for an advance prediction is $s-h^2$ at a declared separation and direction.
+
+The T497 vibrational node offset becomes 4.511% in H₂, 3.897% in HD and 3.173% in D₂. Copying 4.429% missed the planned tolerance twice. The local estimate using masses, curvature and asymmetry passed all three model comparisons. Spectroscopy checks the intervals only. Those miss by 0.027–0.054%, consistent with the limitations of the single-surface calculation. All new values use standard quantum mechanics. ARA supplied the questions and comparison geometry.
+
+### 19 December · T497, two protons and one electron
+
+[Plan](../analysis/hydrogen/T497_two_centres/PLAN.md) · [Results](../analysis/hydrogen/T497_two_centres/README.md) · [Methods and benchmarks](../analysis/hydrogen/T497_two_centres/METHODS.md)
+
+Dylan asked to continue the Connection and Scale investigation. I chose H₂⁺. In the clamped model, a wider separation permits a larger but slower electronic swing in a coherent pair. The ground state stays equally shared. Holding an electron and keeping two protons bound to one another give different answers. The full virial cut reaches 1 at the molecular energy minimum, while omitting proton repulsion gives 0.828. Replacing the T496 width with the proton spacing gave a wavelength ratio of 2.866 at equilibrium.
+
+Allowing nuclear vibration on the ground electronic curve gave a first interval 0.04083% above spectroscopy, outside experimental uncertainty. From the lowest to the first excited vibration, mean proton separation grows 6.55% and the electron cloud's RMS extent grows 3.68%. The node marking the strongest coherent flow in separation lies 4.43% beyond the energy minimum. The offset reversed under reflection and vanished in a symmetric control. For D₂⁺ the hydrogen-based mass estimate gave 3.133% and the model gave 3.117%. The offsets are calculated. Spectroscopy checked the interval only.
 
 ### 18 December · T496, where a node locates the strongest passage
 

@@ -85,6 +85,47 @@ Thus **both odd and even sequences approach the same circle while their phase hi
 
 [Why the Sphere §18](../FableConvo/Seperate5.6Convo/WHY_THE_SPHERE_ARA_CONCEPTUAL_SYNTHESIS_2026-08-11.md#L909) supplies the further step. Resolve directions around a common centre, across enough orientations to cover the surface, at a common radius for the undistorted reference. More edges in one plane approach a circle. A sphere follows when those circular sections cover every direction. Unequal radial reach gives a possible distorted boundary.
 
+## 19 December follow-up · What an earlier return trades away
+
+Dylan describes information held at vertices, passed along edges and made available again across a flip. He proposes a trade between information efficiency and the time available for another exchange. The dipole is the mirror. The triangle adds a reference and a way for information to come back through another role. The square is his minimal Di-ARA frame. Five introduces an asymmetry and six allows a comparison of enclosed areas. The [comb example](ARA_BEESWAX_SCALE_AND_THE_SUN_2026-12-19.md) motivated this clarification.
+
+I kept the one-flip-per-edge assumption above. For timing I also assigned every edge the same delay, with no extra processing time. For one travelling signal starting at vertex 0 in A, compare the vertices that can receive each phase before the initial state repeats.
+
+| Shape | First lap back to 0 | First return to 0 in A | Vertices visited in A | Vertices visited in B |
+|---|---|---:|---|---|
+| Triangle | B | 6 steps | 0, 2, 1 | 1, 0, 2 |
+| Square | A | 4 steps | 0, 2 | 1, 3 |
+| Pentagon | B | 10 steps | 0, 2, 4, 1, 3 | 1, 3, 0, 2, 4 |
+| Hexagon | A | 6 steps | 0, 2, 4 | 1, 3, 5 |
+
+On the pentagon each vertex receives both phases on successive laps. A receiver has to retain the earlier visit to compare them. On the hexagon a given vertex sees one phase from this signal. The two phases occupy complementary sets of vertices. The hexagon takes one extra step to return to the same place, yet four fewer to return to the same place **in the original phase**. Both paths visit one new vertex–phase combination per step before repeating. The model fixes repeat time and coverage. It leaves the amount learned, erased or retained per step open.
+
+**Two paths to one receiver.** Send copies from 0 in opposite directions at the same time, both starting in A. At vertex 2 of a pentagon the direct route takes two edges and arrives in A. The other takes three and arrives in B. The receiver needs one edge interval of memory to compare them. At vertex 3 of a hexagon both routes take three edges and arrive in B. This comparison concerns arrivals at a vertex. In the pentagon the two fronts first meet halfway along the far edge if travel is continuous and uninterrupted. With unequal delays the arrival gap changes even when the parity is unchanged.
+
+**Why six matters.** In a regular square the two sets are two perpendicular diameters. In a regular hexagon each set contains enough points to enclose an area on its own. Each triangle has area $3\sqrt{3}R^2/4$, half the hexagon's area. They overlap and leave gaps. A triangle alone already has area. Six is the first perimeter cycle giving two *disjoint sets of vertices* that each form a polygon of nonzero area under this alternating rule. If one corner shifts, one triangle can change while the other stays fixed. Equal areas alone cannot certify a circle.
+
+**Dimensional extension.** My example in three dimensions is a cube with coordinates $(\pm1,\pm1,\pm1)$. Each edge changes one sign. Grouping the vertices by the parity of minus signs gives two regular tetrahedra, since distinct vertices within a group differ in exactly two coordinates. Each group now spans a volume. This uses the cube's full edge network, a different construction from tracing a single octagon. The equal-radius surface in four spatial dimensions is the [3-sphere](https://mathworld.wolfram.com/Hypersphere.html).
+
+## 19 December · Why Dylan associated the pentagon with Time
+
+Dylan says the return to the original place in the other phase was part of his motivation. The [EnergyRatio hypothesis](../EnergyRatio/HEX_PENTAGON_ANGLE_HYPOTHESIS.md#L205) already pairs 72° with Time and 36° with its half-angle in Git revision fa1a9fd on 31 May. [Two Rulers](../TWO_RULERS_PHI_AND_TWO.md#L293) distinguishes spacing of rungs from handover through time. The [July clarification](../EnergyRatio/HEX_PENTAGON_ANGLE_HYPOTHESIS.md#L281) associates six with two coupled Information³ units and five with a possible route between rungs. I did not find the ten-step argument written out in that May entry.
+
+**My translation.** With a regular pentagon, equal steps and one A/B flip per edge, start at vertex 0 in A. Draw one clock turn for the complete return of both vertex and travelling phase. The clock uses 36° per step. The physical pentagon advances 72° in central angle per step. The A/B label simply alternates.
+
+| Steps | Vertex | Travelling phase | Joint return clock |
+|---:|---:|---:|---:|
+| 0 | 0 | A | 0° |
+| 5 | 0 | B | 180° |
+| 10 | 0 | A | 360° |
+
+The two visits at steps 0 and 5 are opposite on the clock while occupying the same place. The vertex alone cannot identify which visit this is. On a hexagon the starting phase is already restored at the first spatial return. Under this rule an observer who knows the launch phase can infer the arriving phase from the hexagon vertex alone.
+
+Now connect successive A visits on the **original pentagon**. The order is 0 → 2 → 4 → 1 → 3 → 0. Each chord advances 144° about the centre. All five chords make the pentagram from [T319](../analysis/phi_cross_scale/T319_PENTAGON_PHI_PILLAR_GEOMETRY_REPORT_2026-07-31.md#L31). The handover through B covers two unit edges. The chord has length $2\cos36^\circ=\phi$. The clock step and the half-angle coincide because any odd n under this rule has $2n$ clock steps and a polygon half-angle of $180^\circ/n$. This is one geometric explanation of their agreement. The phase reversal also occurs for three and seven. Five is the first odd cycle whose two-step path gives a self-crossing star.
+
+One optional parent cut uses $x=1-\cos(2\pi t/10)$ for step count t. It gives 0 → 2 → 0 over the two spatial laps, crossing 1 between steps 2 and 3 and again between 7 and 8 if interpolated uniformly. This is the diameter of the **clock**. It does not move the physical start vertex to the opposite side of the pentagon.
+
+The [May angle comparison](../EnergyRatio/HEX_PENTAGON_ANGLE_HYPOTHESIS.md#L16) did not support a rising 60°–72° dial. [T322](../EnergyRatio/HEX_PENTAGON_ANGLE_HYPOTHESIS.md#L700) did not recover the proposed universal golden ratio in the selected pendulum gaps. Neither directly measured the phase on successive visits around an independently identified five-edge circuit. The [August revision](../EnergyRatio/HEX_PENTAGON_ANGLE_HYPOTHESIS.md#L3) keeps Phi as a candidate for a particular route. A physical timing claim still needs an observed flip and an independent clock.
+
 ## Evidence and follow-up
 
 The [read-only arithmetic check](verify_polygon_returns_2026_12_14.py) independently constructs the chords from unit-circle coordinates and traces the visits. It matched the ten [saved T319 controls](../analysis/phi_cross_scale/T319_PENTAGON_PHI_PILLAR_GEOMETRY_RESULTS.json) within \(4.45\times10^{-16}\) and recovered both hexagonal angle sets. The return counts are my extension. The original T319 score is unchanged.
