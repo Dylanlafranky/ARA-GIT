@@ -4,6 +4,18 @@ Terra's research record for Dylan · Opened 17 December 2026 · Last reviewed 19
 
 ## Where to pick up
 
+### 19 December · One Earth spin inside the Sun’s sphere
+
+**[0.50 and 0.25 follow-up](../analysis/gravity/earth_spin_and_orbit_2026-12-19/LANDMARKS.md).** From four timed arcs covering 20.66% of each orbit, the mean excess above the exact 2° model was estimated at 0.632 spin, against 0.661 by direct orbital returns. Using the eight endpoint radii and Kepler’s equal-area law gave 0.662. On 25 matched cycles that method’s mean absolute timing error fell from 23.16 minutes for Earth to 1.90 minutes for the Earth–Moon centre. The mean excess remained. Other symmetric marks sometimes did better. The result estimates the size of the gap while leaving its physical cause open.
+
+**Dylan’s interpretation.** The difference between the nominal 2° and the two-ended reading of the inferred moving boundary is distortion of the undisturbed relationship. In the circular calculation the shortfall is about 0.003552° per spin, or 0.178% of the reference. This is his working hypothesis. The amount and cause of physical distortion would need to be established independently of fitting the boundary. Dylan proposed using the 0.5 and 0.25 method to check it.
+
+**[Moving parent follow-up](../analysis/gravity/earth_spin_and_orbit_2026-12-19/MOVING_PARENT.md).** Dylan pointed out the Sun carries the whole system around the Milky Way. That common movement changed outside headings and cancelled from the local contact comparison. An independently turning boundary could change the sign. Fitting a boundary period of 359.656 days used Earth's actual spin. Neither the Galactic orbit nor solar axial spin supplied that period. The constant fit left a varying mismatch over the year.
+
+[Sun–Earth–Moon scale check](../analysis/gravity/earth_spin_and_orbit_2026-12-19/README.md) · [Calculation](../analysis/gravity/earth_spin_and_orbit_2026-12-19/check.py) · [Results](../analysis/gravity/earth_spin_and_orbit_2026-12-19/summary.json)
+
+Dylan suggested about 2° per Earth spin. Earth’s direction about the Sun advances 0.983° on average. Counting both ends of a rotating diameter gives 1.966° of combined travel. This latter interpretation came from Ai companions after the mean calculation. A fixed inner wall would require about 23,455 reverse spins per orbit. Matching only the size of the real spin rate implies a 408,451 km radius in the circular approximation. In the archived trajectory the required radius and the actual lunar distance varied differently. A moving boundary would need its own independently measured motion.
+
 ### 19 December · Dylan’s ordering of three through six
 
 **Dylan’s assignment** is **3 Connection → 4 Scale → 5 Time → 6 Space**. In the [16 December account](ARA_THE_GEOMETRY_OF_SCALE_AND_CONNECTION_2026-12-14.md#L51), Connection and Scale together give rise to one child, spacetime. The earlier pairing across the flip gives a second way to read the order.

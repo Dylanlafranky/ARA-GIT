@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The ARA hierarchy · Dylan La Franchi</title>
+<meta name="description" content="An open research paper on six proposed measurement roles in Accumulation–Release Asymmetry, with derivations, interactive geometry and evidence from the ARA notebook.">
+<style>
+:root{--ink:#172f38;--sea:#006c65;--rust:#a64322;--rule:#ccdad6;--rule2:#7d938f;--pale:#e5f2ee;--paper:#fffefa;--muted:#456064;--bg:#f7f7f1;--serif:Georgia,'Times New Roman',serif;--sans:'Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:88px;background:var(--bg);color:var(--ink)}
+body{margin:0;font:17px/1.62 var(--sans);text-rendering:optimizeLegibility}
+::selection{background:#bce2d8;color:#132b30}
+a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration:underline;color:var(--rust)}
+button,summary,input{cursor:pointer;font:inherit;accent-color:var(--sea)}
+button{background:var(--paper);color:var(--ink);border:1px solid var(--rule2);border-radius:5px;padding:7px 13px;font-weight:600;font-size:14px;white-space:nowrap}
+button:hover{border-color:var(--sea);background:var(--pale)}
+:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+h1,h2,h3,h4,p,figure,pre,ol{margin:0}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.09;letter-spacing:-.033em}
+h1{font-size:clamp(48px,6vw,78px)}
+h2{font-size:clamp(31px,3.4vw,43px);margin:10px 0 19px;text-wrap:balance}
+h4{margin:1.25em 0 4px;color:var(--ink);font-size:1.04em}
+p+p,p+h4,figure+p,table+p,pre+p,.eq+p,.formula+p,details+p{margin-top:16px}
+b,strong{font-weight:650}
+.mast,.layout,.toolbar{width:min(1072px,90%);margin:auto}
+.mast{padding:34px 0 27px}
+.mastline,.toolbar,.hero,.endline,.angle,.rollread>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mastline,.kicker,.brand,.endline,.buttons{font-family:var(--sans)}
+.mastline,.kicker,.brand{font-size:12px;line-height:1.5;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--sea)}
+.mastline{border-top:3px solid var(--ink);padding-top:13px}
+.mastline span+span{color:var(--rust)}
+.hero{padding:24px 0 19px}
+.seal{width:166px;color:var(--sea);flex-shrink:0;margin-right:20px}
+.deck{font:italic clamp(21px,2.4vw,30px)/1.28 var(--serif);color:var(--sea);margin-top:13px;max-width:26em}
+.byline{font-size:15px}.byline time{white-space:nowrap}
+.credit,.fine{font:14px/1.55 var(--sans);color:var(--muted);margin-top:6px}
+.toolbar{position:sticky;z-index:3;top:0;border-block:1px solid var(--rule);background:var(--bg);padding:10px 0;justify-content:flex-start;gap:10px}
+.brand{text-decoration:none}.brand span{color:var(--muted);font-weight:500}.jump{display:none}.pad{flex:1}
+#expand,#play{background:var(--sea);color:var(--paper);border-color:var(--sea)}#expand:hover,#play:hover{background:#064942}
+.layout{display:grid;grid-template-columns:207px minmax(0,732px);gap:clamp(34px,6vw,83px);padding-bottom:64px}
+main{min-width:0}
+aside{min-width:0}
+nav{position:sticky;top:82px;padding-top:28px}
+nav .kicker{padding:0 0 12px 12px;color:var(--muted);font-size:11px}
+nav a{display:block;padding:6px 9px 6px 13px;text-decoration:none;font-size:14px;font-weight:500;border-left:2px solid var(--rule);color:var(--muted)}
+nav a span{display:inline-block;font-variant-numeric:tabular-nums;font-size:12px;color:var(--sea);margin-right:12px}
+nav a[aria-current],nav a:hover{background:var(--pale);color:var(--ink);border-left-color:var(--sea);text-decoration:none}
+section{border-bottom:1px solid var(--rule);padding:44px 0}
+section:last-child{border:0}.opening{padding-top:46px}
+.lead{font:normal clamp(23px,2.25vw,28px)/1.45 var(--serif);letter-spacing:-.012em;margin:10px 0 20px;text-wrap:pretty}
+.note{padding-left:16px;border-left:3px solid var(--rust);font-size:15px;color:var(--muted);margin-top:23px}
+figure{margin:25px 0 18px;background:var(--paper);border:1px solid var(--rule);border-radius:9px;padding:20px 24px}
+figcaption,caption{font:600 15px/1.42 var(--sans);color:var(--ink);text-align:left}
+figcaption b{color:var(--rust)}
+.steps{display:grid;grid-template-columns:1fr 1fr;margin:14px 0}
+.steps a{display:flex;align-items:center;gap:14px;padding:15px 6px 15px 0;border-top:1px solid var(--rule);text-decoration:none;color:var(--ink);line-height:1.36;font-weight:600;min-width:0}
+.steps a:nth-child(even){padding-left:12px}
+.steps a:hover{color:var(--sea);background:var(--pale)}
+.steps a b{color:var(--rust);font-size:14px;margin-right:5px}
+.steps a small{display:block;color:var(--muted);font-weight:400;font-size:14px;margin-top:4px}
+.steps svg{width:53px;flex:none;color:var(--sea)}
+.pairs{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule);padding-top:13px;gap:14px;color:var(--sea);font-size:17px}
+.pairs strong{display:block;color:var(--muted);font-size:14px}
+.formula{background:var(--pale);border-left:3px solid var(--sea);padding:15px 22px;margin:20px 0;font-size:15px}
+.formula strong,.eq{display:block;font:normal 25px/1.5 var(--serif);color:var(--sea);padding:6px 0}
+.eq{font-size:21px;margin-top:14px;text-align:center;border-block:1px solid var(--rule);padding:12px 4px}
+details{margin-top:20px;background:var(--paper);border-radius:7px;border:1px solid var(--rule)}
+details+details{margin-top:10px}
+summary{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;list-style:none;font-size:16px;line-height:1.45;padding:16px 18px;color:var(--sea);font-weight:650;border-radius:6px}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"+";font-size:22px;line-height:1;font-weight:400;align-self:start}
+summary:hover,details[open] summary{background:var(--pale)}
+details[open] summary:before{content:"−"}
+summary small{font-weight:500;font-size:12.5px;color:var(--muted);text-align:right}
+.evidence{font-size:15.8px;padding:18px 22px 20px;line-height:1.6;overflow-wrap:anywhere}
+.evidence>:first-child{margin-top:0}
+.evidence p+p{margin-top:12px}
+.cites{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 13px;border-top:1px solid var(--rule);margin-top:18px;padding-top:12px;font-size:13px;line-height:1.6}
+.cites a{text-decoration:none}.cites a:hover{text-decoration:underline}
+.sources{padding-left:30px}
+.sources li{font-size:15px;line-height:1.5;padding:12px 6px 12px 3px;border-top:1px solid var(--rule);margin-top:6px}
+.sources li:target,.cites a:target{background:#f9e8d7}
+@media(pointer:coarse){button{min-height:44px}.rollread input{min-height:38px}}
+.sources li::marker{color:var(--rust);font-weight:650}
+.sources small{display:block;font:12.5px/1.55 ui-monospace,Consolas,monospace;color:var(--muted);margin:4px 0}
+.sources span{font-size:12px;font-weight:600;color:var(--rust);margin-right:6px}
+.back{font-size:13px}
+pre{line-height:1.8;background:var(--pale);padding:15px 18px;white-space:pre-wrap;font-size:14px;margin-top:14px}
+table{width:100%;font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums;border-collapse:collapse;margin:17px 0}
+caption{padding:0 0 10px}
+td,th{padding:9px 8px;text-align:right;border-bottom:1px solid var(--rule)}
+td:first-child,th:first-child{text-align:left}th{background:var(--pale);font-weight:600;font-size:13px}
+tfoot td{font-weight:650}
+.rollframe{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:center}
+#wheel{width:100%;display:block;max-width:364px;margin:0 auto}
+.rollread{min-width:0;font-size:14px;font-weight:500}
+.rollread>div{justify-content:flex-start;border-bottom:1px solid var(--rule);padding:9px 0}
+.rollread strong,.rollread output{margin-left:auto;font-variant-numeric:tabular-nums}
+.rollread .angle,.rollread .buttons{border:0;padding:12px 0 4px}
+.rollread input{width:100%;margin:5px 0}
+i.dot,i.diamond,i.ring{width:11px;height:11px;margin:0 4px;display:block}
+.dot{border-radius:50%;background:var(--sea)}
+.diamond{transform:rotate(45deg);background:var(--rust)}
+.ring{outline:2px solid var(--ink);border-radius:50%}
+.endline{margin-top:34px;color:var(--muted);font-size:13px}
+@media(max-width:930px),(max-height:620px){
+.layout{display:block;max-width:735px}nav{position:static;display:flex;flex-wrap:wrap;gap:6px 12px;padding:22px 0 0}
+nav .kicker{display:none}nav a{padding:2px 0;border:0;font-size:13px;text-decoration:underline}nav a span{display:none}
+.brand{display:none}.jump{display:block;font-size:14px}.seal{width:132px;margin:0}
+}
+@media(max-width:670px){
+.mast{padding:18px 0}.mastline{font-size:10px}.hero{display:block;padding:22px 0 10px}.seal{display:none}
+body{font-size:16px}.byline,.credit{font-size:13px}.toolbar{gap:7px}.toolbar button{font-size:13px;padding:8px}
+section,.opening{padding:32px 0}figure,.evidence{padding:15px}.evidence{font-size:15px}
+summary{grid-template-columns:19px 1fr;gap:4px 8px;font-size:15px;padding:13px}summary small{grid-column:2;text-align:left}
+.steps svg{width:38px}.steps a{font-size:15px;gap:8px}.steps a small{font-size:13px}
+.rollframe{display:block}#wheel{max-width:295px}.rollread{max-width:340px;margin:auto}
+table{font-size:13px}td,th{padding:7px 4px}th{font-size:12px}.eq{font-size:18px}
+.pairs{font-size:15px}.pairs strong{font-size:12px}.endline{flex-wrap:wrap}
+}
+@media(max-width:500px){.steps{grid-template-columns:1fr}.steps a,.steps a:nth-child(even){padding:9px 0;gap:16px}.steps svg{width:42px}
+h1{font-size:clamp(34px,10vw,48px)}.deck{font-size:21px}.evidence{padding:14px 11px}
+table{table-layout:fixed;font-size:12px}th,td{overflow-wrap:anywhere;padding:7px 3px}th{font-size:11px}.formula{padding:13px 16px}.sources{padding-left:21px}}
+@media print{
+@page{size:A4;margin:17mm}
+html,body{background:white;color:#152832;font:11pt/1.43 Georgia,serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.mast,.layout{width:100%;max-width:none;display:block;padding:0}.mast{margin-bottom:12pt}.hero{padding:10pt 0}.seal{width:105px}
+.toolbar,aside,.rollread .buttons,input,.back,.endline a{display:none}
+h1{font-size:32pt}h2{font-size:21pt}h4,p,.evidence{widows:3;orphans:3}
+section,.opening{padding:13pt 0}.lead{font-size:14pt}.deck{font-size:16pt}
+section h2,.kicker,h4,summary,caption,figcaption{break-after:avoid}
+details{border:0;background:white;margin:12pt 0}summary{display:block;padding:6pt;font-size:11pt;background:var(--pale)}
+summary:before{display:none}summary small{margin-left:8pt}
+.evidence{padding:8pt 0;font:10.3pt/1.4 Georgia,serif}
+details::details-content{display:block;content-visibility:visible}
+figure,table,.eq,.formula,.sources li,.cites,.steps a,tr{break-inside:avoid}
+figure{padding:10pt;margin:12pt 0}.steps{grid-template-columns:1fr 1fr}.steps a{font-size:11pt;padding:6pt}.steps svg{width:35px}
+p+p,.evidence p+p{margin-top:7pt}#wheel{max-width:230px}.rollframe{display:grid}
+table{font-size:9pt}th,td{padding:4pt}.fine,.credit,.note{font-size:9.5pt}
+a{color:inherit;text-decoration:none}.sources li{font-size:10pt}.sources small,.cites{font-size:8.5pt}
+}
+</style>
+<noscript><style>.toolbar,.rollread .buttons,.rollread input{display:none}nav{top:0}</style></noscript>
+</head>
+<body>
+<header class="mast" id="start">
+  <div class="mastline"><span><b>ARA</b> &ensp; Research paper &nbsp; / &nbsp; 01</span><span>Working draft &nbsp; 0.1</span></div>
+  <div class="hero">
+    <div><h1>The ARA hierarchy</h1>
+    <p class="deck">How a relationship becomes a reference for the next scale</p></div>
+    <svg class="seal" viewBox="0 0 180 180" role="img" aria-label="A tilted spherical grid with two perpendicular cuts and an inscribed rolling circle">
+      <g fill="none" stroke="currentColor" stroke-width="1.25">
+        <circle cx="90" cy="90" r="76"/>
+        <g transform="rotate(25 90 90)" opacity=".53">
+        <ellipse cx="90" cy="90" rx="37" ry="76"/><ellipse cx="90" cy="90" rx="64" ry="76"/>
+        <ellipse cx="90" cy="90" rx="76" ry="30"/><ellipse cx="90" cy="90" rx="76" ry="56"/>
+        <path d="M90 14V166M14 90H166"/></g>
+        <path d="M14 90H166M90 14V166" stroke-dasharray="3 3"/>
+        <circle cx="116.87" cy="63.13" r="38" fill="var(--pale)" fill-opacity=".65" stroke="var(--rust)" stroke-width="1.9"/>
+        <path d="M143.74 90L90 36.26M90 90L143.74 36.26" stroke="var(--rust)"/>
+      </g>
+      <g fill="var(--rust)"><circle cx="143.74" cy="36.26" r="4.6"/><circle cx="90" cy="90" r="3.6"/><circle cx="143.74" cy="90" r="3.6"/><circle cx="90" cy="36.26" r="3.6"/></g>
+    </svg>
+  </div>
+  <p class="byline"><strong>Dylan La Franchi</strong> &nbsp; · &nbsp; ARA research notebook &nbsp; · &nbsp; <time datetime="2026-12-20">20 December 2026</time></p>
+  <p class="credit">Framework and research direction by Dylan La Franchi. Drafting, mathematical checks and evidence review with Ai companions. Open for review.</p>
+</header>
+
+<div class="toolbar">
+  <a href="#start" class="brand">ARA <span>/ 01</span></a>
+  <a href="#contents" class="jump">Contents</a>
+  <span class="pad"></span>
+  <button type="button" id="expand">Open all evidence</button>
+  <button type="button" id="print">Print</button>
+</div>
+<div class="layout">
+<aside id="contents">
+<nav aria-label="Paper sections">
+  <p class="kicker">In this paper</p>
+  <a href="#abstract">Overview</a>
+  <a href="#hierarchy">The hierarchy</a>
+  <a href="#information"><span>01</span>Information</a>
+  <a href="#polarity"><span>02</span>Polarity</a>
+  <a href="#connection"><span>03</span>Connection</a>
+  <a href="#scale"><span>04</span>Scale</a>
+  <a href="#time"><span>05</span>Time</a>
+  <a href="#space"><span>06</span>Space</a>
+  <a href="#rolling">The rolling circle</a>
+  <a href="#handover">A hidden handover</a>
+  <a href="#limits">What could settle it?</a>
+  <a href="#records">Sources &amp; checks</a>
+</nav>
+</aside>
+<main>
+<section id="abstract" class="opening">
+<p class="kicker">Abstract</p>
+<p class="lead">Two marks on a wheel can keep exactly the same distance from one another while both travel. If distance is all we record, a turning wheel and a stationary one look alike. What else must we observe to tell them apart?</p>
+<p>Accumulation–Release Asymmetry (ARA) began with a comparison of accumulation and release. Its more general form locates a relationship on an oriented scale from 0 to 2. This paper proposes six roles for the information that makes a comparison meaningful, from recognising a mark to reconstructing the space through which it moves. Its central idea is recursive. Once we can follow a relationship, we can treat that relationship as one participant in a larger system.</p>
+<p>In a rolling-circle construction, two marks a fixed distance apart trace perpendicular diameters. Their positions recover the moving point of contact. In an archived ocean–atmosphere record, the leading contribution changes sides in 48 of 126 three-month windows where the parent reading stays fixed. The first result follows from geometry. The second depends on how the measurements were combined. Neither settles whether all physical systems share a spherical origin.</p>
+<p class="note"><strong>Reading the evidence.</strong> Open the panels for assumptions, calculations, comparisons and misses. Each panel names the records behind it. The paper distinguishes what a measurement can recover from the stronger proposal about what produces the measured world.</p>
+</section>
+<section id="hierarchy">
+<p class="kicker">The proposal</p>
+<h2>From one mark to a larger whole</h2>
+<p>Imagine a tree ring. Its displaced centre tells us something about uneven growth in one season. Follow the sequence of centres and the displacement becomes the path we want to study. A property of one ring has become a measurement of the tree. In ARA, a <em>rung</em> is the level of organisation we have chosen to follow.</p>
+<p>La Franchi proposes a sphere as the reference shape of an undisturbed identity. An identity can be a material object, a cycle or a relationship that persists through change. An interaction with a larger system may supply the first orientation. The proposal allows for distortion throughout the observed world. It does not require an isolated, perfect sphere to be found.</p>
+<figure class="hier">
+<figcaption><b>Figure 1</b> &nbsp; Six roles in the proposed order</figcaption>
+<div class="steps">
+<a href="#information"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32.000" cy="32.000" r="5" fill="currentColor"/></svg><span><b>1</b> Information<small>A trace we can recognise</small></span></a>
+<a href="#polarity"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" stroke="var(--rule)" fill="none"/><polygon points="8.000,32.000 56.000,32.000" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="8.000" cy="32.000" r="3" fill="currentColor"/><circle cx="56.000" cy="32.000" r="3" fill="currentColor"/></svg><span><b>2</b> Polarity<small>Two ends of a comparison</small></span></a>
+<a href="#connection"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" stroke="var(--rule)" fill="none"/><polygon points="32.000,8.000 52.785,44.000 11.215,44.000" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="32.000" cy="8.000" r="3" fill="currentColor"/><circle cx="52.785" cy="44.000" r="3" fill="currentColor"/><circle cx="11.215" cy="44.000" r="3" fill="currentColor"/></svg><span><b>3</b> Connection<small>A relation we can check</small></span></a>
+<a href="#scale"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" stroke="var(--rule)" fill="none"/><polygon points="32.000,8.000 56.000,32.000 32.000,56.000 8.000,32.000" stroke="currentColor" stroke-width="1.8" fill="none"/><polygon points="32.000,8.000 32.000,56.000" stroke="var(--rust)" stroke-width="1.35" fill="none"/><polygon points="56.000,32.000 8.000,32.000" stroke="var(--rust)" stroke-width="1.35" fill="none"/><circle cx="32.000" cy="8.000" r="3" fill="currentColor"/><circle cx="56.000" cy="32.000" r="3" fill="currentColor"/><circle cx="32.000" cy="56.000" r="3" fill="currentColor"/><circle cx="8.000" cy="32.000" r="3" fill="currentColor"/></svg><span><b>4</b> Scale<small>A span relative to another</small></span></a>
+<a href="#time"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" stroke="var(--rule)" fill="none"/><polygon points="32.000,8.000 54.825,24.584 46.107,51.416 17.893,51.416 9.175,24.584" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="32.000" cy="8.000" r="3" fill="currentColor"/><circle cx="54.825" cy="24.584" r="3" fill="currentColor"/><circle cx="46.107" cy="51.416" r="3" fill="currentColor"/><circle cx="17.893" cy="51.416" r="3" fill="currentColor"/><circle cx="9.175" cy="24.584" r="3" fill="currentColor"/></svg><span><b>5</b> Time<small>Order, return and duration</small></span></a>
+<a href="#space"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" stroke="var(--rule)" fill="none"/><polygon points="32.000,8.000 52.785,20.000 52.785,44.000 32.000,56.000 11.215,44.000 11.215,20.000" stroke="currentColor" stroke-width="1.8" fill="none"/><polygon points="32.000,8.000 52.785,44.000 11.215,44.000" stroke="var(--rust)" stroke-width="1.35" fill="none"/><polygon points="52.785,20.000 32.000,56.000 11.215,20.000" stroke="var(--rust)" stroke-width="1.35" fill="none"/><circle cx="32.000" cy="8.000" r="3" fill="currentColor"/><circle cx="52.785" cy="20.000" r="3" fill="currentColor"/><circle cx="52.785" cy="44.000" r="3" fill="currentColor"/><circle cx="32.000" cy="56.000" r="3" fill="currentColor"/><circle cx="11.215" cy="44.000" r="3" fill="currentColor"/><circle cx="11.215" cy="20.000" r="3" fill="currentColor"/></svg><span><b>6</b> Space<small>Extent and arrangement</small></span></a>
+</div>
+<div class="pairs"><div><strong>Across levels</strong>3 → 5 &nbsp; · &nbsp; 4 → 6</div><div><strong>Across the diameter</strong>3 ↔ 6 &nbsp; · &nbsp; 4 ↔ 5</div></div>
+</figure>
+<p>There are two ways to read the diagram. In the proposed <em>flip</em>, a connection that survives change allows a sequence to be recognised (3 → 5). A comparison of spans supplies spatial information (4 → 6). La Franchi proposes that Connection and Scale together form a parent whose child is spacetime. The argument from measurement to physical origin remains a hypothesis.</p>
+<p>In the proposed physical process, Connection (Phase A) determines which parts of two overlapping identities can interact. Their participation in those exchanges can change their reach. Scale (Phase B) describes that reach relative to other identities. A change of reach alters the next overlap and can distort the two shapes. If an exchange persists, the relationship can acquire its own identity. The process then repeats at another rung.</p>
+<p>Read the same four positions as a diameter and the outer pair is Connection and Space. More distinct, non-overlapping contacts of a fixed size require more room. The inner pair is Scale and Time. At the same speed a shorter circuit takes less time. These statements depend on what is held fixed.</p>
+<details><summary><span>How the hierarchy developed</span><small>Notebook history</small></summary><div class="evidence">
+<p>The May sphere model already stored pole-to-pole position and phase around the sphere separately. An equatorial mark could stay at 1 on one axis for an entire turn. This was a representation used in a forecasting investigation.</p>
+<p>In July, the notebook described a node, a dipole, a triangle, a mixing square, a possible link from the pentagon to time, and concrete connections at the hexagon. The December interpretation links the third and fourth roles to Connection and Scale. The latest clarification proposes <strong>Polarity</strong> for level 2, where earlier diagrams said Relationship or Participation.</p>
+<p>The six roles organise this paper. The formal development in the axiomatic starts from a connected whole and develops Information³, ARA and Di-ARA. Earlier studies addressed narrower questions. Their dates do not make them advance predictions of the current hierarchy.</p>
+<div class="cites" aria-label="Sources"><a id="cite-atlas-1" href="#src-atlas">[1] May sphere atlas</a> <a id="cite-july-1" href="#src-july">[2] July geometry discussion, §34</a> <a id="cite-axiom-1" href="#src-axiom">[3] Axiomatic · A1–A8 and §11, T5</a> <a id="cite-order-1" href="#src-order">[4] Connection and Scale · order, flip and pairings</a> <a id="cite-new-1" href="#src-new">[5] Polarity and the rolling contact</a> <a id="cite-parent-1" href="#src-parent">[6] The proposed parent and flip</a> <a id="cite-overlap-1" href="#src-overlap">[7] Overlap and participation</a></div>
+</div></details>
+</section>
+
+<section id="information">
+<p class="kicker">01 &nbsp; / &nbsp; Information</p>
+<h2>What counts as the same thing?</h2>
+<p>Start with a mark we can recognise again. A dot of paint on a tyre and the spot touching the road coincide at one instant. A moment later a different piece of rubber touches the road. Following the paint and following the contact answer different questions.</p>
+<p>A <em>cut</em> specifies which relationship we measure. Record the identity and its boundary, the quantity observed, the time or interval, the viewpoint and which direction will count as positive. The number 1 here names the first role. One identified observation may carry many fields.</p>
+<details><summary><span>Recognising one ant across many exchanges</span><small>Observed records · T486</small></summary><div class="evidence">
+<p>The ant study contains 896 food exchanges by 12 foragers over 182 indexed trips in three experiments. Each event retains a forager, trip and location bin. Two events at the same fullness can belong to different ants. Two successive observations in the same distance bin can also conceal movement within it.</p>
+<p>These distinctions define what the data let us ask. Removing identity labels would make it impossible to tell from equal fullness alone whether the same ant had returned. The dataset illustrates a record-keeping requirement. It cannot establish a smallest physical unit of information.</p>
+<div class="cites" aria-label="Sources"><a id="cite-ants-1" href="#src-ants">[8] T486 · Ant fullness</a> <a id="cite-antevents-1" href="#src-antevents">[9] T486 · Exchanges</a> <a id="cite-antdata-1" href="#src-antdata">[10] Baltiansky et al. · Forager movement, eLife</a></div>
+</div></details>
+</section>
+
+<section id="polarity">
+<p class="kicker">02 &nbsp; / &nbsp; Polarity</p>
+<h2>Give the observation a direction</h2>
+<p>Two poles provide an internal comparison. Imagine a line through a sphere, from one pole at 0 through the equatorial plane at 1 to the other pole at 2. An inherited spin can select the axis. Spin alone leaves open which end we choose to call 0.</p>
+<p>On the scale of one identity, the poles describe an internal relation. One rung higher, that entire identity can occupy one side of a new comparison. Take two consecutive spans. The end of the first can be its local 2, the beginning of the next its local 0, and their shared boundary the parent’s 1 if the spans are equal. In the notebook a child boundary of this kind is sometimes called a <em>singularity</em>. The measurement alone implies no infinite physical quantity.</p>
+<p>Polarity names the opposing roles. <em>Contrast</em> measures their difference. At an equal split, contrast vanishes while the two roles remain distinguishable. <em>Participation</em> asks what actually takes part and how much. The current proposal treats individual exchanges as possible children of a sustained Connection.</p>
+<div class="formula"><span>For two comparable, nonnegative contributions</span><strong>x = 2a / (a + b)</strong><span>Contribution a points towards 2. Contribution b points towards 0. Their total must be positive.</span></div>
+<p>The midpoint is called the <em>ridge</em>. On this cut it means equal contributions. On a positional cut it means halfway along the diameter. A physical handover, a peak speed or a maximum transfer rate needs its own evidence.</p>
+<details><summary><span>What the ratio keeps and loses</span><small>Derivation · A2, A8</small></summary><div class="evidence">
+<p>Swapping the poles gives 2 − x. Multiplying both inputs by the same positive number leaves x unchanged. The pairs (1, 1) and (100, 100) both read 1. Retaining the native total S = a + b gives the inverse <b>a = Sx/2</b> and <b>b = S(2 − x)/2</b>. With two zero inputs the ratio is undefined.</p>
+<p>On a complete slice, <b>Te-ARA</b> (Total Energy ARA) allocates 2 across the named parts, including any separately declared contextual share. For example, 0.25 + 1.25 + 0.50 = 2. That budget is a normalisation. The physical amount and units must be recorded separately. A within-pair comparison renormalises just the selected pair.</p>
+<p>On the unit circle the height above the diameter satisfies h² = 1 − (x − 1)² = x(2 − x). A maximum at x = 1 follows from drawing the circle. The question for a physical system is whether a separately measured quantity follows that profile.</p>
+<div class="cites" aria-label="Sources"><a id="cite-axiom-2" href="#src-axiom">[3] Axiomatic · A1–A8 and §11, T5</a> <a id="cite-te-1" href="#src-te">[11] Te-ARA allocation</a> <a id="cite-new-2" href="#src-new">[5] Polarity and the rolling contact</a> <a id="cite-geometry-1" href="#src-geometry">[12] Geometry check</a></div>
+</div></details>
+<details><summary><span>Did the ridge predict an ant’s next move?</span><small>Miss · T486</small></summary><div class="evidence">
+<p>Here a is forager fullness and b is colony fullness, each normalised to its own reference. The proposed rule predicted movement deeper into the nest above 1 and towards the entrance below 1. Of 639 changes of distance bin it got 339 right. The 257 same-bin events were excluded from this two-direction comparison.</p>
+<table><caption>Direction of the next change of bin · balanced accuracy</caption><thead><tr><th>Experiment</th><th>Changes</th><th>ARA ridge</th><th>Forager &gt; 0.45</th></tr></thead><tbody><tr><td>A</td><td>263</td><td>47.53%</td><td>58.62%</td></tr><tr><td>B</td><td>148</td><td>55.09%</td><td>71.53%</td></tr><tr><td>C</td><td>228</td><td>51.67%</td><td>53.74%</td></tr></tbody><tfoot><tr><td>All three</td><td>639</td><td>51.43%</td><td>61.30%</td></tr></tfoot></table>
+<p>Balanced accuracy averages the two direction-specific success rates. The last row weights experiments equally. The published threshold was known from the same data and had that advantage. Colony fullness also used the eventual saturation level. This was a retrospective comparison. It gives a reason to reject this simple decision rule as a general advantage for the ridge.</p>
+<div class="cites" aria-label="Sources"><a id="cite-ants-2" href="#src-ants">[8] T486 · Ant fullness</a> <a id="cite-antrows-1" href="#src-antrows">[13] T486 · Direction scores</a> <a id="cite-antdata-2" href="#src-antdata">[10] Baltiansky et al. · Forager movement, eLife</a> <a id="cite-saturation-1" href="#src-saturation">[14] Greenwald et al. · Colony food flow, eLife</a> <a id="cite-records-1" href="#src-records">[15] Archive check</a></div>
+</div></details>
+</section>
+<section id="connection">
+<p class="kicker">03 &nbsp; / &nbsp; Connection</p>
+<h2>What holds the pair together?</h2>
+<p>Two participants can interact before an observer can confirm the interaction. The third role is the relationship itself. A trace of what passed between them may make it possible to check that relationship. This is the idea behind <strong>Information³</strong>, written as (A, B, R<sub>AB</sub>).</p>
+<p>Consider two senders with identical message counts. One passes every message to a neighbour and the other passes every message back to its source. The counts agree. A record of the recipient distinguishes the routes. Once the route can be followed, the exchange itself can be the next identity we study.</p>
+<p>La Franchi proposes that stronger Connection can make an internal change less visible because participants preserve their relation as they move together. An important test is whether small differences between two readings predict something observed through a separate channel.</p>
+<details><summary><span>What counts as a third reference?</span><small>Derivation · A4, T5</small></summary><div class="evidence">
+<p>In the handover picture, the records (A, H) and (H, B) share H. Their union contains three distinct labels. This gives a precise reading of 2 + 2 − 1 = 3 as a count of records. It supplies no energy balance.</p>
+<p>Now take two simultaneous velocities in the same frame, each carrying shared motion P and opposite contributions ±C. The complete vectors give</p>
+<div class="eq">P = (v<sub>A</sub> + v<sub>B</sub>)/2 &emsp; C = (v<sub>A</sub> − v<sub>B</sub>)/2.</div>
+<p>Substitution proves the result. Equal speeds imply P and C are perpendicular because the squared speed difference is 4 P·C. If we store only relative velocity, P disappears. The interpretation of P as a particular parent motion requires a physical reason to expect that decomposition. A third sensor repeating the same difference cannot restore it.</p>
+<div class="cites" aria-label="Sources"><a id="cite-axiom-3" href="#src-axiom">[3] Axiomatic · A1–A8 and §11, T5</a> <a id="cite-shared-1" href="#src-shared">[16] The shared and opposed vectors</a> <a id="cite-geometry-2" href="#src-geometry">[12] Geometry check</a></div>
+</div></details>
+<details><summary><span>Agreement, transfer and a failed prediction</span><small>Measured systems · T499</small></summary><div class="evidence">
+<p>For comparable readings define V = [(a − b)/(|a| + |b|)]² when the denominator is positive. For nonnegative inputs V = (x − 1)². Does smaller disagreement indicate better transmission? The notebook applied the same comparison to two different instruments.</p>
+<h4>Hydraulic rig</h4>
+<p>The analysis kept 1,449 stable cycles of 2,205. Each cycle averaged V over 6,000 pairs of pressure samples. In all <b>36 matched settings</b>, the median fell at every improvement in valve grade. The ordinary pressure gap also tracked the changes. One rig ran the grades in a fixed order, so drift remains a competing explanation.</p>
+<p>For a different intervention, reducing pump leakage, V was lower at the final setting in only <b>8 of 48</b> comparisons. Flow at sensor FS1 increased at each step in all 48. A pair of pressures and a measurement of throughput respond to different changes.</p>
+<h4>Sandstone</h4>
+<p>The analysis used changes at two displacement gauges to predict which matched interval would be followed by a stronger ultrasonic pulse. Lower disagreement picked the stronger pulse in 545 of 1,112 comparisons. Giving the eight specimens equal weight yields <b>47.99%</b>, missing the target of better than half. The comparisons overlap.</p>
+<p><strong>Assessment.</strong> The rig supports a narrow association with valve setting. These studies do not justify converting agreement into a count of connections or a universal measure of transmission strength.</p>
+<div class="cites" aria-label="Sources"><a id="cite-rigplan-1" href="#src-rigplan">[17] T499 · Study plan</a> <a id="cite-rig-1" href="#src-rig">[18] T499 · Two instruments</a> <a id="cite-rigrows-1" href="#src-rigrows">[19] T499 · Rig cycles</a> <a id="cite-rockrows-1" href="#src-rockrows">[20] T499 · Matched rock intervals</a> <a id="cite-uci-1" href="#src-uci">[21] Helwig et al. · Hydraulic systems, UCI</a> <a id="cite-rockdata-1" href="#src-rockdata">[22] Veltmeijer et al. · Acoustic monitoring, 4TU</a> <a id="cite-records-2" href="#src-records">[15] Archive check</a></div>
+</div></details>
+</section>
+
+<section id="scale">
+<p class="kicker">04 &nbsp; / &nbsp; Scale</p>
+<h2>How large is one identity relative to another?</h2>
+<p>A child can span its own complete 0–2 diameter and occupy only half of its parent’s diameter. Both local readings say “whole”. Comparing the two spans requires a common reference. In this sense Connection can make relative Scale accessible. Whether forming a connection physically generates growth is a further question.</p>
+<p>Two endpoints for each of two spans give four landmarks. The square also gives a compact picture of two opposed pairs. In <strong>Di-ARA</strong> (Two-ARA), two linked ARA relations are treated as one parent. We examine them here on perpendicular axes. Each has its own complete 0–2 scale. A second cut earns its place when it distinguishes possibilities left open by the first.</p>
+<details><summary><span>When do four landmarks suffice?</span><small>Geometry · counterexample</small></summary><div class="evidence">
+<p>For two externally tangent circles, label the outer endpoints L and R and their shared point H along the line of centres. Put a = LH and b = HR in the same units. On the combined diameter H reads x<sub>H</sub> = 2a/(a + b), giving a/b = x<sub>H</sub>/(2 − x<sub>H</sub>). If a = b, the child endpoints meet at 1. If a = 2b, they meet at 4/3.</p>
+<p>Three locations suffice here because H is shared. A fourth, independently observed equator of the first circle, can check the prediction x<sub>E</sub> = x<sub>H</sub>/2. Conversely, four visible endpoints in a photograph can leave physical sizes ambiguous. An object twice as tall at twice the distance can have the same apparent height. A new viewing angle may settle what four projected points could not.</p>
+<p>Four is a proposed role in this construction. Its sufficiency depends on the geometry and calibration. Two perpendicular diameters alone cannot specify every distortion of an unknown surface.</p>
+<div class="cites" aria-label="Sources"><a id="cite-order-2" href="#src-order">[4] Connection and Scale · order, flip and pairings</a> <a id="cite-maths-1" href="#src-maths">[23] Derivations and counterexamples</a> <a id="cite-di-1" href="#src-di">[24] Di-ARA · the two cuts</a> <a id="cite-new-3" href="#src-new">[5] Polarity and the rolling contact</a></div>
+</div></details>
+<details><summary><span>Recovering distance from five Earth flybys</span><small>Reconstruction · T494</small></summary><div class="evidence">
+<p>The estimator used timestamps and velocities sampled at ten-second intervals. It located a speed peak and a change in the sign of acceleration along Earth’s motion. The second event supplied an approximately perpendicular bearing. Integrated motion between events supplied a length. Positions were left out of the estimator and used for scoring.</p>
+<p>Let e be the direction of Earth’s velocity at the second event, p the estimated outward direction from Earth at the first and D the spacecraft’s displacement relative to Earth between them. Under the radial force assumption the second radius is perpendicular to e. Projecting the sum of the first radius and D onto e gives an initial distance of −(e·D)/(e·p). If the denominator is small, a small bearing error can dominate the result.</p>
+<table><caption>Distance from Earth’s centre at closest approach</caption><thead><tr><th>Visit</th><th>Estimate (km)</th><th>JPL (km)</th><th>Error</th></tr></thead><tbody><tr><td>Juno</td><td>6,932.68</td><td>6,932.49</td><td>+0.0027%</td></tr><tr><td>BepiColombo</td><td>19,056.72</td><td>19,064.09</td><td>−0.0386%</td></tr><tr><td>Rosetta 2005</td><td>8,331.83</td><td>8,332.44</td><td>−0.0073%</td></tr><tr><td>Rosetta 2007</td><td>11,683.45</td><td>11,677.62</td><td>+0.0499%</td></tr><tr><td>Rosetta 2009</td><td>8,857.15</td><td>8,858.61</td><td>−0.0165%</td></tr></tbody></table>
+<p>All five errors were below 0.050%. Forcing the right angle at a fixed ten-minute delay instead gave errors from 2.73% to 85.08%. Estimating the second bearing at that delay brought every error below 0.065%. The bearing carried the key information.</p>
+<p>The positions and velocities came from the same JPL ephemeris solution. Juno and BepiColombo were already familiar cases. These are reconstructions in known units. They demonstrate how relative motion can reveal distance without establishing that Scale causes gravity or that four observations are universally necessary.</p>
+<div class="cites" aria-label="Sources"><a id="cite-fly-1" href="#src-fly">[25] T494 · Two flyby events</a> <a id="cite-flymethod-1" href="#src-flymethod">[26] T494 · Projection formula</a> <a id="cite-flyrows-1" href="#src-flyrows">[27] T494 · Reference comparison</a> <a id="cite-bearings-1" href="#src-bearings">[28] T494 · Bearing checks</a> <a id="cite-horizons-1" href="#src-horizons">[29] JPL · Horizons system manual</a></div>
+</div></details>
+<details><summary><span>Can we infer the two parent roles from gravity?</span><small>Open interpretation · G1</small></summary><div class="evidence">
+<p>The stronger proposal is that velocity expresses Scale and gravity reflects the amount of Connection within that Scale. The planetary study tried a specific interpretation. Let S be distance to the centre, g the magnitude of inward acceleration and C = g/S. Then g = CS. For any positive factor k, using kS and C/k gives the same g. A single acceleration cannot choose between the two assignments.</p>
+<p>In a smooth spherical model using mean radii, Mercury and Mars have similar surface accelerations, 3.702 and 3.728 m/s² respectively. Yet g/S is larger for Mercury. An earlier dimensionless measure, 4gS/c² where c is the vacuum speed of light, is larger for Mars. One comparison asks how rapidly the pull changes across a small sideways separation. The other scales with the depth of the gravitational potential.</p>
+<p>Both rankings follow from the chosen definitions. A physical account of Connection needs a reason, independent of the desired ranking, to choose which should predict a new observation. The two-planet reconstruction leaves that question open.</p>
+<div class="cites" aria-label="Sources"><a id="cite-parent-2" href="#src-parent">[6] The proposed parent and flip</a> <a id="cite-overlap-2" href="#src-overlap">[7] Overlap and participation</a> <a id="cite-gone-1" href="#src-gone">[30] G1 · Two planets</a> <a id="cite-gdata-1" href="#src-gdata">[31] G1 · Surface comparison</a></div>
+</div></details>
+</section>
+
+<section id="time">
+<p class="kicker">05 &nbsp; / &nbsp; Time</p>
+<h2>What has to return for a cycle to finish?</h2>
+<p>A rider passes the same height going up and coming down. A position can repeat before the state does. On the parent’s outward half-turn, the child passes through 0 → 1 and then 1 → 2. The parent returns through 2 → 1 → 0. At 1 the child changes phase. At 2 the parent changes phase. The boundary belongs to whichever cycle we are tracking.</p>
+<p>In the proposed Connection-to-Time flip, the ability to recognise a relationship across successive encounters allows us to put those encounters in order. Order, number of steps and elapsed seconds are three different observations. A clock requires a rate.</p>
+<details><summary><span>Why the pentagon returns twice</span><small>Conditional result</small></summary><div class="evidence">
+<p>Let a signal move one edge per step and swap phase at each edge. After one lap of an n-sided polygon its phase has gained a factor (−1)<sup>n</sup>. A pentagon restores position at step 5 and position plus phase at step 10.</p>
+<table><caption>First returns under the alternating-phase rule</caption><thead><tr><th>Path</th><th>Position</th><th>Position and phase</th></tr></thead>
+<tbody><tr><td>Triangle</td><td>3</td><td>6</td></tr><tr><td>Square</td><td>4</td><td>4</td></tr><tr><td>Pentagon</td><td>5</td><td>10</td></tr><tr><td>Hexagon</td><td>6</td><td>6</td></tr></tbody></table>
+<p>Every odd polygon requires the second lap under this rule. The pentagon is one example. Equal step durations are an extra assumption if we wish to compare times. This calculation leaves open why a particular physical process would flip once per edge or why Time should first arise at five.</p>
+<div class="cites" aria-label="Sources"><a id="cite-phase-1" href="#src-phase">[32] Return to the same vertex</a> <a id="cite-maths-2" href="#src-maths">[23] Derivations and counterexamples</a> <a id="cite-geometry-3" href="#src-geometry">[12] Geometry check</a></div>
+</div></details>
+<details><summary><span>Ordered growth was visible. Was it a better clock?</span><small>Partial result · T463</small></summary><div class="evidence">
+<p>The archive follows 23,620 division cycles within 1,070 cell lifespans in one published study. A proposed cycle reading accumulated path length in a plane of scaled time and changes in log cell length. It used typical completed cycles from the development group for calibration. Elapsed time was already an input.</p>
+<p>In the same-lineage holdout, median signed area was 0.1066, above the 95% shuffle interval of 0.0769–0.0808. Reversing the record changed the sign of the area while preserving path length. A geometric signature of order survived.</p>
+<table><caption>3,621 held-out cycles · smaller error is better</caption><thead><tr><th>Measure</th><th>Mean absolute distance from 2 at division</th></tr></thead><tbody><tr><td>Relation path</td><td>0.750</td></tr><tr><td>Elapsed time</td><td>0.672</td></tr><tr><td>Cell length</td><td>0.589</td></tr></tbody></table>
+<p>The relation path missed the completion target by more than either comparison. Two of six locally specified criteria passed. The protocol preceded this analysis of outcomes, although the project had used the source previously. Recognising order did not supply a superior independent clock.</p>
+<div class="cites" aria-label="Sources"><a id="cite-cycleplan-1" href="#src-cycleplan">[33] T463 · Study plan</a> <a id="cite-cycle-1" href="#src-cycle">[34] T463 · Cycle order</a> <a id="cite-cyclerows-1" href="#src-cyclerows">[35] T463 · Completion scores</a> <a id="cite-celldata-1" href="#src-celldata">[36] Single-cell senescence dataset · Dryad</a></div>
+</div></details>
+</section>
+
+<section id="space">
+<p class="kicker">06 &nbsp; / &nbsp; Space</p>
+<h2>What arrangement could have produced that return?</h2>
+<p>A triangle traversed twice and a hexagon traversed once both restore position and phase after six equal steps. A clock that records only that return cannot tell us whether the signal visited three places or six. In this example the temporal question has an answer while the spatial question remains open.</p>
+<p>Scale supplies a way to compare spans. Space adds how those spans are arranged. This is the proposed Scale-to-Space flip. The six-point example lets us ask what a last independent observation could actually verify.</p>
+<details><summary><span>What the sixth point checks</span><small>Regular geometry and distortion</small></summary><div class="evidence">
+<p>Join alternate vertices of a regular hexagon. The first triangle uses 1, 3 and 5. The second uses 2, 4 and 6. After locating five points we know the first triangle and only the base of the second. If we impose regularity, the sixth position is determined. If distortion is allowed, we can check it.</p>
+<p>Move point 6 halfway towards the midpoint of the line from 2 to 4. The second triangle keeps its base and loses half its height and area. The first five locations and the order of visits need not change.</p>
+<div class="eq">A<sub>3</sub> = 3√3 R² / 4 &emsp; A<sub>6</sub> = 3√3 R² / 2</div>
+<p>At the same circumradius R, the regular hexagon has twice the area of one equilateral triangle. The two inscribed triangles overlap. Their areas do not partition the hexagon. The doubling is exact for the stated comparison. The assignment of physical Space to six remains a proposal.</p>
+<div class="cites" aria-label="Sources"><a id="cite-order-3" href="#src-order">[4] Connection and Scale · order, flip and pairings</a> <a id="cite-maths-3" href="#src-maths">[23] Derivations and counterexamples</a> <a id="cite-geometry-4" href="#src-geometry">[12] Geometry check</a></div>
+</div></details>
+<details><summary><span>Can a shallow cut identify a whole sphere?</span><small>Measured geometry · T469</small></summary><div class="evidence">
+<p>The NUMPIERS experiments measured erosion around a bridge pier. The paper uses the project’s analysis of 15 independently restarted experiments stopped at different times. The measured cavity depth h and rim radius r refer to the same local depression.</p>
+<p>A spherical cap predicts r² = 2Sh − h². The fit on ten earlier experiments gave S = 0.676 m. That value was fixed before scoring the five later experiments in this analysis. The source had appeared in earlier project work.</p>
+<table><caption>Five held-out experiments · smaller error is better</caption><thead><tr><th>Model</th><th>Root mean square error in rim radius</th></tr></thead><tbody><tr><td>Sphere</td><td>0.10274 m</td></tr><tr><td>Paraboloid</td><td>0.10351 m</td></tr><tr><td>Constant radius</td><td>0.17893 m</td></tr></tbody></table>
+<p>The sphere reduced error by 42.6% against a constant radius. Its advantage over the paraboloid was only 0.00077 m. The deepest observation reached h/S = 0.285, far short of the proposed equator at 1. Across development experiments the coefficient of variation of the inferred radii was 0.768, above the stated limit of 0.25. <b>The fixed-sphere test failed.</b> The data support a useful local curvature relation and leave the larger shape unresolved.</p>
+<div class="cites" aria-label="Sources"><a id="cite-scourplan-1" href="#src-scourplan">[37] T469 · Study plan</a> <a id="cite-scour-1" href="#src-scour">[38] T469 · Scour geometry</a> <a id="cite-scourrows-1" href="#src-scourrows">[39] T469 · Model scores</a> <a id="cite-numpiers-1" href="#src-numpiers">[40] University of Porto · NUMPIERS database</a></div>
+</div></details>
+</section>
+<section id="rolling">
+<p class="kicker">Worked example &nbsp; / &nbsp; Di-ARA</p>
+<h2>Two marks recover a moving contact</h2>
+<p>Consider a circle rolling inside a stationary circle twice its radius. Paint two opposite points on the smaller circle. Start with A touching the left wall and B at the parent’s centre. The distance between the marks stays fixed. The piece of material touching the wall changes continuously.</p>
+<p>Track A across the page and B up the page. One mark traces the horizontal diameter and the other traces the vertical diameter. In the parent’s frame, those two readings locate the current point of contact H. At A’s two passes through 1, B tells us which side of the parent the contact occupies.</p>
+<figure class="rolling">
+<figcaption><b>Figure 2</b> &nbsp; The contact and the two marks</figcaption>
+<div class="rollframe">
+<svg id="wheel" viewBox="-130 -130 260 260" role="img" aria-labelledby="figtitle figdesc">
+<title id="figtitle">A half-radius circle rolling without slip</title><desc id="figdesc">A and B lie at opposite ends of a rotating diameter. Their horizontal and vertical coordinates identify the contact of the two circles. The initial view is a 45 degree turn.</desc>
+<circle r="100" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
+<circle id="child" cx="-35.3553" cy="-35.3553" r="50" fill="var(--pale)" stroke="var(--sea)" stroke-width="1.6"/>
+<path d="M-100 0H100 M0 -100V100" fill="none" stroke="var(--rule2)" stroke-width="1.2"/>
+<path id="guide" d="M-70.7107 0V-70.7107H0" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="3 3"/>
+<path id="bar" d="M-70.7107 0L0 -70.7107" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+<circle id="mid" cx="-35.3553" cy="-35.3553" r="2.3" fill="var(--ink)"/>
+<circle id="markA" cx="-70.7107" cy="0" r="5.3" fill="var(--sea)"/>
+<path id="markB" d="M0 -6L6 0L0 6L-6 0Z" transform="translate(0 -70.7107)" fill="var(--rust)"/>
+<circle id="contact" cx="-70.7107" cy="-70.7107" r="8" stroke="var(--ink)" fill="none" stroke-width="1.9"/>
+<g fill="var(--ink)" font-size="11.5" text-anchor="middle" dominant-baseline="central"><text x="-117">0</text><text x="117">2</text><text y="-117">2</text><text y="117">0</text></g>
+</svg>
+<div class="rollread">
+<div><i class="dot"></i>A · horizontal <strong id="readA">0.293</strong></div>
+<div><i class="diamond"></i>B · vertical <strong id="readB">1.707</strong></div>
+<div><i class="ring"></i>H · contact <strong id="readH">(0.293, 1.707)</strong></div>
+<div class="angle"><label for="phase">Turn from the left</label> <output for="phase" id="degrees">45°</output></div>
+<input type="range" step="1" min="0" max="360" value="45" id="phase" aria-label="Clockwise turn around the parent in degrees">
+<div class="buttons"><button type="button" id="play">Play</button><button type="button" data-turn="90">90°</button><button type="button" data-turn="270">270°</button></div>
+</div></div>
+<p class="fine">Both axes run from 0 to 2. The marks remain one parent radius apart. The open ring follows contact, even when a painted mark leaves it.</p>
+</figure>
+<p>This is an instance of the classical Tusi couple. ARA’s contribution here is a way to specify what each observer would retain. A lone horizontal reading is consistent with a point going around the rim and with one physically crossing the centre. Even a complete history of that one reading cannot distinguish the two paths.</p>
+<details><summary><span>Derive the contact and change the scale</span><small>Exact model · reproducible</small></summary><div class="evidence">
+<p>Work in a fixed plane with no slip and no extra twist. Take parent radius R, child radius r and clockwise advance α measured from the left. The opposite spin has magnitude β. Equal arc lengths give (R − r)α = rβ. During motion the positive angular increments yield</p>
+<div class="eq">x<sub>turns</sub> = 2 Δα / (Δα + Δβ) = 2r/R.</div>
+<p>For r/R = ½, the turn ratio stays at 1, even as the paint moves through 0 → 1 → 2 → 1 → 0. At rest both increments vanish and the ratio is undefined. For the following derivation use centred coordinates, parent radius 1 and positive y upwards.</p>
+<div class="eq">H = (−cos α, sin α) &emsp; C = H/2<br>A = (−cos α, 0) &emsp; B = 2C − A = (0, sin α)</div>
+<p>C is the child centre. Its vertical motion cancels A’s local vertical motion. B is the reflection of A through C. Thus H = (A<sub>x</sub>, B<sub>y</sub>). Adding 1 to both coordinates gives the displayed ARA readings. The pair fixes phase within this construction. Distinguishing forward from reverse travel also requires a known direction or another observation.</p>
+<p>At the first quarter turn, change only r/R to ¼. Then β = 3α, and the original mark A reaches the top of the parent instead of its centre. The two-diameter recovery is specific to half size. The same rolling constraint still holds.</p>
+<p>The accompanying check rotates both paint marks at 4,097 positions per size and compares the result with the predictions. At half size the maximum position discrepancy was below 2 × 10<sup>−16</sup> parent radii. This is a numerical check of a derivation. No physical apparatus was measured.</p>
+<div class="cites" aria-label="Sources"><a id="cite-tusi-1" href="#src-tusi">[41] Weisstein · Hypocycloid, MathWorld</a> <a id="cite-roll-1" href="#src-roll">[42] Rolling without slip</a> <a id="cite-rollcode-1" href="#src-rollcode">[43] Rolling model · positions</a> <a id="cite-new-4" href="#src-new">[5] Polarity and the rolling contact</a> <a id="cite-geometry-5" href="#src-geometry">[12] Geometry check</a></div>
+</div></details>
+</section>
+
+<section id="handover">
+<p class="kicker">Archive study &nbsp; / &nbsp; T338</p>
+<h2>A handover beneath a steady reading</h2>
+<p>The ocean and atmosphere can both contribute to the same side of the El Niño–Southern Oscillation comparison. The parent index records which side receives the contribution. A child index records how the two participants share it. In the project archive the following three months illustrate the difference.</p>
+<table><caption>T338 · La Niña side, July to September 2025</caption><thead><tr><th>Month</th><th>Parent</th><th>Child</th><th>Larger share</th></tr></thead><tbody><tr><td>July</td><td>0</td><td>1.899</td><td>Atmosphere</td></tr><tr><td>August</td><td>0</td><td>1.564</td><td>Atmosphere</td></tr><tr><td>September</td><td>0</td><td>0.317</td><td>Ocean</td></tr></tbody></table>
+<p>In July the atmosphere supplied most of the scaled negative contribution. By September the ocean supplied most of it. The parent stayed at the same pole because both contributions pointed the same way. The recorded change of leader bounds a handover between samples. It does not locate its precise time.</p>
+<details><summary><span>Reconstruct the readings and count all windows</span><small>Retrospective · 2005–2025</small></summary><div class="evidence">
+<p>Let O be the scaled ocean reading and A the scaled, sign-reversed atmospheric reading. Positive is the El Niño side. Let S = |O| + |A|. The parent is 1 + (O + A)/S. On the negative side the child is twice the atmospheric share of the sum of negative magnitudes. Each ratio requires a positive denominator.</p>
+<p>For (O, A) = (−3, −1) and (−1, −3), the parent reads 0 and the total is 4 for both. The child reads 0.5 and 1.5 respectively. Keeping only the total alongside the parent would still lose the change of leader.</p>
+<p>In 252 monthly records there are 250 overlapping three-month windows. The parent was identical at all three observations in 126 windows. In 48 of those the active child ended on the opposite side of 1 from where it started. The windows overlap and both indices use the same inputs. These counts describe a loss of information under compression. They do not demonstrate a physical sphere in the ocean.</p>
+<div class="cites" aria-label="Sources"><a id="cite-ocean-1" href="#src-ocean">[44] T338 · Monthly coordinates</a> <a id="cite-oceancode-1" href="#src-oceancode">[45] T338 · Sign and share definitions</a> <a id="cite-windows-1" href="#src-windows">[46] Three-month comparisons</a> <a id="cite-records-3" href="#src-records">[15] Archive check</a></div>
+</div></details>
+<details><summary><span>Did the flow measure also predict direction?</span><small>Comparison · mixed result</small></summary><div class="evidence">
+<p>Compare the direction of the two-month change with the archived inflow indicator. Exclude windows with no change. Balanced accuracy gives equal weight to recalls for the two directions.</p>
+<table><caption>Two-month direction, conditional on a change</caption><thead><tr><th>Starting position</th><th>Cases</th><th>Inflow</th><th>Towards 1</th></tr></thead><tbody>
+<tr><td>At either pole</td><td>45</td><td>55.43%</td><td>100%</td></tr>
+<tr><td>Inside the range</td><td>54</td><td>67.05%</td><td>45.45%</td></tr>
+<tr><td>All changes</td><td>99</td><td>62.41%</td><td>70.74%</td></tr></tbody></table>
+<p>The simple rule wins overall. At a pole, every possible change points inward. Conditioning on change makes its perfect score there automatic. In the interior the ranking reverses. The split was examined retrospectively. A prospective test should predict departure from a pole separately from direction within the range.</p>
+<div class="cites" aria-label="Sources"><a id="cite-ocean-2" href="#src-ocean">[44] T338 · Monthly coordinates</a> <a id="cite-maths-4" href="#src-maths">[23] Derivations and counterexamples</a> <a id="cite-summary-1" href="#src-summary">[47] Archived numerical review</a> <a id="cite-records-4" href="#src-records">[15] Archive check</a></div>
+</div></details>
+</section>
+
+<section id="limits">
+<p class="kicker">Discussion</p>
+<h2>What could settle the next question?</h2>
+<p>The strongest result is practical. ARA can expose which question a measurement answers, and where a second reading could recover a lost distinction. The rolling example goes further. Once the geometry and relative scale are specified, it predicts an entire path that can be checked point by point.</p>
+<p>Three claims remain separate. A circular description can fit a record. A circular model can predict a measurement left out of the fit. A sphere might be the underlying physical cause. Moving from one claim to the next requires evidence that rules out an alternative explanation.</p>
+<p>In particular, the hierarchy gives an order for asking questions. The examples do not yet show that these roles are necessary in every system, that greater Connection always conceals movement, or that Connection and Scale generate spacetime. The next useful test is one where the proposed order can fail.</p>
+<details><summary><span>Three proposed tests and what would count against them</span><small>Open work · unrun</small></summary><div class="evidence">
+<h4>1 · Predict the contact before looking at it</h4>
+<p>In independently filmed rolls, measure both radii, phase orientation and camera calibration first. Mark opposite points, conceal the contact track, and predict it from the two coordinates alone. Include a quarter-radius run and a slipping run. Use a separate measurement of slip and set the error tolerance from calibration footage. Errors above that tolerance in verified half-size no-slip runs would challenge the physical application. Agreement restricted to half size would support that condition.</p>
+<h4>2 · Ask what a stronger connection conceals</h4>
+<p>Vary coupling on a rig while keeping the imposed drive and scale fixed. Record the relative motion of two points and an independent trace of the whole. Define coupling by the measured setting. Specify in advance whether the relative-motion amplitude should fall while the common motion remains detectable. Failure of that ordering across repetitions would weaken this interpretation.</p>
+<h4>3 · Test the proposed order of Time and Space</h4>
+<p>Declare which four references are available and which fifth observation should settle the direction of a return. Withhold a sixth spatial landmark. Try to construct two permitted histories with identical first five observations and opposite directions. Finding such a pair would defeat that sufficiency claim. Then check whether the spatial landmark adds information beyond a repeated measurement. Keep the rate, labels and permitted distortions explicit.</p>
+<p>Each proposal needs a dated protocol, a chosen comparison, a tolerance and an untouched record before scoring. None is counted as a result here.</p>
+<div class="cites" aria-label="Sources"><a id="cite-maths-5" href="#src-maths">[23] Derivations and counterexamples</a> <a id="cite-roll-2" href="#src-roll">[42] Rolling without slip</a> <a id="cite-rigplan-2" href="#src-rigplan">[17] T499 · Study plan</a></div>
+</div></details>
+</section>
+<section id="records">
+<p class="kicker">Research record</p>
+<h2>Sources and reproducibility</h2>
+<p>This first edition selects examples that expose both the utility and the limits of the hierarchy. It is a narrative synthesis of the ARA notebook. The archive contains other applications, including hydrogen, gravity and the physics crosswalk. This edition makes no claim to have audited all of them.</p>
+<p>“Frozen” in a project record means the local plan specified decisions before the reported scoring step. It does not imply a public preregistration. Several studies reuse earlier data. Evidence of when an idea was written and evidence that the idea predicts an outcome serve different purposes.</p>
+<details><summary><span>Reproduce this edition</span><small>Methods &amp; files</small></summary><div class="evidence">
+<p>The mathematical check runs with a standard Python 3 installation. The records check reads archived monthly observations, ant exchanges, valve cycles and matched rock intervals. It checks the derived rows against this paper. It does not replay the instruments or retrain the original models.</p>
+<pre>python -B verify_geometry.py
+python -B verify_records.py
+python -B build.py --check</pre>
+<p>Run these commands in the paper directory in the ARA repository. The build check rereads the tables for flyby, cycle and scour comparisons. The source index records the paths and exact file fingerprints used for this edition.</p>
+<div class="cites" aria-label="Sources"><a id="cite-geometry-6" href="#src-geometry">[12] Geometry check</a> <a id="cite-records-5" href="#src-records">[15] Archive check</a> <a id="cite-summary-2" href="#src-summary">[47] Archived numerical review</a> <a id="cite-catalog-1" href="#src-catalog">[48] Hierarchy evidence by level</a></div>
+</div></details>
+<details id="bibliography"><summary><span>Source register</span><small>48 records</small></summary><div class="evidence">
+<p>The text, figures and result tables are contained in this paper. Links marked <b>Archive</b> open original records when the paper is inside its project folder. Links marked <b>External</b> lead to published data and background material. Statistical results attributed to ARA come from the project’s own analyses.</p>
+<ol class="sources"><li id="src-atlas"><span>Archive</span><a href="../../TheFormula/10%20-%20Morphed-sphere%20terrain%2C%20watershed%20%26%20layered-sand%20%2826-05-26%29/ara_sphere_atlas_from_wobble.py" target="_blank" rel="noopener noreferrer">May sphere atlas</a><small>TheFormula/10 - Morphed-sphere terrain, watershed &amp; layered-sand (26-05-26)/ara_sphere_atlas_from_wobble.py · line 132</small><a class="back" href="#cite-atlas-1">Return to citation ↑</a></li>
+<li id="src-july"><span>Archive</span><a href="../../FableConvo/ARA_CONVERSATION_RECORD_2026-07-12_CODEX_GEOMETRY_DRILL.md" target="_blank" rel="noopener noreferrer">July geometry discussion, §34</a><small>FableConvo/ARA_CONVERSATION_RECORD_2026-07-12_CODEX_GEOMETRY_DRILL.md · line 2353</small><a class="back" href="#cite-july-1">Return to citation ↑</a></li>
+<li id="src-axiom"><span>Archive</span><a href="../../ARA_AXIOMATIC_PROOFS_AND_DOMAIN_SUBSETS.md" target="_blank" rel="noopener noreferrer">Axiomatic · A1–A8 and §11, T5</a><small>ARA_AXIOMATIC_PROOFS_AND_DOMAIN_SUBSETS.md · line 52</small><a class="back" href="#cite-axiom-1">Return to citation ↑</a></li>
+<li id="src-order"><span>Archive</span><a href="../ARA_CONNECTION_SCALE_RESEARCH.md" target="_blank" rel="noopener noreferrer">Connection and Scale · order, flip and pairings</a><small>../ARA_CONNECTION_SCALE_RESEARCH.md · line 7</small><a class="back" href="#cite-order-1">Return to citation ↑</a></li>
+<li id="src-new"><span>Archive</span><a href="../ARA_GRAVITY_AS_AN_EXPRESSION_OF_SCALE_2026-12-19.md" target="_blank" rel="noopener noreferrer">Polarity and the rolling contact</a><small>../ARA_GRAVITY_AS_AN_EXPRESSION_OF_SCALE_2026-12-19.md · line 54</small><a class="back" href="#cite-new-1">Return to citation ↑</a></li>
+<li id="src-parent"><span>Archive</span><a href="../ARA_THE_GEOMETRY_OF_SCALE_AND_CONNECTION_2026-12-14.md" target="_blank" rel="noopener noreferrer">The proposed parent and flip</a><small>../ARA_THE_GEOMETRY_OF_SCALE_AND_CONNECTION_2026-12-14.md · line 51</small><a class="back" href="#cite-parent-1">Return to citation ↑</a></li>
+<li id="src-overlap"><span>Archive</span><a href="../ARA_CONNECTION_SCALE_RESEARCH.md" target="_blank" rel="noopener noreferrer">Overlap and participation</a><small>../ARA_CONNECTION_SCALE_RESEARCH.md · line 353</small><a class="back" href="#cite-overlap-1">Return to citation ↑</a></li>
+<li id="src-ants"><span>Archive</span><a href="../../analysis/ants/T486_fullness/README.md" target="_blank" rel="noopener noreferrer">T486 · Ant fullness</a><small>analysis/ants/T486_fullness/README.md · line 7</small><a class="back" href="#cite-ants-1">Return to citation ↑</a></li>
+<li id="src-antevents"><span>Archive</span><a href="../../analysis/ants/T486_fullness/results/events.csv" target="_blank" rel="noopener noreferrer">T486 · Exchanges</a><small>analysis/ants/T486_fullness/results/events.csv · line 1</small><a class="back" href="#cite-antevents-1">Return to citation ↑</a></li>
+<li id="src-antdata"><span>External</span><a href="https://elifesciences.org/articles/77659" target="_blank" rel="noopener noreferrer">Baltiansky et al. · Forager movement, eLife</a><small>https://elifesciences.org/articles/77659</small><a class="back" href="#cite-antdata-1">Return to citation ↑</a></li>
+<li id="src-te"><span>Archive</span><a href="../../analysis/TE_ARA_CANONICAL_CORRECTION_2026-07-21.md" target="_blank" rel="noopener noreferrer">Te-ARA allocation</a><small>analysis/TE_ARA_CANONICAL_CORRECTION_2026-07-21.md · line 7</small><a class="back" href="#cite-te-1">Return to citation ↑</a></li>
+<li id="src-geometry"><span>Archive</span><a href="../Hierarchy_Paper/verify_geometry.py" target="_blank" rel="noopener noreferrer">Geometry check</a><small>../Hierarchy_Paper/verify_geometry.py · line 1</small><a class="back" href="#cite-geometry-1">Return to citation ↑</a></li>
+<li id="src-antrows"><span>Archive</span><a href="../../analysis/ants/T486_fullness/results/binary.csv" target="_blank" rel="noopener noreferrer">T486 · Direction scores</a><small>analysis/ants/T486_fullness/results/binary.csv · line 1</small><a class="back" href="#cite-antrows-1">Return to citation ↑</a></li>
+<li id="src-saturation"><span>External</span><a href="https://elifesciences.org/articles/31730" target="_blank" rel="noopener noreferrer">Greenwald et al. · Colony food flow, eLife</a><small>https://elifesciences.org/articles/31730</small><a class="back" href="#cite-saturation-1">Return to citation ↑</a></li>
+<li id="src-records"><span>Archive</span><a href="../Hierarchy_Paper/verify_records.py" target="_blank" rel="noopener noreferrer">Archive check</a><small>../Hierarchy_Paper/verify_records.py · line 1</small><a class="back" href="#cite-records-1">Return to citation ↑</a></li>
+<li id="src-shared"><span>Archive</span><a href="../ARA_WHEN_THE_PARENT_IS_MOVING_2026-12-14.md" target="_blank" rel="noopener noreferrer">The shared and opposed vectors</a><small>../ARA_WHEN_THE_PARENT_IS_MOVING_2026-12-14.md · line 13</small><a class="back" href="#cite-shared-1">Return to citation ↑</a></li>
+<li id="src-rigplan"><span>Archive</span><a href="../../analysis/connection_scale/T499_connection_without_gravity/PLAN.md" target="_blank" rel="noopener noreferrer">T499 · Study plan</a><small>analysis/connection_scale/T499_connection_without_gravity/PLAN.md · line 1</small><a class="back" href="#cite-rigplan-1">Return to citation ↑</a></li>
+<li id="src-rig"><span>Archive</span><a href="../../analysis/connection_scale/T499_connection_without_gravity/README.md" target="_blank" rel="noopener noreferrer">T499 · Two instruments</a><small>analysis/connection_scale/T499_connection_without_gravity/README.md · line 7</small><a class="back" href="#cite-rig-1">Return to citation ↑</a></li>
+<li id="src-rigrows"><span>Archive</span><a href="../../analysis/connection_scale/T499_connection_without_gravity/results/extra_cycles.csv" target="_blank" rel="noopener noreferrer">T499 · Rig cycles</a><small>analysis/connection_scale/T499_connection_without_gravity/results/extra_cycles.csv · line 1</small><a class="back" href="#cite-rigrows-1">Return to citation ↑</a></li>
+<li id="src-rockrows"><span>Archive</span><a href="../../analysis/connection_scale/T499_connection_without_gravity/results/rock_pairs.csv" target="_blank" rel="noopener noreferrer">T499 · Matched rock intervals</a><small>analysis/connection_scale/T499_connection_without_gravity/results/rock_pairs.csv · line 1</small><a class="back" href="#cite-rockrows-1">Return to citation ↑</a></li>
+<li id="src-uci"><span>External</span><a href="https://doi.org/10.24432/C5CW21" target="_blank" rel="noopener noreferrer">Helwig et al. · Hydraulic systems, UCI</a><small>https://doi.org/10.24432/C5CW21</small><a class="back" href="#cite-uci-1">Return to citation ↑</a></li>
+<li id="src-rockdata"><span>External</span><a href="https://doi.org/10.4121/21557910" target="_blank" rel="noopener noreferrer">Veltmeijer et al. · Acoustic monitoring, 4TU</a><small>https://doi.org/10.4121/21557910</small><a class="back" href="#cite-rockdata-1">Return to citation ↑</a></li>
+<li id="src-maths"><span>Archive</span><a href="../Information_Hierarchy_2026-12-19/MATHS.md" target="_blank" rel="noopener noreferrer">Derivations and counterexamples</a><small>../Information_Hierarchy_2026-12-19/MATHS.md · line 1</small><a class="back" href="#cite-maths-1">Return to citation ↑</a></li>
+<li id="src-di"><span>Archive</span><a href="../../DI_ARA_PERPENDICULAR_CROSS_RUNG_INFORMATION.md" target="_blank" rel="noopener noreferrer">Di-ARA · the two cuts</a><small>DI_ARA_PERPENDICULAR_CROSS_RUNG_INFORMATION.md · line 34</small><a class="back" href="#cite-di-1">Return to citation ↑</a></li>
+<li id="src-fly"><span>Archive</span><a href="../../analysis/gravity/T494_scale_between_turns/README.md" target="_blank" rel="noopener noreferrer">T494 · Two flyby events</a><small>analysis/gravity/T494_scale_between_turns/README.md · line 10</small><a class="back" href="#cite-fly-1">Return to citation ↑</a></li>
+<li id="src-flymethod"><span>Archive</span><a href="../../analysis/gravity/T494_scale_between_turns/METHOD.md" target="_blank" rel="noopener noreferrer">T494 · Projection formula</a><small>analysis/gravity/T494_scale_between_turns/METHOD.md · line 21</small><a class="back" href="#cite-flymethod-1">Return to citation ↑</a></li>
+<li id="src-flyrows"><span>Archive</span><a href="../../analysis/gravity/T494_scale_between_turns/comparison.csv" target="_blank" rel="noopener noreferrer">T494 · Reference comparison</a><small>analysis/gravity/T494_scale_between_turns/comparison.csv · line 1</small><a class="back" href="#cite-flyrows-1">Return to citation ↑</a></li>
+<li id="src-bearings"><span>Archive</span><a href="../../analysis/gravity/T494_scale_between_turns/bearings.csv" target="_blank" rel="noopener noreferrer">T494 · Bearing checks</a><small>analysis/gravity/T494_scale_between_turns/bearings.csv · line 1</small><a class="back" href="#cite-bearings-1">Return to citation ↑</a></li>
+<li id="src-horizons"><span>External</span><a href="https://ssd.jpl.nasa.gov/horizons/manual.html" target="_blank" rel="noopener noreferrer">JPL · Horizons system manual</a><small>https://ssd.jpl.nasa.gov/horizons/manual.html</small><a class="back" href="#cite-horizons-1">Return to citation ↑</a></li>
+<li id="src-gone"><span>Archive</span><a href="../../analysis/gravity/connection_scale_G1_2026-12-17/README.md" target="_blank" rel="noopener noreferrer">G1 · Two planets</a><small>analysis/gravity/connection_scale_G1_2026-12-17/README.md · line 11</small><a class="back" href="#cite-gone-1">Return to citation ↑</a></li>
+<li id="src-gdata"><span>Archive</span><a href="../../analysis/gravity/connection_scale_G1_2026-12-17/results/surface_reference.csv" target="_blank" rel="noopener noreferrer">G1 · Surface comparison</a><small>analysis/gravity/connection_scale_G1_2026-12-17/results/surface_reference.csv · line 1</small><a class="back" href="#cite-gdata-1">Return to citation ↑</a></li>
+<li id="src-phase"><span>Archive</span><a href="../ARA_WHEN_A_PHASE_RETURNS_TO_THE_SAME_VERTEX_2026-12-14.md" target="_blank" rel="noopener noreferrer">Return to the same vertex</a><small>../ARA_WHEN_A_PHASE_RETURNS_TO_THE_SAME_VERTEX_2026-12-14.md · line 88</small><a class="back" href="#cite-phase-1">Return to citation ↑</a></li>
+<li id="src-cycleplan"><span>Archive</span><a href="../../analysis/irrationality_di_ara/T463_time_te_ara_cycle_path/FROZEN_PROTOCOL.md" target="_blank" rel="noopener noreferrer">T463 · Study plan</a><small>analysis/irrationality_di_ara/T463_time_te_ara_cycle_path/FROZEN_PROTOCOL.md · line 33</small><a class="back" href="#cite-cycleplan-1">Return to citation ↑</a></li>
+<li id="src-cycle"><span>Archive</span><a href="../../analysis/irrationality_di_ara/T463_time_te_ara_cycle_path/T463_FINDINGS.md" target="_blank" rel="noopener noreferrer">T463 · Cycle order</a><small>analysis/irrationality_di_ara/T463_time_te_ara_cycle_path/T463_FINDINGS.md · line 5</small><a class="back" href="#cite-cycle-1">Return to citation ↑</a></li>
+<li id="src-cyclerows"><span>Archive</span><a href="../../analysis/irrationality_di_ara/T463_time_te_ara_cycle_path/results/T463_CLOSURE_METRICS.csv" target="_blank" rel="noopener noreferrer">T463 · Completion scores</a><small>analysis/irrationality_di_ara/T463_time_te_ara_cycle_path/results/T463_CLOSURE_METRICS.csv · line 1</small><a class="back" href="#cite-cyclerows-1">Return to citation ↑</a></li>
+<li id="src-celldata"><span>External</span><a href="https://doi.org/10.5061/dryad.m5576kb" target="_blank" rel="noopener noreferrer">Single-cell senescence dataset · Dryad</a><small>https://doi.org/10.5061/dryad.m5576kb</small><a class="back" href="#cite-celldata-1">Return to citation ↑</a></li>
+<li id="src-scourplan"><span>Archive</span><a href="../../analysis/irrationality_di_ara/T469_hidden_sphere_time_inversion/FROZEN_PROTOCOL.md" target="_blank" rel="noopener noreferrer">T469 · Study plan</a><small>analysis/irrationality_di_ara/T469_hidden_sphere_time_inversion/FROZEN_PROTOCOL.md · line 39</small><a class="back" href="#cite-scourplan-1">Return to citation ↑</a></li>
+<li id="src-scour"><span>Archive</span><a href="../../analysis/irrationality_di_ara/T469_hidden_sphere_time_inversion/T469_FINDINGS.md" target="_blank" rel="noopener noreferrer">T469 · Scour geometry</a><small>analysis/irrationality_di_ara/T469_hidden_sphere_time_inversion/T469_FINDINGS.md · line 5</small><a class="back" href="#cite-scour-1">Return to citation ↑</a></li>
+<li id="src-scourrows"><span>Archive</span><a href="../../analysis/irrationality_di_ara/T469_hidden_sphere_time_inversion/results/T469_MODEL_METRICS.csv" target="_blank" rel="noopener noreferrer">T469 · Model scores</a><small>analysis/irrationality_di_ara/T469_hidden_sphere_time_inversion/results/T469_MODEL_METRICS.csv · line 1</small><a class="back" href="#cite-scourrows-1">Return to citation ↑</a></li>
+<li id="src-numpiers"><span>External</span><a href="https://fe.up.pt/numpiers/NUMPIERSDB/doku.php?id=start" target="_blank" rel="noopener noreferrer">University of Porto · NUMPIERS database</a><small>https://fe.up.pt/numpiers/NUMPIERSDB/doku.php?id=start</small><a class="back" href="#cite-numpiers-1">Return to citation ↑</a></li>
+<li id="src-tusi"><span>External</span><a href="https://mathworld.wolfram.com/Hypocycloid.html" target="_blank" rel="noopener noreferrer">Weisstein · Hypocycloid, MathWorld</a><small>https://mathworld.wolfram.com/Hypocycloid.html</small><a class="back" href="#cite-tusi-1">Return to citation ↑</a></li>
+<li id="src-roll"><span>Archive</span><a href="../../analysis/gravity/rolling_scale_2026-12-18/README.md" target="_blank" rel="noopener noreferrer">Rolling without slip</a><small>analysis/gravity/rolling_scale_2026-12-18/README.md · line 31</small><a class="back" href="#cite-roll-1">Return to citation ↑</a></li>
+<li id="src-rollcode"><span>Archive</span><a href="../../analysis/gravity/rolling_scale_2026-12-18/check.py" target="_blank" rel="noopener noreferrer">Rolling model · positions</a><small>analysis/gravity/rolling_scale_2026-12-18/check.py · line 25</small><a class="back" href="#cite-rollcode-1">Return to citation ↑</a></li>
+<li id="src-ocean"><span>Archive</span><a href="../../TheFormula/23%20-%20Three-tier%20ENSO%20state-inflow%20transport%20%2803-08-26%29/T338_ENSO_THREE_TIER_TRANSPORT_COORDINATES.csv" target="_blank" rel="noopener noreferrer">T338 · Monthly coordinates</a><small>TheFormula/23 - Three-tier ENSO state-inflow transport (03-08-26)/T338_ENSO_THREE_TIER_TRANSPORT_COORDINATES.csv · line 302</small><a class="back" href="#cite-ocean-1">Return to citation ↑</a></li>
+<li id="src-oceancode"><span>Archive</span><a href="../../TheFormula/23%20-%20Three-tier%20ENSO%20state-inflow%20transport%20%2803-08-26%29/t338_enso_three_tier_transport.py" target="_blank" rel="noopener noreferrer">T338 · Sign and share definitions</a><small>TheFormula/23 - Three-tier ENSO state-inflow transport (03-08-26)/t338_enso_three_tier_transport.py · line 283</small><a class="back" href="#cite-oceancode-1">Return to citation ↑</a></li>
+<li id="src-windows"><span>Archive</span><a href="../ARA_CONNECTION_SCALE_RESEARCH.md" target="_blank" rel="noopener noreferrer">Three-month comparisons</a><small>../ARA_CONNECTION_SCALE_RESEARCH.md · line 232</small><a class="back" href="#cite-windows-1">Return to citation ↑</a></li>
+<li id="src-summary"><span>Archive</span><a href="../Information_Hierarchy_2026-12-19/checks.csv" target="_blank" rel="noopener noreferrer">Archived numerical review</a><small>../Information_Hierarchy_2026-12-19/checks.csv · line 1</small><a class="back" href="#cite-summary-1">Return to citation ↑</a></li>
+<li id="src-catalog"><span>Archive</span><a href="../Information_Hierarchy_2026-12-19/EVIDENCE.md" target="_blank" rel="noopener noreferrer">Hierarchy evidence by level</a><small>../Information_Hierarchy_2026-12-19/EVIDENCE.md · line 1</small><a class="back" href="#cite-catalog-1">Return to citation ↑</a></li></ol>
+</div></details>
+<p class="endline">Dylan La Franchi &nbsp; · &nbsp; ARA &nbsp; · &nbsp; Working draft 0.1 <a href="#start">Back to top ↑</a></p>
+</section>
+</main>
+</div>
+
+<script>
+(function(){
+const byId=id=>document.getElementById(id);
+const panels=Array.from(document.querySelectorAll('details'));
+const exp=byId('expand'), play=byId('play'), slider=byId('phase');
+function sync(){exp.textContent=panels.every(d=>d.open)?'Close all evidence':'Open all evidence'}
+panels.forEach(d=>d.addEventListener('toggle',sync));
+exp.addEventListener('click',()=>{const open=!panels.every(d=>d.open); panels.forEach(d=>d.open=open);sync()});
+function linkTarget(){
+ const name=location.hash.slice(1), target=byId(name);
+ if(!target)return;
+ const panel=target.closest('details');
+ if(panel){panel.open=true;requestAnimationFrame(()=>target.scrollIntoView({block:'start'}))}
+}
+window.addEventListener('hashchange',linkTarget);linkTarget();
+document.querySelectorAll('.cites a').forEach(a=>a.addEventListener('click',()=>{
+ byId('bibliography').open=true;
+ const row=byId(a.hash.substring(1));row.querySelector('.back').href='#'+a.id;
+ if(location.hash===a.hash)requestAnimationFrame(linkTarget);
+}));
+const sections=Array.from(document.querySelectorAll('main section'));
+function nav(){const last=sections.filter(s=>s.getBoundingClientRect().top<=132).pop()||sections[0];
+document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+last.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
+window.addEventListener('scroll',nav,{passive:true});nav();
+let anim=0,then=0,angle=45;
+function draw(v){
+ angle=v;
+ const t=v*Math.PI/180, x=-Math.cos(t), y=-Math.sin(t), u=100*x, w=100*y;
+ const a=(1+x).toFixed(3),b=(1-y).toFixed(3);
+ function place(id,x,y){byId(id).setAttribute('cx',x);byId(id).setAttribute('cy',y)}
+ place('child',u/2,w/2);place('mid',u/2,w/2);place('contact',u,w);place('markA',u,0);
+ byId('markB').setAttribute('transform','translate(0 '+w+')');
+ byId('guide').setAttribute('d','M'+u+' 0V'+w+'H0');byId('bar').setAttribute('d','M'+u+' 0L0 '+w);
+ byId('readA').textContent=a;byId('readB').textContent=b;byId('readH').textContent='('+a+', '+b+')';
+ byId('degrees').textContent=Math.round(v)+'°';slider.value=String(Math.round(v));
+ slider.setAttribute('aria-valuetext',Math.round(v)+' degrees. A '+a+'. B '+b);
+}
+function stop(){cancelAnimationFrame(anim);anim=0;play.textContent='Play'}
+function frame(ts){const d=Math.min(70,ts-then);then=ts;draw((angle+.032*d)%360);anim=requestAnimationFrame(frame)}
+play.addEventListener('click',()=>{if(anim){stop();draw(Math.round(angle))}else{then=performance.now();anim=requestAnimationFrame(frame);play.textContent='Pause'}});
+slider.addEventListener('input',()=>{stop();draw(slider.valueAsNumber)});
+document.querySelectorAll('[data-turn]').forEach(button=>button.addEventListener('click',()=>{stop();draw(Number(button.dataset.turn))}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});draw(45);
+let was;
+window.addEventListener('beforeprint',()=>{stop();if(!was)was=panels.map(d=>d.open);panels.forEach(d=>d.open=true)});
+window.addEventListener('afterprint',()=>{if(was)panels.forEach((d,i)=>d.open=was[i]);was=null;sync()});
+byId('print').addEventListener('click',()=>window.print());
+})();
+</script>
+</body>
+</html>

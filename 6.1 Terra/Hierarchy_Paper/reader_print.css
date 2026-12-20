@@ -1,0 +1,130 @@
+/* Type and pagination for the curated A4 edition. The HTML remains the source. */
+@page{size:A4;margin:0;@bottom-left{content:none}@bottom-right{content:none}}
+html,body{margin:0;padding:0;background:#fff;color:var(--ink);font:11.3pt/1.44 var(--serif);width:210mm}
+.sheet{position:relative;width:210mm;height:296.7mm;padding:13mm 19mm 21mm;break-after:page;break-inside:avoid}
+.sheet:last-child{break-after:auto}
+.running,.pagebottom{display:flex;align-items:center;justify-content:space-between;font:600 8.5pt/1.45 var(--sans);color:var(--sea)}
+.running{margin-bottom:9mm;padding-top:2.7mm;border-top:1.5pt solid var(--ink);letter-spacing:.09em;text-transform:uppercase}
+.running span{color:var(--muted);letter-spacing:.065em}
+.pagebottom{position:absolute;left:19mm;right:19mm;bottom:10mm;border-top:.8pt solid var(--rule);padding-top:2.8mm}
+.pagebottom b{display:block;font-weight:600;color:var(--ink)}
+.pagebottom div>span{display:block;margin-top:1mm;font-size:8.1pt;font-weight:400;letter-spacing:.025em;color:var(--muted)}
+.pagebottom a{font-size:10pt;white-space:nowrap;font-variant-numeric:tabular-nums}
+.book a{color:inherit;text-decoration:none}
+.bodycopy{display:flow-root}
+.bodycopy>*:first-child{margin-top:0}
+.bodycopy>*:last-child{margin-bottom:0}
+.bodycopy p,.bodycopy li{text-wrap:pretty}
+.bodycopy>.kicker{font:700 9pt/1.35 var(--sans);color:var(--rust);letter-spacing:.105em}
+.bodycopy>.kicker:not(:first-child){padding-top:4mm;margin-top:6mm;border-top:.7pt solid var(--rule)}
+.bodycopy>h2{font:normal 25pt/1.08 var(--serif);letter-spacing:-.021em;margin:2mm 0 5mm;max-width:100%;text-wrap:balance}
+.bodycopy h3{font:normal 16.5pt/1.18 var(--serif);margin:5mm 0 2.5mm;color:var(--sea)}
+.bodycopy h4{font:600 11.2pt/1.32 var(--sans);color:var(--sea);margin:4mm 0 1.5mm}
+.bodycopy>p+p,.box p+p,.bodycopy li+li{margin-top:2.65mm}
+.bodycopy p,.formula,.bodycopy li{orphans:1;widows:1}
+.bodycopy strong,.bodycopy p b{font-weight:bold}
+.mast .mastline{font-size:9pt;padding-top:2.7mm}
+.mast h1{font-size:35pt;letter-spacing:-.035em}
+.mast .deck{font-size:17pt;margin:2.8mm 0 0}
+.mast .hero{padding:7.5mm 0 4mm}
+.mast .seal{width:32mm;max-width:32mm;margin-right:2mm}
+.mast .byline{font:10pt/1.4 var(--sans)}.mast .credit{font-size:9pt;margin:1.6mm 0 0}
+.front .bodycopy>.kicker{margin-top:6.5mm}
+.front .bodycopy .lead{font-size:21pt;max-width:37ch}
+.index h3{font-size:15pt;margin:6mm 0 2mm}
+.index nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:static;max-height:none;padding:0;gap:0 7mm;overflow:visible}
+.index nav a:nth-of-type(n){color:var(--ink);border:0;border-top:.5pt solid var(--rule);padding:1.45mm 0 1.7mm;margin:0;font:9.4pt/1.27 var(--sans);display:flex;gap:3mm;background:none}
+.index nav b{color:var(--sea);font-variant-numeric:tabular-nums}
+.index p{font:9pt/1.4 var(--sans);color:var(--muted);margin-top:4mm}
+figure,.box,.formula,.eq{border:0;border-radius:0;background:#f4f7f5;margin:4mm 0;padding:4mm 4.5mm;break-inside:avoid}
+figure{font:10pt/1.35 var(--sans);color:var(--ink)}
+figcaption{font:600 10pt/1.32 var(--sans);margin-bottom:2.2mm}
+figure p.fine,.bodycopy .fine{font:9pt/1.36 var(--sans);margin-top:2.5mm}
+.box{border-left:2.2pt solid var(--sea);background:#eff6f3;padding:3.4mm 4.8mm;font:10pt/1.42 var(--sans)}
+.box h4:first-child{font-size:10.3pt;margin:0 0 1.4mm}
+.formula,.eq{padding:3.3mm 4.5mm;font:13pt/1.35 var(--serif);text-align:center}
+.formula strong,.firstsum strong{font-size:15pt;margin:1mm 0}
+.formula span{font:9.6pt/1.36 var(--sans);display:block}
+.bodycopy table{font:9.7pt/1.38 var(--sans);margin:3.6mm 0;table-layout:auto;width:100%}
+.bodycopy table :is(th,td){padding:1.7mm 1.9mm}
+.bodycopy caption{font:600 9.4pt/1.35 var(--sans);margin:0 0 1mm}
+.bodycopy th{font:600 9.3pt/1.28 var(--sans)}
+.bodycopy .author{margin:4mm 0;padding:1mm 0 1mm 4mm}
+.bodycopy .author p{font:13pt/1.3 var(--serif)}
+.bodycopy .author cite{font-size:9pt;margin-top:1.2mm}
+.bodycopy figure .interact,.bodycopy input{display:none!important}
+.rings .treecase svg{max-width:42mm}.treecase h4{margin:0;font-size:9.5pt}
+.ringgrid{margin:2mm 0}.ringkey{margin-bottom:1.5mm}
+.wave svg{max-width:112mm;margin:3mm auto}.waveread{padding-top:2mm}
+.waveinfo{margin-top:2mm}.rungrule{font-size:9.5pt}.rungrow{min-height:9mm}
+.hier .steps a{font-size:11pt;padding:1.2mm 2mm}
+.hier .steps a small,.descendants{font-size:9pt}
+.hier .steps svg{width:9mm}
+.hier .stepgroup{font-size:9pt;margin:0;padding:1mm 2mm}
+.hier .descendants{padding:2mm 1mm;margin:0}
+.hier figcaption{margin-bottom:1.6mm}.hier .steps{margin:0}
+.sixth-grid{grid-template-columns:1fr 1fr;margin:0;gap:3mm}.sixth-grid svg{max-width:64mm}
+.sixth .corner-read{margin-right:5mm}
+.rolling .rollframe{grid-template-columns:1fr 1fr;gap:3mm}
+.rolling #wheel{max-width:61mm}
+.rollread{font-size:10pt}.rollread>div{padding:2mm 0}
+.exchangegrid svg{max-width:47mm}.exchangevalues{font-size:10pt}
+.breathside svg{max-width:68mm}.breathside h4{margin-top:0}
+.moonview svg{max-width:45mm}.moonstrip,.moonday output{font-size:9pt}
+.moonview small,.moonview output{font-size:9pt}.moonstrip{padding-top:1.8mm;margin-top:2mm}
+.lunarcuts>svg{max-height:20mm}
+#p-limits .bodycopy table :is(th,td){padding:2.2mm 2.1mm;vertical-align:top}
+#p-limits table td:first-child{font-weight:600;color:var(--sea)}
+.sources-short{margin:2.5mm 0 3mm;padding:0}
+.sources-short li{border-top:.5pt solid var(--rule);display:flex;gap:3mm;align-items:baseline;font:9.8pt/1.32 var(--sans);padding:1.55mm 0}
+.sources-short li+li{margin-top:0}
+.sources-short li b{font-size:9pt;color:var(--muted);width:8mm;font-variant-numeric:tabular-nums}
+.sources-short a{color:var(--sea);text-decoration:underline;text-underline-offset:2px}
+pre{font:9pt/1.35 Consolas,monospace;padding:3mm 5mm;margin-block:2.5mm;background:#eff6f3;color:var(--ink)}
+
+/* Keep a single type measure and leave a little variation for installed fonts. */
+body{font:11pt/1.39 var(--serif)}
+.sheet{padding-top:12mm;padding-inline:18mm}
+.pagebottom{left:18mm;right:18mm}
+.running{margin-bottom:6.4mm}
+.bodycopy>h2{font-size:23.5pt;margin:1.75mm 0 3.9mm}
+.bodycopy h3{font-size:16pt;margin:4.2mm 0 1.8mm}
+.bodycopy>p+p,.box p+p,.bodycopy li+li{margin-top:2.25mm}
+figure,.box,.formula,.eq{margin:3.3mm 0;padding:3.2mm 4.2mm}
+.bodycopy table{margin:3mm 0}
+.bodycopy table :is(th,td){padding:1.45mm 1.85mm}
+.bodycopy .author p{font-size:12.2pt}
+.author p{text-wrap:pretty}
+#p-information .bodycopy>.kicker:not(:first-child){margin-top:4.2mm;padding-top:3.2mm}
+#p-hierarchy .hier .fine{display:none}
+#p-hierarchy .hier .descendants{padding-bottom:0}
+#p-breath .breathside svg{max-width:56mm}
+#p-scale .rungrow{height:43px}
+#p-reading .treecase svg{max-width:37mm}
+
+.bodycopy .footnote{font:9.4pt/1.4 var(--sans);color:var(--muted);margin-top:3.5mm}
+.wave svg{max-width:103mm}
+.bodycopy .author{margin:3mm 0}
+#p-information .bodycopy>p+p{margin-top:1.85mm}
+#p-information .bodycopy>h2{font-size:21pt;margin-bottom:3.2mm}
+#p-space .sixth-grid svg{max-width:59mm}
+#p-carried-motion .moonview svg{max-width:39mm}
+#p-carried-motion .moonstrip{margin-top:1mm}
+#p-carried-motion .lunarcuts>svg{max-height:17mm}
+#p-limits .bodycopy table :is(th,td){padding:1.55mm 1.8mm}
+#p-limits .bodycopy table{font-size:9.5pt}
+#p-sweep .eq{font-size:12pt}
+#p-mechanics .bodycopy table{font-size:9.2pt}
+
+#p-mars .marsgroup h4{font-size:10pt;margin:0}
+#p-mars .marsgroup h4 span{font-size:9pt}
+#p-mars .marsgrid{margin:2mm auto}
+#p-mars .marsgroup{padding-inline:2mm}
+#p-records .sources-short li{padding-block:1.1mm}
+#p-records h3{margin-top:3mm}
+#p-records pre{padding-block:2mm}
+
+#p-limits table.lefttable td:first-child,#p-limits table.lefttable th:first-child{width:17%}
+#p-limits .bodycopy table :is(th,td){padding:1.45mm 1.75mm}
+#p-mars .marsgroup svg{max-width:63mm}
+
